@@ -4,7 +4,9 @@ import xml.etree.ElementTree as ET
 
 NS = '{http://www.w3.org/2000/svg}'
 STROKE = 1.35
-TRAY = 'M2.9 14.9v4.25q0 .6.6.6h17q.6 0 .6-.6V14.9'
+TRAY = 'M2.9 13.6v6.3q0 .6.6.6h17q.6 0 .6-.6V13.6'
+TRAY_GLYPH_SCALE = 1.08
+TRAY_GLYPH_Y = 8.2
 FRAME = '<circle data-role="frame" cx="12" cy="12" r="9.3125"/>'
 PLAY_WIDTH = 8.904
 PLAY_HEIGHT = 8.916
@@ -79,10 +81,10 @@ def arrow_to_edge(direction, compact=False):
     return bar+arrow(direction, cy=cy, length=length, head=length*3/7)
 
 
-def ring(kind='retry', cx=12, cy=12, compact=False):
+def ring(kind='retry', cx=12, cy=12, compact=False, height=COMPACT_HEIGHT):
     # Keep the same head construction, with extra small-size compensation.
     # Compact resume has a larger semantic opening than standalone retry.
-    scale = COMPACT_HEIGHT/270 if compact else 1/16
+    scale = height/270 if compact else 1/16
     dx = cx-192*scale
     dy = cy-192*scale
     stroke = (1.35 if compact else 1.375)/scale
@@ -120,6 +122,25 @@ def circle_glyphs():
         'frame-circle-arrow-up': arrow('up'), 'frame-circle-arrow-down': arrow('down'),
         'frame-circle-arrow-to-top': arrow_to_edge('up', compact=True),
         'frame-circle-arrow-to-bottom': arrow_to_edge('down', compact=True),
+    }
+
+
+def tray_glyphs():
+    """Optically compensate tray content without changing other contexts."""
+    height = COMPACT_HEIGHT*TRAY_GLYPH_SCALE
+    def transfer(direction, cx=12):
+        return arrow(direction, cx=cx, cy=TRAY_GLYPH_Y, length=height,
+                     head=ARROW_HEAD*TRAY_GLYPH_SCALE)
+    return {
+        'media-task-start': play(cy=TRAY_GLYPH_Y, height=height, optical=False),
+        'media-task-pause': pause(cy=TRAY_GLYPH_Y, height=PAUSE_HEIGHT*TRAY_GLYPH_SCALE,
+                                 gap=PAUSE_GAP*TRAY_GLYPH_SCALE),
+        'media-task-stop': stop(cy=TRAY_GLYPH_Y, size=height),
+        'media-task-resume': ring(cy=TRAY_GLYPH_Y, compact=True, height=height),
+        'media-task-download': transfer('down'),
+        'media-task-upload': transfer('up'),
+        'media-task-download-all': transfer('down', 7)+transfer('down', 17),
+        'media-task-upload-all': transfer('up', 7)+transfer('up', 17),
     }
 
 

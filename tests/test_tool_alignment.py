@@ -50,6 +50,28 @@ def visible_bounds(path):
 
 
 class ToolAlignmentTests(unittest.TestCase):
+    def test_chevron_family_shares_span_stroke_and_direction_geometry(self):
+        singles = ['view-arrow-chevron-'+direction for direction in ('down', 'up', 'left', 'right')]
+        doubles = ['view-arrow-expand', 'view-arrow-collapse']
+        paths = []
+        for stem in singles+doubles:
+            root = ET.parse(ROOT/'source/svgs/tools'/(stem+'.svg')).getroot()
+            group = root.find(NS+'g')
+            self.assertEqual(group.get('stroke-width'), '1.35')
+            self.assertEqual(group.get('stroke-linecap'), 'round')
+            self.assertEqual(group.get('fill'), 'none')
+            paths.append(group.find(NS+'path').get('d'))
+            x0, y0, x1, y1 = visible_bounds(ROOT/'source/tools'/(stem+'.png'))
+            width, height = (x1-x0)/16, (y1-y0)/16
+            vertical = stem.endswith(('-left', '-right'))
+            self.assertAlmostEqual(height if vertical else width, 18.15, delta=.1)
+            self.assertAlmostEqual(width if vertical else height,
+                                   13.65 if stem in doubles else 9.75, delta=.1)
+            self.assertAlmostEqual((x0+x1)/32, 12, delta=.04)
+            self.assertAlmostEqual((y0+y1)/32, 12, delta=.04)
+        self.assertEqual(len(set(paths[:4])), 1)
+        self.assertEqual(paths[4], paths[5])
+
     def test_billing_indicators_share_existing_circle_frame(self):
         expected = ET.parse(ROOT / 'source/svgs/tools/frame-circle-plus.svg').find('.//'+NS+'circle').attrib
         for stem in ['chart-percent', 'sys-cost', 'chart-gauge']:
@@ -322,6 +344,12 @@ class ToolAlignmentTests(unittest.TestCase):
         bodies = [[path.attrib['d'] for path in group.find(NS+'g').findall(NS+'path')]
                   for group in groups[:4]]
         self.assertTrue(all(body == bodies[0] for body in bodies))
+        for name in names:
+            x0, y0, x1, y1 = visible_bounds(ROOT / 'source/tools' / (name+'.png'))
+            self.assertAlmostEqual((y0+y1)/32, 12, delta=.04)
+            self.assertAlmostEqual((y1-y0)/16, 18.7, delta=.08)
+            if name != 'file-folder-open':
+                self.assertAlmostEqual((x1-x0)/16, 19.6, delta=.04)
 
     def test_edit_pair_keeps_shared_frame_centered(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()

@@ -48,12 +48,7 @@ def build():
         'media-wave': geometry.wave(height=14, voice=True),
         'media-play-start': geometry.play(height=16, optical=False),
         'media-play-pause': geometry.pause(height=geometry.PAUSE_LARGE_HEIGHT, gap=geometry.PAUSE_LARGE_GAP), 'media-play-stop': geometry.stop(size=16),
-        'media-task-start': geometry.play(cy=8.5, optical=False), 'media-task-pause': geometry.pause(cy=8.5),
-        'media-task-stop': geometry.stop(cy=8.5), 'media-task-resume': geometry.ring(cy=8.5, compact=True),
-        'media-task-download': geometry.arrow('down', cy=8.5),
-        'media-task-upload': geometry.arrow('up', cy=8.5),
-        'media-task-download-all': geometry.arrow('down', cx=7, cy=8.5)+geometry.arrow('down', cx=17, cy=8.5),
-        'media-task-upload-all': geometry.arrow('up', cx=7, cy=8.5)+geometry.arrow('up', cx=17, cy=8.5),
+        **geometry.tray_glyphs(),
         'view-arrow-ring-retry': geometry.ring(), 'view-arrow-ring-refresh': geometry.ring('refresh'),
         'view-arrow-ring-history': geometry.ring('history'),
     }

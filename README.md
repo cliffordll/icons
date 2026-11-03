@@ -57,6 +57,7 @@ python scripts/build_file_icons.py
 python scripts/build_list_icons.py
 python scripts/build_circle_control_icons.py
 python scripts/build_control_icons.py
+python scripts/build_chevron_icons.py
 python scripts/render_tool_icons.py --all
 python scripts/render_tool_icons.py --names bell save glossary
 python scripts/render_file_icons.py --all
