@@ -11,6 +11,8 @@ LEFT = 3.425
 RIGHT = 20.575
 MARKER_GAP = 1.35
 ROWS = {2: (7, 17), 3: (5.85, 12, 18.15)}
+EXPAND_ROWS = (4, 12, 20)
+EXPAND_MARKER_OFFSET = 0.35
 BOX_WIDTH = 4.8
 BOX_HEIGHT = 4.2
 CIRCLE_RADIUS = 2.1
@@ -19,14 +21,15 @@ ET.register_namespace('', NS[1:-1])
 
 
 def build(stem, kind, count, checked=False):
+    row_positions = EXPAND_ROWS if kind in ('expand', 'collapse') else ROWS[count]
     svg = ET.Element(NS+'svg', {'width': '384', 'height': '384', 'viewBox': '0 0 24 24'})
     group = ET.SubElement(svg, NS+'g', {
         'data-role': 'list-layout', 'data-marker': kind,
-        'data-rows': ' '.join(map(str, ROWS[count])),
+        'data-rows': ' '.join(map(str, row_positions)),
         'fill': 'none', 'stroke': '#444444', 'stroke-width': str(STROKE),
         'stroke-linecap': 'round', 'stroke-linejoin': 'round',
     })
-    for index, y in enumerate(ROWS[count]):
+    for index, y in enumerate(row_positions):
         if kind == 'square':
             ET.SubElement(group, NS+'rect', {
                 'data-role': 'marker', 'x': str(LEFT), 'y': str(y-BOX_HEIGHT/2),
@@ -39,6 +42,16 @@ def build(stem, kind, count, checked=False):
                 'cy': str(y), 'r': str(CIRCLE_RADIUS),
             })
             marker_ink_right = LEFT+2*CIRCLE_RADIUS+STROKE/2
+        elif kind in ('expand', 'collapse'):
+            if index in (0, count-1):
+                sign = (1 if index == 0 else -1) * (1 if kind == 'expand' else -1)
+                marker_y = ROWS[count][index]+EXPAND_MARKER_OFFSET
+                ET.SubElement(group, NS+'path', {
+                    'data-role': 'marker',
+                    'd': (f'M{LEFT} {marker_y+sign*1.5}L{LEFT+BOX_WIDTH/2} {marker_y-sign*1.5}'
+                          f'L{LEFT+BOX_WIDTH} {marker_y+sign*1.5}'),
+                })
+            marker_ink_right = LEFT+BOX_WIDTH+STROKE/2
         elif kind == 'number':
             if index == 0:
                 d = f'M{LEFT} {y-1.5}l2-1v5M{LEFT} {y+2.5}h4'
@@ -74,6 +87,8 @@ def main():
         ('view-list-circle-two', 'circle', 2, False),
         ('view-list-circle', 'circle', 3, False),
         ('view-list-ordered', 'number', 2, False),
+        ('view-list-expand', 'expand', 3, False),
+        ('view-list-collapse', 'collapse', 3, False),
     ]
     for args in variants:
         build(*args)

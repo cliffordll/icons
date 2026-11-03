@@ -430,6 +430,12 @@
     "file-center": "media-task-center",
     "file-task-center": "media-task-center",
     "sys-eye": "net-eye",
-    "sys-eye-off": "net-eye-off"
+    "sys-eye-off": "net-eye-off",
+    "sys-model-deploy": "sys-deploy",
+    "sys-billing-usage": "chart-percent",
+    "sys-billing-quota": "chart-gauge",
+    "sys-billing-invoice": "file-invoice",
+    "sys-billing-cost": "sys-cost",
+    "sys-model-batch": "view-batch"
   }
 }

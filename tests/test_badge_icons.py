@@ -117,13 +117,33 @@ class BadgeIconTests(unittest.TestCase):
         self.assertTrue(bottom)
         self.assertTrue(all(max(a[0], b[0]) <= bottom_cut[0]+1e-5 for a, b in bottom))
 
+    def test_image_search_has_standard_badge_and_shared_frame(self):
+        back, badge = read('file-image-search')
+        pen = BoundsPen(None)
+        for path in badge:
+            parse_path(path.get('d'), pen)
+        x0, y0, x1, y1 = pen.bounds
+        self.assertAlmostEqual((x0+x1)/2, 17.5, places=5)
+        self.assertAlmostEqual((y0+y1)/2, 16.75, places=5)
+        self.assertAlmostEqual(max(x1-x0, y1-y0)+1.35, 10.5, places=5)
+        frame = BoundsPen(None)
+        parse_path(back.get('data-complete-outline'), frame)
+        for a, b in zip(frame.bounds, (3.42525, 3.42525, 20.57475, 20.57475)):
+            self.assertAlmostEqual(a, b, delta=0.001)
+        body_lines = [line for path in back for line in flatten(path.get('d'))]
+        self.assertLess(min(distance((9.7134, 8.189), line) for line in body_lines), 0.002)
+        lines = [line for path in badge for line in flatten(path.get('d'))]
+        for pair in back.get('data-cutpoints').split():
+            point = tuple(map(float, pair.split(',')))
+            self.assertAlmostEqual(min(distance(point, line) for line in lines)-1.35, 0.6, delta=0.004)
+
     def test_subject_centering_keeps_badges_at_canvas_anchor(self):
         stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
                  'file-print-preview', 'file-clipboard-review', 'sys-location-search',
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search']
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -228,7 +248,7 @@ class BadgeIconTests(unittest.TestCase):
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -244,7 +264,7 @@ class BadgeIconTests(unittest.TestCase):
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -268,7 +288,7 @@ class BadgeIconTests(unittest.TestCase):
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'sys-think-deep', 'file-image-search']
         for stem in stems:
             with self.subTest(stem=stem):
                 back, badge = read(stem)
@@ -284,7 +304,7 @@ class BadgeIconTests(unittest.TestCase):
     def test_all_search_badges_use_identical_geometry(self):
         stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
                  'file-print-preview', 'file-clipboard-review', 'sys-location-search',
-                 'file-doc-search']
+                 'file-doc-search', 'file-image-search']
         expected = None
         for stem in stems:
             _, badge = read(stem)

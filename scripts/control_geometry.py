@@ -94,8 +94,23 @@ def ring(kind='retry', cx=12, cy=12, compact=False):
     return f'<g transform="translate({fmt(dx)} {fmt(dy)}) scale({fmt(scale)})" stroke-width="{fmt(stroke)}">{pair}</g>'
 
 
+def wave(height=COMPACT_HEIGHT, voice=False):
+    if voice:
+        scale = height/14
+        d = ''.join(f'M{fmt(12+x*scale)} {fmt(12-h*scale/2)}v{fmt(h*scale)}'
+                    for x, h in [(-6, 3), (-3, 14), (0, 6), (3, 4), (6, 6)])
+        dots = ''.join(f'<circle cx="{fmt(12+x*scale)}" cy="12" r="0.675" fill="#444444" stroke="none"/>'
+                       for x in [-9, 9])
+        return f'<path d="{d}"/>'+dots
+    scale = height/9
+    d = ''.join(f'M{fmt(12+x*scale)} {fmt(12-h*scale/2)}v{fmt(h*scale)}'
+                for x, h in [(-5, 3), (-2.5, 6), (0, 9), (2.5, 5), (5, 3)])
+    return f'<path d="{d}"/>'
+
+
 def circle_glyphs():
     return {
+        'frame-circle-wave': wave(),
         'frame-circle-start': play(), 'frame-circle-pause': pause(),
         'frame-circle-stop': stop(), 'frame-circle-retry': ring(cy=12, compact=True),
         'frame-circle-arrow-up': arrow('up'), 'frame-circle-arrow-down': arrow('down'),

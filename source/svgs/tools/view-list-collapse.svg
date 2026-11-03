@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
+  <g data-role="list-layout" data-marker="collapse" data-rows="4 12 20" fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path data-role="marker" d="M3.425 4.699999999999999L5.824999999999999 7.699999999999999L8.225 4.699999999999999" />
+    <path data-role="row" d="M10.925000000 4H20.575" />
+    <path data-role="row" d="M10.925000000 12H20.575" />
+    <path data-role="marker" d="M3.425 20.0L5.824999999999999 17.0L8.225 20.0" />
+    <path data-role="row" d="M10.925000000 20H20.575" />
+  </g>
+</svg>

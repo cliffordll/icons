@@ -14,6 +14,11 @@ from fontTools.svgLib.path import SVGPath, parse_path
 ROOT = Path(__file__).resolve().parents[1]
 NS = '{http://www.w3.org/2000/svg}'
 CENTERED = [
+    'file-archive',
+    'sys-tune',
+    'chart-percent', 'sys-cost', 'file-invoice', 'chart-gauge',
+    'sys-monitor-alert', 'sys-deploy', 'view-batch',
+    'media-wave', 'view-list-expand', 'view-list-collapse',
     'view-sidebar-left', 'view-sidebar-right', 'view-sidebar-stack',
     'view-panel-top', 'view-panel-bottom', 'view-split', 'sys-terminal', 'user-id-card',
     'frame-circle-plus', 'frame-circle-minus',
@@ -45,6 +50,26 @@ def visible_bounds(path):
 
 
 class ToolAlignmentTests(unittest.TestCase):
+    def test_billing_indicators_share_existing_circle_frame(self):
+        expected = ET.parse(ROOT / 'source/svgs/tools/frame-circle-plus.svg').find('.//'+NS+'circle').attrib
+        for stem in ['chart-percent', 'sys-cost', 'chart-gauge']:
+            root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
+            actual = root.find('.//'+NS+'circle[@data-role="frame"]').attrib
+            self.assertEqual({k:v for k,v in actual.items() if k != 'data-role'}, expected)
+            self.assertEqual(root.find(NS+'g').get('stroke-width'), '1.35')
+
+    def test_quota_has_billing_circle_width_and_comparable_height(self):
+        pens = []
+        for stem in ['sys-cost', 'chart-gauge']:
+            root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
+            pen = BoundsPen(None)
+            SVGPath.fromstring(ET.tostring(root)).draw(pen)
+            pens.append(pen.bounds)
+            self.assertEqual(root.find(NS+'g').get('stroke-width'), '1.35')
+        cost, quota = pens
+        self.assertAlmostEqual(quota[2]-quota[0], cost[2]-cost[0], delta=0.005)
+        self.assertGreaterEqual(quota[3]-quota[1], 0.9*(cost[3]-cost[1]))
+
     def test_assistant_and_sparkles_share_same_main_star(self):
         shapes = []
         for stem in ['sys-star-assistant', 'sys-star-sparkles']:
@@ -283,6 +308,24 @@ class ToolAlignmentTests(unittest.TestCase):
                 lengths.append(math.dist(start, end))
         self.assertTrue(all(abs(length-lengths[0]) < 0.000001 for length in lengths))
         self.assertTrue(all(group[0].attrib == groups[0][0].attrib for group in groups))
+
+    def test_expand_and_collapse_lists_share_rows_and_opposite_chevrons(self):
+        reference = ET.parse(ROOT / 'source/svgs/tools/view-list-expand.svg').getroot()
+        reference_rows = [n.attrib for n in reference.findall('.//*[@data-role="row"]')]
+        for name, outward in [('expand', True), ('collapse', False)]:
+            root = ET.parse(ROOT / 'source/svgs/tools' / ('view-list-'+name+'.svg')).getroot()
+            self.assertEqual([n.attrib for n in root.findall('.//*[@data-role="row"]')], reference_rows)
+            self.assertEqual(root.find(NS+'g').get('data-rows'), '4 12 20')
+            markers = root.findall('.//*[@data-role="marker"]')
+            self.assertEqual(len(markers), 2)
+            a, b = RecordingPen(), RecordingPen()
+            parse_path(markers[0].get('d'), a)
+            parse_path(markers[1].get('d'), b)
+            self.assertEqual(a.value[1][1][0][1] < a.value[0][1][0][1], outward)
+            for (_, ap), (_, bp) in zip(a.value, b.value):
+                for (x, y), (xx, yy) in zip(ap, bp):
+                    self.assertAlmostEqual(x, xx)
+                    self.assertAlmostEqual(y+yy, 24.7)
 
     def test_list_family_shares_rows_ink_gap_and_right_edge(self):
         counts = {'view-list-circle': 3, 'view-list-circle-two': 2,

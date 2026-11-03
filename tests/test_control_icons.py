@@ -22,6 +22,19 @@ def points(node):
 
 
 class ControlIconsTests(unittest.TestCase):
+    def test_voice_wave_has_reference_rhythm_and_end_dots(self):
+        plain = root('media-wave')
+        p = points(plain.find('.//'+NS+'path'))
+        self.assertEqual(len(p), 10)
+        self.assertEqual([round(p[j+1][1]-p[j][1], 6) for j in range(0, 10, 2)], [3, 14, 6, 4, 6])
+        self.assertEqual([p[j][0] for j in range(0, 10, 2)], [6, 9, 12, 15, 18])
+        circles = plain.findall('.//'+NS+'circle')
+        self.assertEqual([float(c.get('cx')) for c in circles], [3, 21])
+        self.assertTrue(all(c.get('r') == '0.675' and c.get('stroke') == 'none' for c in circles))
+        self.assertEqual(plain.find(NS+'g').get('stroke-width'), '1.35')
+        compact = root('frame-circle-wave').find('.//'+NS+'path').get('d')
+        self.assertEqual(compact, 'M7 10.5v3M9.5 9v6M12 7.5v9M14.5 9.5v5M17 10.5v3')
+
     def test_boundary_arrows_are_mirrored_and_keep_visible_gap(self):
         for prefix, expected_gap in [('view-arrow-', 1.65), ('frame-circle-arrow-', 1.35)]:
             up = root(prefix+'to-top')

@@ -139,3 +139,5 @@ python scripts/preview_server.py
 补充整理：粘贴/评测归file-clipboard-paste/review，运行调试归sys-debug-start，编辑框归edit-pencil-frame/simple；更多、筛选、外链、点击归view-more/filter/external/click。原成品内容不变，工具仍9类，view现56图、sys现57图。
 
 工具预览导航按常用操作到系统功能排列：界面与操作、文字与编辑、圆框与方框、文件与书本、播放与媒体、图表与指标、人物与联系、网络与安全、系统与模块。此顺序仅用于页面导航，文件命名和文件类型分组顺序保持原样。
+
+新增通用指标与操作：chart-percent（百分比）、chart-gauge（仪表盘）、file-invoice（账单）、sys-cost（费用）、view-batch（批处理）、sys-deploy（部署）、sys-monitor-alert（监控告警）及sys-tune（调优）。可通过 `python scripts/build_business_icons.py` 重建这八图SVG，再用现有render_tool_icons渲染；用量、额度管理、模型部署、批量推理等业务词保留在搜索关键词中。

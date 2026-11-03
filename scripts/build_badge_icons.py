@@ -231,6 +231,9 @@ def glyph(profile, dx=0, dy=0):
         return Badge(profile, [circle(17.5, 17.5, radius),
                               f'M{17.5-diagonal} {17.5+diagonal}L{17.5+diagonal} {17.5-diagonal}'],
                      circles=[(17.5, 17.5, radius)])
+    if profile == 'thinking-plus':
+        # Reference-specific side accent, not the default bottom-right badge.
+        return Badge(profile, ['M16.75 12.75h4.5M19 10.5v4.5'])
     if profile == 'pencil':
         source = full_geometry('edit-pencil')
         pen = BoundsPen(None)
@@ -403,10 +406,19 @@ def specs():
                        + ET.tostring(calendar_frame, encoding='unicode') + '</svg>').draw(calendar_pen)
     # Reuse the header separator only; the completion check is a different variant.
     calendar_body = calendar_pen.getCommands() + 'M'+paths('sys-calendar-check')[0].split('M')[1]
+    image_body = full_geometry('file-image')
+    thinking_pen = SVGPathPen(None)
+    SVGPath.fromstring('<svg xmlns="http://www.w3.org/2000/svg">'
+                       '<ellipse cx="12" cy="12" rx="10.5" ry="3.5" transform="matrix(0.7071067811865476 0.7071067811865476 -0.7071067811865476 0.7071067811865476 12 -4.970562748477143)"/>'
+                       '<ellipse cx="12" cy="12" rx="10.5" ry="3.5" transform="matrix(0.7071067811865476 -0.7071067811865476 0.7071067811865476 0.7071067811865476 -4.970562748477143 12)"/>'
+                       '</svg>').draw(thinking_pen)
+    thinking = thinking_pen.getCommands()
     globe = full_geometry('net-globe')
     server = rectangle(3.675, 3.675, 16.65, 7) + rectangle(3.675, 13.325, 16.65, 7)
     result = {
         'sys-calendar-clock': (calendar_body, glyph('clock'), ''),
+        'sys-think-deep': (thinking, glyph('thinking-plus'), ''),
+        'file-image-search': (image_body, glyph('search'), ''),
         'net-cloud-search': (transform('M21 13.5c0 2.5-2 4.5-4.5 4.5h-10'
                                       'a4 4 0 0 1-.6-7.95A6.2 6.2 0 0 1 18 8.5'
                                       'c2.3.5 3.4 2.6 3 5', dy=-0.75), glyph('search'), ''),

@@ -36,8 +36,14 @@ def build_edge_arrows():
         save('view-arrow-to-'+suffix, svg(geometry.arrow_to_edge(direction)))
 
 
+def build_framed_play():
+    save('media-play-frame', svg('<rect x="2.73" y="4.79" width="18.54" height="14.42" rx="0.6"/>'
+                                +geometry.play(cx=12, cy=12, height=6.5)))
+
+
 def build():
     result = {
+        'media-wave': geometry.wave(height=14, voice=True),
         'media-play-start': geometry.play(height=16, optical=False),
         'media-play-pause': geometry.pause(height=16, gap=11), 'media-play-stop': geometry.stop(size=16),
         'media-task-start': geometry.play(cy=8.5, optical=False), 'media-task-pause': geometry.pause(cy=8.5),
@@ -71,6 +77,7 @@ def build():
         save(stem, root)
     build_monitors()
     build_edge_arrows()
+    build_framed_play()
     # The insect occludes the lower-left part of the same play triangle.
     debug = ET.parse(ROOT / 'source/svgs/tools/sys-debug-start.svg').getroot()
     height = 14*geometry.PLAY_HEIGHT/geometry.PLAY_WIDTH

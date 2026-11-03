@@ -5518,6 +5518,247 @@
         "文档编辑",
         "修改文档"
       ]
+    },
+    {
+      "category": "tools",
+      "name": "wave",
+      "label": "语音／声波",
+      "group": "media",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/media-wave.png",
+      "vector_source": "source/svgs/tools/media-wave.svg",
+      "keywords": [
+        "语音输入",
+        "语音对话",
+        "音频波形"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "play-frame",
+      "label": "视频／方框播放",
+      "group": "media",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/media-play-frame.png",
+      "vector_source": "source/svgs/tools/media-play-frame.svg",
+      "keywords": [
+        "视频生成",
+        "播放视频"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "image-search",
+      "label": "视觉搜索／图片搜索",
+      "group": "file",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/file-image-search.png",
+      "vector_source": "source/svgs/tools/file-image-search.svg",
+      "keywords": [
+        "视觉生成",
+        "图像搜索"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "think-deep",
+      "label": "深度思考",
+      "group": "sys",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-think-deep.png",
+      "vector_source": "source/svgs/tools/sys-think-deep.svg",
+      "keywords": [
+        "推理",
+        "深度推理",
+        "AI思考"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "list-expand",
+      "label": "展开配置／展开列表",
+      "group": "view",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/view-list-expand.png",
+      "vector_source": "source/svgs/tools/view-list-expand.svg",
+      "keywords": [
+        "配置展开",
+        "显示配置"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "list-collapse",
+      "label": "折叠配置／折叠列表",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-list-collapse.png",
+      "vector_source": "source/svgs/tools/view-list-collapse.svg",
+      "keywords": [
+        "配置折叠",
+        "收起配置"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "percent",
+      "label": "百分比",
+      "group": "chart",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/chart-percent.png",
+      "vector_source": "source/svgs/tools/chart-percent.svg",
+      "keywords": [
+        "资源用量",
+        "usage",
+        "用量",
+        "使用统计"
+      ],
+      "legacy_name": "billing-usage",
+      "legacy_stem": "sys-billing-usage"
+    },
+    {
+      "category": "tools",
+      "name": "cost",
+      "label": "费用",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-cost.png",
+      "vector_source": "source/svgs/tools/sys-cost.svg",
+      "keywords": [
+        "消费",
+        "cost",
+        "计费"
+      ],
+      "legacy_name": "billing-cost",
+      "legacy_stem": "sys-billing-cost"
+    },
+    {
+      "category": "tools",
+      "name": "invoice",
+      "label": "账单",
+      "group": "file",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/file-invoice.png",
+      "vector_source": "source/svgs/tools/file-invoice.svg",
+      "keywords": [
+        "明细",
+        "账单管理",
+        "invoice",
+        "单据",
+        "账单明细"
+      ],
+      "legacy_name": "billing-invoice",
+      "legacy_stem": "sys-billing-invoice"
+    },
+    {
+      "category": "tools",
+      "name": "gauge",
+      "label": "仪表盘",
+      "group": "chart",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/chart-gauge.png",
+      "vector_source": "source/svgs/tools/chart-gauge.svg",
+      "keywords": [
+        "配额",
+        "quota",
+        "额度管理",
+        "额度",
+        "容量",
+        "性能"
+      ],
+      "legacy_name": "billing-quota",
+      "legacy_stem": "sys-billing-quota"
+    },
+    {
+      "category": "tools",
+      "name": "monitor-alert",
+      "label": "监控告警",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-monitor-alert.png",
+      "vector_source": "source/svgs/tools/sys-monitor-alert.svg",
+      "keywords": [
+        "告警",
+        "监控报警"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "deploy",
+      "label": "部署",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-deploy.png",
+      "vector_source": "source/svgs/tools/sys-deploy.svg",
+      "keywords": [
+        "应用部署",
+        "服务部署",
+        "模型部署",
+        "部署模型",
+        "deploy"
+      ],
+      "legacy_stem": "sys-model-deploy",
+      "legacy_name": "model-deploy"
+    },
+    {
+      "category": "tools",
+      "name": "batch",
+      "label": "批处理",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-batch.png",
+      "vector_source": "source/svgs/tools/view-batch.svg",
+      "keywords": [
+        "批量任务",
+        "batch inference",
+        "批量推理"
+      ],
+      "legacy_name": "model-batch",
+      "legacy_stem": "sys-model-batch"
+    },
+    {
+      "category": "tools",
+      "name": "tune",
+      "label": "调优／参数调整",
+      "group": "sys",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-tune.png",
+      "vector_source": "source/svgs/tools/sys-tune.svg",
+      "keywords": [
+        "参数设置",
+        "调节",
+        "滑杆",
+        "模型调优"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "archive",
+      "label": "归档",
+      "group": "file",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/file-archive.png",
+      "vector_source": "source/svgs/tools/file-archive.svg",
+      "keywords": [
+        "存档",
+        "归档盒",
+        "archive"
+      ]
     }
   ],
   "file_frame": {
