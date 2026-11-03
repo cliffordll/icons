@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
+  <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path data-role="main-ring" d="M11.025 2.738680912A9.3125 9.3125 0 1 0 21.261319088 12.975L16.699933510 12.975A4.8 4.8 0 1 1 11.025 7.300066490Z"/>
+    <path data-role="quarter-ring" d="M12.975 2.738680912A9.3125 9.3125 0 0 1 21.261319088 11.025L16.699933510 11.025A4.8 4.8 0 0 0 12.975 7.300066490Z"/>
+  </g>
+</svg>

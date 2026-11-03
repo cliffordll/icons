@@ -42,6 +42,29 @@ def visible_bounds(path):
 
 
 class ToolAlignmentTests(unittest.TestCase):
+    def test_horizontal_bars_are_rotated_vertical_bars(self):
+        vertical = ET.parse(ROOT / 'source/svgs/tools/view-chart-bar-plain.svg').getroot()
+        horizontal = ET.parse(ROOT / 'source/svgs/tools/view-chart-bar-horizontal.svg').getroot()
+        vbars, hbars = vertical.findall('.//'+NS+'rect'), horizontal.findall('.//'+NS+'rect')
+        self.assertEqual(len(vbars), 3)
+        self.assertEqual(len(hbars), 3)
+        for v, h in zip(vbars, hbars):
+            x, y, width, height = (float(v.get(k)) for k in ('x', 'y', 'width', 'height'))
+            expected = (24-y-height, x, height, width)
+            for key, value in zip(('x', 'y', 'width', 'height'), expected):
+                self.assertAlmostEqual(float(h.get(key)), value)
+            self.assertEqual(v.get('rx'), h.get('rx'))
+
+    def test_bar_and_line_charts_share_frame_and_rendered_bounds(self):
+        stems = ['view-chart-bar', 'view-chart-line']
+        roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot() for stem in stems]
+        self.assertEqual(roots[0].find('.//'+NS+'rect').attrib,
+                         roots[1].find('.//'+NS+'rect').attrib)
+        for size in (384, 24, 30, 36, 48):
+            folder = ROOT / ('source' if size == 384 else str(size)) / 'tools'
+            self.assertEqual(visible_bounds(folder / (stems[0]+'.png')),
+                             visible_bounds(folder / (stems[1]+'.png')))
+
     def test_circle_controls_share_one_frame_and_canvas_bounds(self):
         stems = ['play-wave-circle', 'view-arrow-up-circle', 'view-arrow-down-circle',
                  'play-stop-circle',
@@ -65,7 +88,7 @@ class ToolAlignmentTests(unittest.TestCase):
     def test_full_circle_family_shares_outer_frame(self):
         reference = ET.parse(ROOT / 'source/svgs/tools/edit-plus-circle.svg').getroot()
         expected = reference.find('.//'+NS+'circle').attrib
-        stems = ['edit-minus-circle', 'info-about', 'info-help', 'info-clock',
+        stems = ['edit-minus-circle', 'info-about', 'info-help', 'info-request-id', 'info-clock',
                  'net-globe', 'play-voice', 'play-wave-circle', 'play-start-circle',
                  'play-stop-circle', 'play-pause-circle', 'task-retry-circle',
                  'user-smile', 'view-arrow-up-circle', 'view-arrow-down-circle',

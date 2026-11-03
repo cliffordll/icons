@@ -1,10 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
-  <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.266 0.3165)">
-    <!-- The first two books share their divider. -->
-    <rect x="3.35" y="4.5" width="8" height="15" rx="0.6"/>
-    <path d="M7.35 4.5V19.5"/>
-    <!-- Tilted rectangle clipped at the middle book's right edge.
-         The segment x=11.35, y=5.1..7.548 is shared and drawn by the middle book. -->
-    <path d="M11.35 5.1V4.498L14.343 3.862Q14.93 3.737 15.055 4.324L17.993 18.15Q18.118 18.737 17.531 18.862L14.505 19.505Q13.918 19.63 13.793 19.043L11.35 7.548"/>
+  <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-size-adjustment="geometry-110-percent">
+    <rect x="3.87760000" y="4.09815000" width="8.80000000" height="16.50000000" rx="0.6" />
+    <path d="M8.277600000000001 4.09815V20.598150000000004" />
+    <path d="M12.677600000000002 4.7581500000000005V4.095950000000001L15.969900000000003 3.396350000000001Q16.6156 3.2588500000000007 16.7531 3.9045500000000004L19.9849 19.11315Q20.1224 19.758850000000002 19.476699999999997 19.89635L16.148100000000003 20.603650000000002Q15.502400000000002 20.74115 15.3649 20.095450000000003L12.677600000000002 7.4509500000000015" />
   </g>
 </svg>

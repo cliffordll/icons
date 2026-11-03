@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
+  <g transform="translate(-0.3278 -0.36) scale(1.03)" fill="none" stroke="#444444" stroke-width="1.31068" stroke-linecap="round" stroke-linejoin="round">
+    <path data-role="book-cover" d="M4.775 3.275h14.45q.6 0 .6.6v16.85H4.775q-.6 0-.6-.6V3.875q0-.6.6-.6Z"/>
+    <path d="M8 3.275v17.45"/>
+    <path d="M12.5 3.275V9.275L14.75 7.775L17 9.275V3.275"/>
+  </g>
+</svg>

@@ -123,7 +123,7 @@ class BadgeIconTests(unittest.TestCase):
                  'view-location-settings', 'play-player-setting', 'sys-remote',
                  'view-map-code', 'net-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off']
+                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -152,6 +152,23 @@ class BadgeIconTests(unittest.TestCase):
                 x0, y0, x1, y1 = foreground.bounds
                 self.assertAlmostEqual((x0+x1)/2+dx, 17.5, delta=0.001)
                 self.assertAlmostEqual((y0+y1)/2+dy, 16.75, delta=0.001)
+
+    def test_component_settings_preserves_extension_geometry_and_gear(self):
+        from fontTools.pens.transformPen import TransformPen
+        extension = ET.parse(ROOT / 'source/svgs/tools/sys-extension.svg').getroot()
+        source_path = extension.find('.//'+NS+'path').attrib['d']
+        expected = RecordingPen()
+        parse_path(source_path, TransformPen(expected, (1, 0, 0, 1, -0.1175, 0.09)))
+        background, badge = read('sys-component-settings')
+        actual = RecordingPen()
+        parse_path(background.attrib['data-complete-outline'], actual)
+        self.assertEqual([cmd for cmd, _ in actual.value], [cmd for cmd, _ in expected.value])
+        for (_, ap), (_, ep) in zip(actual.value, expected.value):
+            for a, e in zip(ap, ep):
+                self.assertAlmostEqual(a[0], e[0], places=5)
+                self.assertAlmostEqual(a[1], e[1], places=5)
+        self.assertEqual([p.attrib['d'] for p in badge],
+                         [p.attrib['d'] for p in read('file-folder-settings')[1]])
 
     def test_globe_off_reuses_globe_subject(self):
         off, badge = read('net-globe-off')
@@ -211,7 +228,7 @@ class BadgeIconTests(unittest.TestCase):
                  'view-location-settings', 'play-player-setting', 'sys-remote',
                  'view-map-code', 'net-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off']
+                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -227,7 +244,7 @@ class BadgeIconTests(unittest.TestCase):
                  'view-location-settings', 'play-player-setting', 'sys-remote',
                  'view-map-code', 'net-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off']
+                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -251,7 +268,7 @@ class BadgeIconTests(unittest.TestCase):
                  'view-location-settings', 'play-player-setting', 'sys-remote',
                  'view-map-code', 'net-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off']
+                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
         for stem in stems:
             with self.subTest(stem=stem):
                 back, badge = read(stem)

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
+  <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Both arcs lie on the same circle: center (12,12), radius 9.3125.
+         Offset radial edges by +/-0.975 to leave a 0.6px visible cut. -->
+    <path data-role="main-pie" d="M11.025 2.738680912A9.3125 9.3125 0 1 0 21.261319088 12.975H11.025Z"/>
+    <path data-role="quarter-sector" d="M12.975 2.738680912A9.3125 9.3125 0 0 1 21.261319088 11.025H12.975Z"/>
+  </g>
+</svg>

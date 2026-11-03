@@ -37,8 +37,8 @@ def full_geometry(stem):
     return pen.getCommands()
 
 
-def folder_geometry():
-    """Apply the folder's nested SVG transforms before clipping its outline."""
+def transformed_path_geometry(stem):
+    """Apply nested source transforms before clipping a path-based subject."""
     output = SVGPathPen(None)
 
     def visit(element, parent):
@@ -57,8 +57,12 @@ def folder_geometry():
         for child in element:
             visit(child, combined)
 
-    visit(ET.parse(ROOT / 'source/svgs/tools/file-folder.svg').getroot(), Transform())
+    visit(ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot(), Transform())
     return output.getCommands()
+
+
+def folder_geometry():
+    return transformed_path_geometry('file-folder')
 
 
 def transform(d, dx=0, dy=0):
@@ -383,6 +387,8 @@ def specs():
         'view-location-settings': (pin, glyph('gear'), ''),
         'play-player-setting': (monitor, glyph('gear'), ''),
         'file-folder-settings': (folder_geometry(), glyph('gear'), ''),
+        'sys-component-settings': (transformed_path_geometry('sys-extension'), glyph('gear'), ''),
+        'view-column-settings': (full_geometry('view-menu'), glyph('gear'), ''),
         'user-add': (full_geometry('user-user'), glyph('plus'), ''),
         'sys-remote': (monitor, glyph('code'), ''),
         'view-map-code': (paths('view-map')[0], glyph('code'), ''),

@@ -4210,6 +4210,176 @@
       "added": true,
       "source": "source/tools/net-globe-off.png",
       "vector_source": "source/svgs/tools/net-globe-off.svg"
+    },
+    {
+      "category": "tools",
+      "name": "user-guide",
+      "label": "使用指南",
+      "group": "file",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/file-user-guide.png",
+      "vector_source": "source/svgs/tools/file-user-guide.svg"
+    },
+    {
+      "category": "tools",
+      "name": "memory",
+      "label": "记忆库",
+      "group": "sys",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-memory.png",
+      "vector_source": "source/svgs/tools/sys-memory.svg"
+    },
+    {
+      "category": "tools",
+      "name": "knowledge-book",
+      "label": "知识库（书签书册）",
+      "group": "sys",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-knowledge-book.png",
+      "vector_source": "source/svgs/tools/sys-knowledge-book.svg"
+    },
+    {
+      "category": "tools",
+      "name": "component-settings",
+      "label": "组件管理",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-component-settings.png",
+      "vector_source": "source/svgs/tools/sys-component-settings.svg"
+    },
+    {
+      "category": "tools",
+      "name": "center",
+      "label": "任务中心",
+      "group": "task",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/task-center.png",
+      "vector_source": "source/svgs/tools/task-center.svg"
+    },
+    {
+      "category": "tools",
+      "name": "request-id",
+      "label": "复制请求 ID",
+      "group": "info",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/info-request-id.png",
+      "vector_source": "source/svgs/tools/info-request-id.svg"
+    },
+    {
+      "category": "tools",
+      "name": "column-settings",
+      "label": "列管理",
+      "group": "view",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/view-column-settings.png",
+      "vector_source": "source/svgs/tools/view-column-settings.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-bar",
+      "label": "柱状图",
+      "group": "view",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-bar.png",
+      "vector_source": "source/svgs/tools/view-chart-bar.svg"
+    },
+    {
+      "category": "tools",
+      "name": "gift",
+      "label": "礼物",
+      "group": "sys",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-gift.png",
+      "vector_source": "source/svgs/tools/sys-gift.svg"
+    },
+    {
+      "category": "tools",
+      "name": "clipboard-check",
+      "label": "剪贴板勾选",
+      "group": "file",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/file-clipboard-check.png",
+      "vector_source": "source/svgs/tools/file-clipboard-check.svg"
+    },
+    {
+      "category": "tools",
+      "name": "contract-four",
+      "label": "四向收拢",
+      "group": "view",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/view-contract-four.png",
+      "vector_source": "source/svgs/tools/view-contract-four.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-pie",
+      "label": "饼图",
+      "group": "view",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-pie.png",
+      "vector_source": "source/svgs/tools/view-chart-pie.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-line",
+      "label": "折线图",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-line.png",
+      "vector_source": "source/svgs/tools/view-chart-line.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-bar-plain",
+      "label": "柱状图（无外框）",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-bar-plain.png",
+      "vector_source": "source/svgs/tools/view-chart-bar-plain.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-bar-horizontal",
+      "label": "横向条形图",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-bar-horizontal.png",
+      "vector_source": "source/svgs/tools/view-chart-bar-horizontal.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-donut",
+      "label": "环形图",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-donut.png",
+      "vector_source": "source/svgs/tools/view-chart-donut.svg"
+    },
+    {
+      "category": "tools",
+      "name": "chart-area",
+      "label": "面积图",
+      "group": "view",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/view-chart-area.png",
+      "vector_source": "source/svgs/tools/view-chart-area.svg"
     }
   ],
   "file_frame": {
