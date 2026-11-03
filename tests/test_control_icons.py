@@ -62,8 +62,8 @@ class ControlIconsTests(unittest.TestCase):
                                2*8.904/8.916, places=7)
 
     def test_pause_uses_context_spacing_and_fixed_stroke(self):
-        for stem, height, gap in [('media-play-pause', 16, 11), ('media-task-pause', 9, 6.1875),
-                                  ('frame-circle-pause', 9, 6.1875)]:
+        for stem, height, gap in [('media-play-pause', 16.8, 11.6), ('media-task-pause', 9.45, 6.525),
+                                  ('frame-circle-pause', 9.45, 6.525)]:
             with self.subTest(stem=stem):
                 svg = root(stem)
                 ps = points(svg.find('.//'+NS+'path'))
@@ -71,7 +71,7 @@ class ControlIconsTests(unittest.TestCase):
                 self.assertAlmostEqual(max(p[1] for p in ps)-min(p[1] for p in ps), height)
                 self.assertEqual(svg.find(NS+'g').attrib['stroke-width'], '1.35')
 
-    def test_compact_states_share_height_and_only_change_context_position(self):
+    def test_compact_states_keep_context_positions_and_pause_compensation(self):
         for suffix in ('start', 'pause', 'stop'):
             tray = root('media-task-'+suffix)
             circle = root('frame-circle-'+suffix)
@@ -85,7 +85,7 @@ class ControlIconsTests(unittest.TestCase):
                 for svg, cy in ((tray, 8.5), (circle, 12)):
                     ps = points(svg.find('.//'+NS+'path'))
                     ys = [p[1] for p in ps]
-                    self.assertEqual(max(ys)-min(ys), 9)
+                    self.assertAlmostEqual(max(ys)-min(ys), 9.45 if suffix == 'pause' else 9)
                     self.assertEqual((max(ys)+min(ys))/2, cy)
 
     def test_all_eight_trays_remain_identical(self):
@@ -93,7 +93,7 @@ class ControlIconsTests(unittest.TestCase):
         stems += ['media-task-download-all', 'media-task-upload-all']
         trays = [root(stem).find('.//*[@data-role="tray"]').attrib['d'] for stem in stems]
         self.assertEqual(len(set(trays)), 1)
-        self.assertEqual(trays[0], 'M2.9 15.3v3.85q0 .6.6.6h17q.6 0 .6-.6V15.3')
+        self.assertEqual(trays[0], 'M2.9 14.9v4.25q0 .6.6.6h17q.6 0 .6-.6V14.9')
 
     def test_transfer_arrowheads_have_45_degree_wings(self):
         for stem in ('media-task-download', 'media-task-upload', 'media-task-download-all',

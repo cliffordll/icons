@@ -158,10 +158,10 @@ class BadgeIconTests(unittest.TestCase):
         self.assertAlmostEqual(max(x1-x0, y1-y0)+1.35, 10.5, places=5)
         frame = BoundsPen(None)
         parse_path(back.get('data-complete-outline'), frame)
-        for a, b in zip(frame.bounds, (3.42525, 3.42525, 20.57475, 20.57475)):
+        for a, b in zip(frame.bounds, (3.03938625, 3.03938625, 20.96061375, 20.96061375)):
             self.assertAlmostEqual(a, b, delta=0.001)
         body_lines = [line for path in back for line in flatten(path.get('d'))]
-        self.assertLess(min(distance((9.7134, 8.189), line) for line in body_lines), 0.002)
+        self.assertLess(min(distance((9.610503, 8.017505), line) for line in body_lines), 0.002)
         lines = [line for path in badge for line in flatten(path.get('d'))]
         for pair in back.get('data-cutpoints').split():
             point = tuple(map(float, pair.split(',')))

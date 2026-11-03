@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
   <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-    <rect data-role="frame" x="3.42525" y="3.42525" width="17.1495" height="17.1495" rx="0.6" />
-    <path data-role="line-chart" d="M6.85 16.12 10.455 11.485 13.545 14.06 17.15 7.88" />
+    <rect data-role="frame" x="3.03938625" y="3.03938625" width="17.9212275" height="17.9212275" rx="0.6" />
+    <path data-role="line-chart" d="M6.61825 16.305400000000002 10.385475 11.461825 13.614525 14.152700000000001 17.381749999999997 7.694599999999999" />
   </g>
 </svg>

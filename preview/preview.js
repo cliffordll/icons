@@ -6,7 +6,7 @@
   const stem = icon => icon.source.split('/').pop().replace(/\.png$/, '');
   const groups = {view:'界面与操作',frame:'圆框与方框',chart:'图表与指标',file:'文件与书本',media:'播放与媒体',edit:'文字与编辑',user:'人物与联系',sys:'系统与模块',net:'网络与安全',doc:'文档',sheet:'表格',slide:'演示',image:'图片',audio:'音频',video:'视频',live:'流媒体与链接',pack:'压缩与镜像',code:'代码与配置',data:'数据库',app:'程序与系统',other:'通用文件'};
   const toolGroupOrder = new Map(['view','edit','frame','file','media','chart','user','net','sys'].map((group, index) => [group, index]));
-  const defaults = {category:'tools',group:'',search:'',size:24,compareSize:48,mode:'png',background:'white',guides:false,collapsed:false,selected:['tools/user-avatar.png','tools/user-avatar-contact.png','tools/user-avatar-group.png']};
+  const defaults = {category:'tools',group:'',search:'',size:24,compareSize:48,mode:'png',background:'white',guides:false,collapsed:false,toolbarOnly:false,selected:['tools/user-avatar.png','tools/user-avatar-contact.png','tools/user-avatar-group.png']};
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('icon-preview-v1') || '{}'); } catch (_) { /* Private browsing may disable storage. */ }
   const state = {...defaults,...saved};
@@ -20,6 +20,7 @@
   if (![24,30,36,48,384].includes(Number(state.size))) state.size = 24;
   if (![24,30,36,48,384].includes(Number(state.compareSize))) state.compareSize = 48;
   if (!['png','svg'].includes(state.mode)) state.mode = 'png';
+  if (typeof state.toolbarOnly !== 'boolean') state.toolbarOnly = false;
   let registry = [...icons], revision = '', uiRevision = '', etag = '', polling = false;
   const oldKeys = new Map(registry.flatMap(icon =>
     [...new Set([icon.legacy_stem, ...(icon.legacy_stems || [])].filter(Boolean))]
@@ -55,7 +56,9 @@
     state.selected.splice(from,1);
     state.selected.splice(targetIndex,0,id);
     persist(); comparison();
-    const moved = [...$('comparison-grid').children].find(card => card.dataset.icon === id);
+    const moved = state.toolbarOnly
+      ? [...$('toolbar-strips').querySelectorAll('.toolbar-button')].find(button => button.dataset.icon === id)
+      : [...$('comparison-grid').children].find(card => card.dataset.icon === id);
     moved?.focus({preventScroll:true});
     toast('已调整顺序');
   }
@@ -83,11 +86,13 @@
     $('compare').style.setProperty('--compare-size',compareSize+'px');
     $('compare-count').textContent = chosen.length + ' 个';
     $('compare').classList.toggle('collapsed',state.collapsed);
+    $('compare').classList.toggle('toolbar-only',state.toolbarOnly);
+    $('toolbar-only').setAttribute('aria-pressed',String(state.toolbarOnly));
     $('collapse').textContent = state.collapsed ? '展开对比' : '收起';
     $('collapse').setAttribute('aria-expanded',String(!state.collapsed));
     const area = $('comparison-grid'); area.replaceChildren();
-    if (!chosen.length) area.append(node('div','empty-comparison','点击下方图标，加入并排对比。'));
-    for (const icon of chosen) {
+    if (!chosen.length && !state.toolbarOnly) area.append(node('div','empty-comparison','点击下方图标，加入并排对比。'));
+    for (const icon of (state.toolbarOnly ? [] : chosen)) {
       const card = node('article','comparison-card');
       const id = key(icon), index = state.selected.indexOf(id);
       card.dataset.icon = id; card.tabIndex = -1;
@@ -125,7 +130,17 @@
     const strip = node('div','toolbar-strip preview-surface');
     for (const icon of chosen) {
       const button = node('div','toolbar-button'), id = key(icon);
-      button.title = stem(icon)+' · 拖动调整顺序'; button.dataset.icon = id; button.draggable = true;
+      button.title = stem(icon)+' · 拖动或左右键调整顺序 · Delete移除'; button.dataset.icon = id; button.draggable = true;
+      button.tabIndex = 0; button.setAttribute('role','button'); button.setAttribute('aria-label',button.title);
+      button.onkeydown = event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault(); reorder(id,state.selected.indexOf(id)+(event.key === 'ArrowLeft' ? -1 : 1));
+        } else if (event.key === 'Delete') {
+          event.preventDefault(); const index = state.selected.indexOf(id); toggle(icon);
+          const remaining = $('toolbar-strips').querySelectorAll('.toolbar-button');
+          (remaining[Math.min(index,remaining.length-1)] || $('toolbar-only')).focus({preventScroll:true});
+        }
+      };
       button.ondragstart = event => {draggedIcon = id; event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain',id); button.classList.add('dragging');};
       button.ondragend = () => {draggedIcon = null; for (const el of $('compare').querySelectorAll('.dragging,.drag-over')) el.classList.remove('dragging','drag-over');};
       button.ondragover = event => {if (draggedIcon && draggedIcon !== id) {event.preventDefault(); event.dataTransfer.dropEffect = 'move'; button.classList.add('drag-over');}};
@@ -133,6 +148,7 @@
       button.ondrop = event => {event.preventDefault(); const source = draggedIcon; draggedIcon = null; if (source && source !== id) reorder(source,state.selected.indexOf(id));};
       button.append(canvas(icon,24)); strip.append(button);
     }
+    if (!chosen.length) strip.append(node('span','empty-toolbar','点击下方图标，加入工具栏对比。'));
     $('toolbar-strips').append(strip);
   }
   function render() {
@@ -176,6 +192,7 @@
   $('clear').onclick = () => {state.selected = []; persist(); render();};
   $('people').onclick = () => {state.category = 'tools'; state.group = 'user'; state.search = ''; $('search').value = ''; state.selected = [...defaults.selected]; state.collapsed = false; persist(); render();};
   $('collapse').onclick = () => {state.collapsed = !state.collapsed; persist(); comparison();};
+  $('toolbar-only').onclick = () => {state.toolbarOnly = !state.toolbarOnly; state.collapsed = false; persist(); comparison();};
   function status(text,kind) { $('live').textContent = text; $('live').dataset.state = kind; }
   async function refresh(manual=false) {
     if (polling || draggedIcon) return;

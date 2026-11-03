@@ -23,7 +23,7 @@ class SvgLayoutTests(unittest.TestCase):
                     (root / folder / category).mkdir(parents=True, exist_ok=True)
             commands = [
                 ['build_file_icons.py'], ['build_magnifier_icons.py'],
-                ['build_list_icons.py'], ['build_control_icons.py'],
+                ['build_list_icons.py'], ['build_control_icons.py'], ['build_business_icons.py'], ['build_frame_actions.py'],
                 ['build_circle_control_icons.py', '--names', 'frame-circle-retry'],
                 ['build_badge_icons.py', '--names', 'file-doc-search'],
                 ['render_tool_icons.py', '--names', 'sys-search', 'frame-circle-retry'],

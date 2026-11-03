@@ -1,10 +1,11 @@
 """Build billing indicators and operation icons with shared styles."""
 from pathlib import Path
-import xml.etree.ElementTree as ET
 if __package__:
     from .control_geometry import FRAME
+    from .panel_geometry import panel_frame
 else:
     from control_geometry import FRAME
+    from panel_geometry import panel_frame
 ROOT = Path(__file__).resolve().parents[1]
 
 def quota():
@@ -13,19 +14,15 @@ def quota():
             + '<path d="M11.347296355 11.030384494L17.1 6.9L12.969615506 12.652703645'
               'A2 2 0 1 1 11.347296355 11.030384494Z"/>')
 
-def tune():
-    # Reuse the current horizontal panel frame rather than drawing another size.
-    frame = ET.parse(ROOT/'source/svgs/tools/sys-terminal.svg').find('.//{http://www.w3.org/2000/svg}rect')
-    panel = '<rect '+ ' '.join(f'{key}="{value}"' for key, value in frame.attrib.items())+'/>'
-    return (panel+'<path d="M7 7.525V16.475M12 7.525V16.475M17 7.525V16.475"/>'
-            '<g fill="#444444" stroke="none"><rect x="5.7" y="9" width="2.6" height="3.3" rx="0.6"/>'
-            '<rect x="10.7" y="12.4" width="2.6" height="3.3" rx="0.6"/>'
-            '<rect x="15.7" y="8.2" width="2.6" height="3.3" rx="0.6"/></g>')
+def tune_panel():
+    # The frame follows shared panel parameters; controls keep their proportions.
+    return panel_frame('tune') + '<path d="M6.775 6.592125V17.407875M12.0 6.592125V17.407875M17.225 6.592125V17.407875" /><g fill="#444444" stroke="none">\n      <rect x="5.312" y="8.447" width="2.926" height="3.762" rx="0.6" />\n      <rect x="10.537" y="12.5225" width="2.926" height="3.762" rx="0.6" />\n      <rect x="15.762" y="7.5065" width="2.926" height="3.762" rx="0.6" />\n    </g>'
 
 
 def designs():
     return {
-        'sys-tune': tune(),
+        'sys-tune': '<path d="M5 3.5V20.5M12 3.5V20.5M19 3.5V20.5"/><g fill="#444444" stroke="none"><rect x="3.5" y="6" width="3" height="4" rx="0.6"/><rect x="10.5" y="13" width="3" height="4" rx="0.6"/><rect x="17.5" y="4.5" width="3" height="4" rx="0.6"/></g>',
+        'sys-tune-frame': tune_panel(),
         'chart-percent': FRAME+'<path d="M8.5 15.5L15.5 8.5"/><circle cx="8.5" cy="8.5" r="1.2"/><circle cx="15.5" cy="15.5" r="1.2"/>',
         'sys-cost': FRAME+'<path d="M8.2 6.8L12 11.5L15.8 6.8M12 11.5V18M8.3 12.5H15.7M8.3 15.5H15.7"/>',
         'file-invoice': '<path d="M5.3 3H18.7Q19.3 3 19.3 3.6V21L16.866666667 19.5L14.433333333 21L12 19.5L9.566666667 21L7.133333333 19.5L4.7 21V3.6Q4.7 3 5.3 3Z"/><path d="M8 7H16M8 11H16M8 15H13"/>',

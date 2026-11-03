@@ -2,6 +2,6 @@
   <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
     <path d="M7 13V4M3.142857143 7.857142857L7 4L10.857142857 7.857142857" />
     <path d="M17 13V4M13.142857143 7.857142857L17 4L20.857142857 7.857142857" />
-    <path data-role="tray" d="M2.9 15.3v3.85q0 .6.6.6h17q.6 0 .6-.6V15.3" />
+    <path data-role="tray" d="M2.9 14.9v4.25q0 .6.6.6h17q.6 0 .6-.6V14.9" />
   </g>
 </svg>

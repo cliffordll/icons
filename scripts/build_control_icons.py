@@ -5,8 +5,10 @@ import xml.etree.ElementTree as ET
 
 if __package__:
     from . import control_geometry as geometry
+    from .panel_geometry import panel_frame
 else:
     import control_geometry as geometry
+    from panel_geometry import panel_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 NS = geometry.NS
@@ -37,15 +39,15 @@ def build_edge_arrows():
 
 
 def build_framed_play():
-    save('media-play-frame', svg('<rect x="2.73" y="4.79" width="18.54" height="14.42" rx="0.6"/>'
-                                +geometry.play(cx=12, cy=12, height=6.5)))
+    save('media-play-frame', svg(panel_frame('window')
+                                +geometry.play(cx=12, cy=12, height=7.15)))
 
 
 def build():
     result = {
         'media-wave': geometry.wave(height=14, voice=True),
         'media-play-start': geometry.play(height=16, optical=False),
-        'media-play-pause': geometry.pause(height=16, gap=11), 'media-play-stop': geometry.stop(size=16),
+        'media-play-pause': geometry.pause(height=geometry.PAUSE_LARGE_HEIGHT, gap=geometry.PAUSE_LARGE_GAP), 'media-play-stop': geometry.stop(size=16),
         'media-task-start': geometry.play(cy=8.5, optical=False), 'media-task-pause': geometry.pause(cy=8.5),
         'media-task-stop': geometry.stop(cy=8.5), 'media-task-resume': geometry.ring(cy=8.5, compact=True),
         'media-task-download': geometry.arrow('down', cy=8.5),

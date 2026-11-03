@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 NS = '{http://www.w3.org/2000/svg}'
 CENTERED = [
     'file-archive',
-    'sys-tune',
+    'sys-tune', 'sys-tune-frame',
     'chart-percent', 'sys-cost', 'file-invoice', 'chart-gauge',
     'sys-monitor-alert', 'sys-deploy', 'view-batch', 'sys-location-base',
     'media-wave', 'view-list-expand', 'view-list-collapse',
@@ -95,6 +95,31 @@ class ToolAlignmentTests(unittest.TestCase):
         self.assertAlmostEqual(small_bounds[0][0], small_bounds[1][0])
         self.assertAlmostEqual(small_bounds[0][2], small_bounds[1][2])
 
+    def test_panel_families_keep_shared_sizes_centers_and_unscaled_strokes(self):
+        families = [
+            (['view-sidebar-left', 'view-sidebar-right', 'view-sidebar-stack',
+              'view-panel-top', 'view-panel-bottom', 'view-split', 'sys-terminal',
+              'user-id-card', 'media-play-frame'], (19, 17.2)),
+            (['net-browser'], (19, 17.5)),
+            (['sys-tune-frame'], (19, 18)),
+        ]
+        for names, (width, height) in families:
+            frames = []
+            for stem in names:
+                with self.subTest(stem=stem):
+                    root = ET.parse(ROOT/'source/svgs/tools'/(stem+'.svg')).getroot()
+                    group = root.find(NS+'g')
+                    frame = group.find(NS+'rect')
+                    frames.append(frame.attrib)
+                    self.assertEqual(float(frame.get('width')), width)
+                    self.assertEqual(float(frame.get('height')), height)
+                    self.assertAlmostEqual(float(frame.get('x'))+width/2, 12)
+                    self.assertAlmostEqual(float(frame.get('y'))+height/2, 12)
+                    self.assertEqual(frame.get('rx'), '0.6')
+                    self.assertEqual(group.get('stroke-width'), '1.35')
+                    self.assertTrue(all('transform' not in node.attrib for node in root.iter()))
+            self.assertTrue(all(frame == frames[0] for frame in frames))
+
     def test_sidebar_pair_shares_frame_and_mirrored_dividers(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
                  for stem in ['view-sidebar-left', 'view-sidebar-right']]
@@ -130,6 +155,27 @@ class ToolAlignmentTests(unittest.TestCase):
                     self.assertAlmostEqual(e[0], a[0])
                     self.assertAlmostEqual(e[1], a[1])
 
+    def test_sparse_direction_pairs_share_bounds_and_unscaled_strokes(self):
+        for pair, expected_span in [
+            (['view-arrow-fullscreen', 'view-arrow-fullscreen-exit'], 17.7375),
+            (['view-arrow-four-out', 'view-arrow-four-in'], 17.6),
+        ]:
+            bounds = []
+            for stem in pair:
+                root = ET.parse(ROOT/'source/svgs/tools'/(stem+'.svg')).getroot()
+                pen = BoundsPen(None)
+                SVGPath.fromstring(ET.tostring(root)).draw(pen)
+                x0, y0, x1, y1 = pen.bounds
+                self.assertAlmostEqual((x0+x1)/2, 12)
+                self.assertAlmostEqual((y0+y1)/2, 12)
+                self.assertAlmostEqual(x1-x0, expected_span)
+                self.assertAlmostEqual(y1-y0, expected_span)
+                self.assertEqual(root.find(NS+'g').get('stroke-width'), '1.35')
+                self.assertTrue(all('transform' not in n.attrib for n in root.iter()))
+                bounds.append(pen.bounds)
+            for a, b in zip(*bounds):
+                self.assertAlmostEqual(a, b)
+
     def test_square_login_logout_are_mirrored(self):
         from fontTools.pens.transformPen import TransformPen
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -148,6 +194,10 @@ class ToolAlignmentTests(unittest.TestCase):
         player = ET.parse(ROOT / 'source/svgs/tools/media-monitor-play.svg').getroot().find(NS+'g')
         monitor = ET.parse(ROOT / 'source/svgs/tools/media-monitor.svg').getroot().find(NS+'g')
         self.assertEqual(len(monitor), 2)
+        screen = monitor.find(NS+'rect')
+        self.assertEqual(float(screen.get('width')), 18.25)
+        self.assertAlmostEqual(float(screen.get('height')), 14.112794985, places=8)
+        self.assertEqual(screen.get('rx'), '0.6')
         for actual, expected in zip(monitor, list(player)[:2]):
             self.assertEqual(actual.tag, expected.tag)
             self.assertEqual(actual.attrib, expected.attrib)
@@ -419,7 +469,7 @@ class ToolAlignmentTests(unittest.TestCase):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
                 pen = BoundsPen(None)
                 SVGPath.fromstring(ET.tostring(root)).draw(pen)
-                expected_bounds = ((3.42525, 3.42525, 20.57475, 20.57475) if stem == 'file-image'
+                expected_bounds = ((3.03938625, 3.03938625, 20.96061375, 20.96061375) if stem == 'file-image'
                                    else (3.675, 3.675, 20.325, 20.325))
                 for actual, expected in zip(pen.bounds, expected_bounds):
                     self.assertAlmostEqual(actual, expected, delta=0.001)
@@ -435,7 +485,7 @@ class ToolAlignmentTests(unittest.TestCase):
                  'frame-square-plus', 'frame-square-minus', 'frame-square-change',
                  'view-arrow-resize-square', 'view-arrow-resize-square-in', 'chart-bar', 'chart-line',
                  'file-image', 'sys-calendar-check', 'sys-calendar-smile']
-        outer = {'x': '3.42525', 'y': '3.42525', 'width': '17.1495', 'height': '17.1495', 'rx': '0.6'}
+        outer = {'x': '3.03938625', 'y': '3.03938625', 'width': '17.9212275', 'height': '17.9212275', 'rx': '0.6'}
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -453,15 +503,18 @@ class ToolAlignmentTests(unittest.TestCase):
                     x0, y0, x1, y1 = pen.bounds
                     half_stroke = 0 if element.attrib.get('stroke') == 'none' else 0.675
                     # Enlarged border's inner edges; measure ink edges.
-                    padding = min(x0-half_stroke-4.10025, y0-half_stroke-4.10025,
-                                  19.89975-x1-half_stroke, 19.89975-y1-half_stroke)
+                    padding = min(x0-half_stroke-3.71438625, y0-half_stroke-3.71438625,
+                                  20.28561375-x1-half_stroke, 20.28561375-y1-half_stroke)
                     self.assertGreaterEqual(padding, 1.2)
 
-    def test_text_crop_keeps_fullscreen_corners(self):
+    def test_text_crop_and_scan_keep_fullscreen_corners(self):
         crop = ET.parse(ROOT / 'source/svgs/tools/edit-text-crop.svg').getroot()
         fullscreen = ET.parse(ROOT / 'source/svgs/tools/view-arrow-fullscreen.svg').getroot()
         self.assertEqual(crop.find('.//'+NS+'path').attrib['d'],
                          fullscreen.find('.//'+NS+'path').attrib['d'])
+        scan = ET.parse(ROOT / 'source/svgs/tools/file-scan.svg').getroot()
+        self.assertTrue(scan.find('.//'+NS+'path').get('d').startswith(
+            fullscreen.find('.//'+NS+'path').get('d')))
 
     def test_rendered_subjects_are_centered_at_source_and_native_sizes(self):
         for stem in CENTERED:

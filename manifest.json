@@ -5747,6 +5747,23 @@
     },
     {
       "category": "tools",
+      "name": "tune-frame",
+      "label": "调优面板／参数调整",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-tune-frame.png",
+      "vector_source": "source/svgs/tools/sys-tune-frame.svg",
+      "keywords": [
+        "调优",
+        "调参",
+        "参数面板",
+        "带框调优",
+        "模型调优"
+      ]
+    },
+    {
+      "category": "tools",
       "name": "archive",
       "label": "归档",
       "group": "file",

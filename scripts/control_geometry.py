@@ -4,12 +4,16 @@ import xml.etree.ElementTree as ET
 
 NS = '{http://www.w3.org/2000/svg}'
 STROKE = 1.35
-TRAY = 'M2.9 15.3v3.85q0 .6.6.6h17q.6 0 .6-.6V15.3'
+TRAY = 'M2.9 14.9v4.25q0 .6.6.6h17q.6 0 .6-.6V14.9'
 FRAME = '<circle data-role="frame" cx="12" cy="12" r="9.3125"/>'
 PLAY_WIDTH = 8.904
 PLAY_HEIGHT = 8.916
 COMPACT_HEIGHT = 9
-PAUSE_GAP = 11*COMPACT_HEIGHT/16
+PAUSE_SCALE = 1.05
+PAUSE_LARGE_HEIGHT = 16*PAUSE_SCALE
+PAUSE_LARGE_GAP = 11.6
+PAUSE_HEIGHT = COMPACT_HEIGHT*PAUSE_SCALE
+PAUSE_GAP = PAUSE_LARGE_GAP*COMPACT_HEIGHT/16
 ARROW_LENGTH = COMPACT_HEIGHT
 ARROW_HEAD = ARROW_LENGTH*3/7
 RING_HEAD_SCALE = 1.1
@@ -21,7 +25,7 @@ def fmt(value):
 
 
 MONITOR_WIDTH = 18.25
-MONITOR_HEIGHT = 12.25 * MONITOR_WIDTH / 16.95
+MONITOR_HEIGHT = 12.25 * MONITOR_WIDTH / 16.95 * 1.07
 MONITOR_STAND = 3.2
 MONITOR_TOP = 12 - (MONITOR_HEIGHT + MONITOR_STAND)/2
 MONITOR_PLAY_Y = MONITOR_TOP + MONITOR_HEIGHT/2
@@ -44,7 +48,7 @@ def play(cx=12, cy=12, height=COMPACT_HEIGHT, optical=True):
     return f'<path d="M{fmt(left)} {fmt(cy-height/2)}v{fmt(height)}L{fmt(right)} {fmt(cy)}Z"/>'
 
 
-def pause(cx=12, cy=12, height=ARROW_LENGTH, gap=PAUSE_GAP):
+def pause(cx=12, cy=12, height=PAUSE_HEIGHT, gap=PAUSE_GAP):
     left, right = cx-gap/2, cx+gap/2
     return f'<path d="M{fmt(left)} {fmt(cy-height/2)}v{fmt(height)}M{fmt(right)} {fmt(cy+height/2)}v-{fmt(height)}"/>'
 

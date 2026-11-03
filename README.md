@@ -147,3 +147,9 @@ python scripts/preview_server.py
 新增通用指标与操作：chart-percent（百分比）、chart-gauge（仪表盘）、file-invoice（账单）、sys-cost（费用）、view-batch（批处理）、sys-deploy（部署）、sys-monitor-alert（监控告警）及sys-tune（调优）。可通过 `python scripts/build_business_icons.py` 重建这八图SVG，再用现有render_tool_icons渲染；用量、额度管理、模型部署、批量推理等业务词保留在搜索关键词中。
 
 分类列表中的图标名称支持直接拖选或双击选中，再按Ctrl+C复制名称（例如sys-space）。点击图形区域加入或移出对比；选取名称不触发对比选择，也不打断文字选区。对比卡片不增加复制按钮。
+
+横向面板与完整方框采用DESIGN.md末尾“面板与方框整体视觉尺度调整”的最新尺寸。面板共享尺寸见scripts/panel_geometry.py；内部符号保留自身比例，角标主体变化后由共享生成器重算避让，不能随框体缩放角标。
+
+对比区支持“仅工具栏”：隐藏大图与四档样本，保留紧凑的24px工具栏，选中模式会记住。再次点击恢复完整对比，已选图标和顺序不变；工具栏支持拖动排序，聚焦图标后也可用左右键排序、Delete移除。工具栏图标放不下时自动换行，不需要横向滚动；拖动及键盘排序在换行后继续有效。
+
+四角边框（全屏、退出全屏、文字截取、扫描）、四向箭头及方框登录/退出通过 `python scripts/build_frame_actions.py` 共同生成，保持框体、配对方向、镜像及有效描边一致；尺寸采用DESIGN.md“工具栏稀疏操作图标视觉补偿”的最新记录。

@@ -56,9 +56,10 @@ main{min-width:0;padding:25px 28px 50px}
 .native-sample{display:flex;align-items:center;flex-direction:column;gap:6px;min-width:48px}
 .native-art{height:54px;width:54px;display:flex;align-items:center;justify-content:center;border-radius:4px}
 .native-sample small{font:10px Consolas,monospace;color:#94a0af}
-.toolbar-examples{padding:13px 16px;background:#fbfcfe;border-top:1px solid var(--line);display:flex;align-items:center;gap:15px;overflow:auto}
-.toolbar-examples>small{font-size:11px;color:#8793a3;white-space:nowrap}
-.toolbar-strip{display:flex;align-items:center;gap:5px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--art);min-height:42px}
+.toolbar-examples{padding:13px 16px;background:#fbfcfe;border-top:1px solid var(--line);display:flex;align-items:center;gap:15px;overflow:visible;align-items:flex-start}
+.toolbar-examples>small{font-size:11px;color:#8793a3;white-space:nowrap;flex-shrink:0;padding-top:10px}
+#toolbar-strips{flex:1;min-width:0}
+.toolbar-strip{display:flex;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;column-gap:5px;row-gap:6px;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--art);min-height:42px}
 .toolbar-button{width:40px;height:36px;display:flex;align-items:center;justify-content:center;border-right:1px solid #d8dfe780}
 .toolbar-button:last-child{border:0}
 .empty-comparison{padding:26px;text-align:center;color:#8491a2;font-size:12px}
@@ -131,3 +132,9 @@ aside{display:none}
 .card-select{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;border:0;background:transparent;padding:0;border-radius:5px;cursor:pointer}
 .card-select:focus-visible{outline:2px solid #5485e5;outline-offset:2px}
 .card-name{-webkit-user-select:text;user-select:text;cursor:text}
+
+.compare.toolbar-only .comparison-grid,.compare.toolbar-only .compare-size-control{display:none}
+#toolbar-only[aria-pressed=true]{background:#edf3ff;border-color:#5485e5;color:#215bd3}
+.toolbar-button{flex-shrink:0}
+.toolbar-button:focus-visible{outline:2px solid #5485e5;outline-offset:2px;border-radius:3px}
+.empty-toolbar{font-size:12px;color:#8491a2;padding:0 8px;white-space:normal}
