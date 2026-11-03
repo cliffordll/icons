@@ -17,7 +17,7 @@ CENTERED = [
     'file-archive',
     'sys-tune',
     'chart-percent', 'sys-cost', 'file-invoice', 'chart-gauge',
-    'sys-monitor-alert', 'sys-deploy', 'view-batch',
+    'sys-monitor-alert', 'sys-deploy', 'view-batch', 'sys-location-base',
     'media-wave', 'view-list-expand', 'view-list-collapse',
     'view-sidebar-left', 'view-sidebar-right', 'view-sidebar-stack',
     'view-panel-top', 'view-panel-bottom', 'view-split', 'sys-terminal', 'user-id-card',

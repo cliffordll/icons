@@ -65,7 +65,7 @@ main{min-width:0;padding:25px 28px 50px}
 .compare.collapsed .comparison-grid,.compare.collapsed .toolbar-examples{display:none}
 
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(130px,calc(var(--list-size,24px) + 16px))),1fr));gap:11px}
-.card{position:relative;display:flex;align-items:center;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 7px 11px;cursor:pointer;text-align:center;transition:border-color .12s,box-shadow .12s}
+.card{position:relative;display:flex;align-items:center;flex-direction:column;min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;padding:12px 7px 11px;cursor:default;text-align:center;transition:border-color .12s,box-shadow .12s}
 .card:hover{border-color:#9bb6e8;box-shadow:0 2px 8px #1d387509}
 .card.selected{border-color:#5485e5;background:#f9fbff;box-shadow:0 0 0 1px #5485e5}
 .select-indicator{position:absolute;right:7px;top:6px;width:15px;height:15px;font-size:10px;line-height:13px;color:transparent;border:1px solid #dbe2ec;border-radius:4px}
@@ -127,3 +127,7 @@ aside{display:none}
 .toolbar-button:active{cursor:grabbing}
 .toolbar-button.dragging{opacity:.4}
 .toolbar-button.drag-over{background:#edf3ff;box-shadow:inset 3px 0 #5485e5}
+
+.card-select{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;border:0;background:transparent;padding:0;border-radius:5px;cursor:pointer}
+.card-select:focus-visible{outline:2px solid #5485e5;outline-offset:2px}
+.card-name{-webkit-user-select:text;user-select:text;cursor:text}

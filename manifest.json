@@ -5759,6 +5759,40 @@
         "归档盒",
         "archive"
       ]
+    },
+    {
+      "category": "tools",
+      "name": "location-base",
+      "label": "区域／地域",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-location-base.png",
+      "vector_source": "source/svgs/tools/sys-location-base.svg",
+      "keywords": [
+        "区域选择",
+        "地域",
+        "地区",
+        "定位底座",
+        "region",
+        "华北"
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "assets",
+      "label": "资产",
+      "group": "sys",
+      "origin": "shared-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-assets.png",
+      "vector_source": "source/svgs/tools/sys-assets.svg",
+      "keywords": [
+        "资源资产",
+        "资产管理",
+        "价值",
+        "assets"
+      ]
     }
   ],
   "file_frame": {

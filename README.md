@@ -44,6 +44,10 @@
 
 已将用户确认的单目录预览命名应用于正式 `tools/` 资源：SVG、384px 源图及四档 PNG 使用同一新文件名，目录仍保持平铺。图形内容、尺寸和输出档位不变；文件类型资源不参与本次迁移。旧名到新名见 [tool-name-migration.json](tool-name-migration.json)，外部项目应按该表同步引用路径。`families/` 预览、分类副本和导出脚本已撤除，正式 `tools/` 为唯一资源入口。
 
+角标的固定位置、尺寸、避让与例外属于核心约束，详见 [DESIGN.md：角标核心约束](DESIGN.md#角标核心约束现行2026-11-03)。生成器和成品测试共同校验，新增组合必须进入共享入口。
+
+整体观感还须遵循 [DESIGN.md：整体视觉协调核心约束](DESIGN.md#整体视觉协调核心约束现行2026-11-03)，通过同组、跨组和四档原生尺寸的并排视觉验收。
+
 ## 生成
 
 ```powershell
@@ -141,3 +145,5 @@ python scripts/preview_server.py
 工具预览导航按常用操作到系统功能排列：界面与操作、文字与编辑、圆框与方框、文件与书本、播放与媒体、图表与指标、人物与联系、网络与安全、系统与模块。此顺序仅用于页面导航，文件命名和文件类型分组顺序保持原样。
 
 新增通用指标与操作：chart-percent（百分比）、chart-gauge（仪表盘）、file-invoice（账单）、sys-cost（费用）、view-batch（批处理）、sys-deploy（部署）、sys-monitor-alert（监控告警）及sys-tune（调优）。可通过 `python scripts/build_business_icons.py` 重建这八图SVG，再用现有render_tool_icons渲染；用量、额度管理、模型部署、批量推理等业务词保留在搜索关键词中。
+
+分类列表中的图标名称支持直接拖选或双击选中，再按Ctrl+C复制名称（例如sys-space）。点击图形区域加入或移出对比；选取名称不触发对比选择，也不打断文字选区。对比卡片不增加复制按钮。

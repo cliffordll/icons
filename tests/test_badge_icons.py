@@ -56,6 +56,36 @@ def distance(p, line):
 
 
 class BadgeIconTests(unittest.TestCase):
+    def test_every_delivered_badge_obeys_core_anchor_and_size_rules(self):
+        # Discover delivered members so future icons cannot miss a manual list.
+        found = 0
+        for path in (ROOT/'source/svgs/tools').glob('*.svg'):
+            root = ET.parse(path).getroot()
+            badge = root.find('.//'+NS+'g[@data-role="badge"]')
+            if badge is None:
+                continue
+            found += 1
+            with self.subTest(stem=path.stem):
+                bounds = BoundsPen(None)
+                for part in badge:
+                    parse_path(part.get('d'), bounds)
+                x0, y0, x1, y1 = bounds.bounds
+                center = (19, 12) if path.stem == 'sys-think-deep' else (17.5, 16.75)
+                self.assertAlmostEqual((x0+x1)/2, center[0], delta=0.001)
+                self.assertAlmostEqual((y0+y1)/2, center[1], delta=0.001)
+                expected = {'sys-assets': 9.5, 'user-send-download': 9.585,
+                            'file-doc-download': 9.585, 'sys-think-deep': 5.85}.get(path.stem, 10.5)
+                stroke = float(badge.get('stroke-width', '1.35'))
+                self.assertAlmostEqual(max(x1-x0, y1-y0)+stroke, expected, delta=0.007)
+        self.assertGreater(found, 0)
+
+    def test_builder_rejects_off_anchor_and_oversized_badges(self):
+        from scripts.build_badge_icons import Badge, circle, validate_badge
+        for invalid in [Badge('invalid', [circle(18, 17.5, 4.575)]),
+                        Badge('invalid', [circle(17.5, 17.5, 5)])]:
+            with self.assertRaises(ValueError):
+                validate_badge('new-unapproved-icon', invalid)
+
     def test_search_zoom_and_search_badge_share_magnifier_template(self):
         from fontTools.svgLib.path import SVGPath
         template = ET.parse(ROOT / 'scripts/icon_templates/magnifier.svg').getroot()
@@ -137,13 +167,26 @@ class BadgeIconTests(unittest.TestCase):
             point = tuple(map(float, pair.split(',')))
             self.assertAlmostEqual(min(distance(point, line) for line in lines)-1.35, 0.6, delta=0.004)
 
+    def test_asset_currency_preserves_cost_symbol_proportions(self):
+        cost = ET.parse(ROOT / 'source/svgs/tools/sys-cost.svg').getroot()
+        source = RecordingPen()
+        parse_path(cost.find('.//'+NS+'path').get('d'), source)
+        _, badge = read('sys-assets')
+        actual = RecordingPen()
+        parse_path(badge[0].get('d'), actual)
+        source_points = [p for _, points in source.value for p in points]
+        actual_points = [p for _, points in actual.value for p in points]
+        sx = (max(p[0] for p in actual_points)-min(p[0] for p in actual_points)) / (max(p[0] for p in source_points)-min(p[0] for p in source_points))
+        sy = (max(p[1] for p in actual_points)-min(p[1] for p in actual_points)) / (max(p[1] for p in source_points)-min(p[1] for p in source_points))
+        self.assertAlmostEqual(sx, sy)
+
     def test_subject_centering_keeps_badges_at_canvas_anchor(self):
         stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
                  'file-print-preview', 'file-clipboard-review', 'sys-location-search',
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search', 'sys-assets']
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -248,7 +291,7 @@ class BadgeIconTests(unittest.TestCase):
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search', 'sys-assets']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -264,7 +307,7 @@ class BadgeIconTests(unittest.TestCase):
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'file-image-search', 'sys-assets']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -275,9 +318,9 @@ class BadgeIconTests(unittest.TestCase):
                 stroke = float(badge.attrib.get('stroke-width', '1.35'))
                 width, height = x1-x0+stroke, y1-y0+stroke
                 is_download = stem in ('user-send-download', 'file-doc-download')
-                expected = 9.585 if is_download else 10.5
+                expected = 9.5 if stem == 'sys-assets' else (9.585 if is_download else 10.5)
                 self.assertAlmostEqual(max(width, height), expected, delta=0.007)
-                min_expected = 8.982 if is_download else 9.42
+                min_expected = 6.880357143 if stem == 'sys-assets' else (8.982 if is_download else 9.42)
                 self.assertGreaterEqual(min(width, height), min_expected-0.007)
                 if is_download:
                     self.assertAlmostEqual(min(width, height), min_expected, delta=0.007)
@@ -288,7 +331,7 @@ class BadgeIconTests(unittest.TestCase):
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',
                  'user-send-download', 'user-send-percent', 'file-clipboard-paste',
-                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'sys-think-deep', 'file-image-search']
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit', 'sys-think-deep', 'file-image-search', 'sys-assets']
         for stem in stems:
             with self.subTest(stem=stem):
                 back, badge = read(stem)

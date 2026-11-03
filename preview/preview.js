@@ -151,12 +151,17 @@
     const grid = $('grid'); grid.replaceChildren();
     if (!visible.length) grid.append(node('p','empty','没有匹配图标，试试其他名称或分组。'));
     for (const icon of visible) {
-      const selected = state.selected.includes(key(icon)), card = node('button','card' + (selected ? ' selected' : ''));
-      card.type = 'button'; card.setAttribute('aria-pressed',String(selected)); card.title = (selected ? '移出对比：' : '加入对比：') + stem(icon);
-      card.append(node('span','select-indicator','✓'));
+      const selected = state.selected.includes(key(icon)), card = node('article','card' + (selected ? ' selected' : ''));
+      const select = node('button','card-select'); select.type = 'button';
+      select.setAttribute('aria-pressed',String(selected));
+      select.title = (selected ? '移出对比：' : '加入对比：') + stem(icon);
+      select.setAttribute('aria-label',select.title);
+      select.append(node('span','select-indicator','✓'));
       const art = node('div','art preview-surface'), box = canvas(icon,Number(state.size)); box.querySelector('img').loading = 'lazy'; art.append(box);
-      card.append(art,node('span','card-name',stem(icon)),node('span','card-label',icon.label + (state.mode === 'svg' && !icon.vector_source ? ' · PNG' : '') + (Number(state.size)>48 && !(state.mode === 'svg' && icon.vector_source) ? ' · 原图' : '')));
-      card.onclick = () => toggle(icon); grid.append(card);
+      select.append(art); select.onclick = () => toggle(icon);
+      const name = node('span','card-name',stem(icon)); name.title = '选中文字后按 Ctrl+C 复制名称';
+      card.append(select,name,node('span','card-label',icon.label + (state.mode === 'svg' && !icon.vector_source ? ' · PNG' : '') + (Number(state.size)>48 && !(state.mode === 'svg' && icon.vector_source) ? ' · 原图' : '')));
+      grid.append(card);
     }
     comparison();
   }

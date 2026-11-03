@@ -27,6 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STROKE = 1.35
 GAP = 0.6
 BADGE_SIZE = 10.5
+YUAN_BADGE_SIZE = 9.5  # Optical compensation for the dense currency strokes.
 BADGE_OFFSET_Y = -0.75
 
 
@@ -225,6 +226,16 @@ class Badge:
 def glyph(profile, dx=0, dy=0):
     if profile == 'search':
         return Badge(profile, SEARCH, circles=[(SEARCH_X, SEARCH_Y, SEARCH_RADIUS)])
+    if profile == 'yuan':
+        # Reuse the cost symbol, with a smaller envelope for optical balance.
+        source = paths('sys-cost')[0]
+        bounds = BoundsPen(None)
+        parse_path(source, bounds)
+        x0, y0, x1, y1 = bounds.bounds
+        scale = (YUAN_BADGE_SIZE-STROKE)/max(x1-x0, y1-y0)
+        d = resize_path(source, scale, scale,
+                        (x0+x1)/2, (y0+y1)/2, 17.5, 17.5)
+        return Badge(profile, [d])
     if profile == 'off':
         radius = (BADGE_SIZE-STROKE)/2
         diagonal = radius / math.sqrt(2)
@@ -418,6 +429,7 @@ def specs():
     result = {
         'sys-calendar-clock': (calendar_body, glyph('clock'), ''),
         'sys-think-deep': (thinking, glyph('thinking-plus'), ''),
+        'sys-assets': (full_geometry('sys-cube'), glyph('yuan'), ''),
         'file-image-search': (image_body, glyph('search'), ''),
         'net-cloud-search': (transform('M21 13.5c0 2.5-2 4.5-4.5 4.5h-10'
                                       'a4 4 0 0 1-.6-7.95A6.2 6.2 0 0 1 18 8.5'
@@ -468,6 +480,27 @@ def centering_offset(background, extra):
     return 12-(x0+x1)/2, 12-(y0+y1)/2
 
 
+def validate_badge(stem, badge):
+    """Enforce DESIGN.md's core anchor/size rules before producing an SVG."""
+    bounds = BoundsPen(None)
+    for d in badge.glyphs:
+        parse_path(d, bounds)
+    x0, y0, x1, y1 = bounds.bounds
+    cx, cy = (x0+x1)/2, (y0+y1)/2
+    # Exceptions belong to specific confirmed icons, not every use of a profile.
+    target_center = (19, 12) if stem == 'sys-think-deep' else (17.5, 16.75)
+    target_size = {'sys-assets': YUAN_BADGE_SIZE,
+                   'user-send-download': 9.585,
+                   'file-doc-download': 9.585,
+                   'sys-think-deep': 5.85}.get(stem, BADGE_SIZE)
+    stroke = badge.edge if badge.filled else STROKE
+    size = max(x1-x0, y1-y0)+stroke
+    if max(abs(cx-target_center[0]), abs(cy-target_center[1])) > 0.001:
+        raise ValueError(f'{stem}: badge center {(cx, cy)} must be {target_center}')
+    if abs(size-target_size) > 0.007:
+        raise ValueError(f'{stem}: visible badge size {size} must be {target_size}')
+
+
 def build(names=None):
     results = {}
     selected = specs()
@@ -477,6 +510,7 @@ def build(names=None):
             raise ValueError(f'Unknown badge icons: {sorted(unknown)}')
         selected = {name: selected[name] for name in names}
     for stem, (background, badge, extra) in selected.items():
+        validate_badge(stem, badge)
         complete_background = full_geometry('user-send') if stem.startswith('user-send-') else background
         dx, dy = centering_offset(complete_background, extra)
         # Move the uncut subject first, then recalculate its cuts against the
@@ -498,6 +532,14 @@ def build(names=None):
                 raise ValueError(f'{stem}: both wings must meet the badge clearance band')
             background = transform('M21 3 3 10.2 10.2 13.8 21 3', dx, dy) + left + right
             cuts = left_points + right_points
+        elif stem == 'sys-assets':
+            # Keep the center edge only up to its first currency-symbol occlusion.
+            # Do not restore the short lower stub beside the currency symbol.
+            shell, center_edge = background.rsplit('M', 1)
+            background, cuts = clip(shell, badge)
+            center_edge, center_cuts = clip('M'+center_edge, badge, prefix=True)
+            background += center_edge
+            cuts += center_cuts
         else:
             background, cuts = clip(background, badge)
             if stem == 'sys-server-bolt':
