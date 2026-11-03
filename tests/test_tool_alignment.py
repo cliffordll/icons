@@ -14,25 +14,28 @@ from fontTools.svgLib.path import SVGPath, parse_path
 ROOT = Path(__file__).resolve().parents[1]
 NS = '{http://www.w3.org/2000/svg}'
 CENTERED = [
-    'edit-plus-circle', 'edit-minus-circle',
-    'view-move-left', 'view-move-right', 'view-move-up', 'view-move-down',
-    'sys-debug',
+    'view-sidebar-left', 'view-sidebar-right', 'view-sidebar-stack',
+    'view-panel-top', 'view-panel-bottom', 'view-split', 'sys-terminal', 'user-id-card',
+    'frame-circle-plus', 'frame-circle-minus',
+    'view-arrow-move-left', 'view-arrow-move-right', 'view-arrow-move-up', 'view-arrow-move-down',
+    'frame-plain-plus', 'frame-plain-minus', 'chart-area', 'sys-database',
+    'sys-debug', 'media-monitor', 'user-auth-login-square', 'user-auth-logout-square',
     'file-folder', 'file-folder-plus', 'file-folder-move', 'file-folder-favorite',
     'view-external',
-    'file-attach', 'net-wifi', 'sys-knowledge', 'user-users',
+    'file-attach', 'net-wifi', 'file-book-knowledge', 'user-avatar-group',
     'edit-clear', 'sys-brain', 'edit-pin', 'edit-hand',
-    'edit-pencil', 'lock-key', 'sys-extension', 'sys-dataflow',
-    'view-dark-mode', 'sys-tools', 'edit-scissors',
-    'play-volume-off', 'edit-char-count', 'edit-numbers-clear', 'edit-sort-alpha',
-    'info-about', 'info-help',
-    'sys-bomb', 'sys-skill', 'user-call', 'user-video-call',
-    'edit-text-add', 'edit-line-break-remove', 'edit-case-check',
-    'edit-handwriting', 'net-websocket', 'view-locations', 'file-tags',
-    'sys-run-debug', 'user-feedback', 'lock-lock', 'user-user', 'user-contact',
+    'edit-pencil', 'net-key', 'sys-extension', 'sys-dataflow',
+    'sys-mode-dark', 'sys-tools', 'edit-scissors',
+    'media-volume-off', 'edit-text-count', 'edit-text-numbers-clear', 'edit-text-sort-alpha',
+    'frame-circle-about', 'frame-circle-help',
+    'sys-bomb', 'sys-skill', 'user-call', 'user-call-video',
+    'edit-text-add', 'view-arrow-line-break-remove', 'edit-case-check',
+    'edit-handwriting', 'net-websocket', 'sys-locations', 'file-tags',
+    'sys-debug-start', 'user-thumbs-feedback', 'net-lock', 'user-avatar', 'user-avatar-contact',
     'edit-align-left', 'edit-align-center', 'edit-align-right', 'edit-columns',
     'edit-stripes', 'edit-text-off', 'file-barcode', 'file-image', 'file-qrcode', 'file-save',
-    'edit-plus-square', 'edit-minus-square', 'edit-change', 'view-list-bullet', 'view-list-circle',
-    'view-list-circle-two', 'view-list-square-two', 'view-list-square', 'task-batch', 'edit-list-ordered',
+    'frame-square-plus', 'frame-square-minus', 'frame-square-change', 'view-list-bullet', 'view-list-circle',
+    'view-list-circle-two', 'view-list-square-two', 'view-list-square', 'view-list-batch', 'view-list-ordered',
 ]
 
 
@@ -42,9 +45,105 @@ def visible_bounds(path):
 
 
 class ToolAlignmentTests(unittest.TestCase):
+    def test_assistant_and_sparkles_share_same_main_star(self):
+        shapes = []
+        for stem in ['sys-star-assistant', 'sys-star-sparkles']:
+            root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
+            group = root.find(NS+'g')
+            self.assertEqual(group.get('stroke-width'), '1.35')
+            path = group.find(NS+'path').get('d')
+            bounds, recording = BoundsPen(None), RecordingPen()
+            parse_path(path, bounds)
+            parse_path(path, recording)
+            x0, y0, x1, y1 = bounds.bounds
+            self.assertAlmostEqual(x1-x0, 16)
+            self.assertAlmostEqual(y1-y0, 16)
+            shapes.append([(cmd, tuple((round(x-(x0+x1)/2, 6), round(y-(y0+y1)/2, 6))
+                                      for x, y in points)) for cmd, points in recording.value])
+        self.assertEqual(shapes[0], shapes[1])
+        assistant = ET.parse(ROOT / 'source/svgs/tools/sys-star-assistant.svg').getroot()
+        small_bounds = []
+        for node in assistant.findall('.//'+NS+'path')[1:]:
+            pen = BoundsPen(None)
+            parse_path(node.get('d'), pen)
+            small_bounds.append(pen.bounds)
+        self.assertAlmostEqual(small_bounds[0][0], small_bounds[1][0])
+        self.assertAlmostEqual(small_bounds[0][2], small_bounds[1][2])
+
+    def test_sidebar_pair_shares_frame_and_mirrored_dividers(self):
+        roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
+                 for stem in ['view-sidebar-left', 'view-sidebar-right']]
+        self.assertEqual(roots[0].find('.//'+NS+'rect').attrib,
+                         roots[1].find('.//'+NS+'rect').attrib)
+        bounds = []
+        for root in roots:
+            pen = BoundsPen(None)
+            parse_path(root.find('.//'+NS+'path').get('d'), pen)
+            bounds.append(pen.bounds)
+        self.assertAlmostEqual(bounds[0][0]+bounds[1][0], 24)
+        self.assertEqual(bounds[0][1::2], bounds[1][1::2])
+
+    def test_plain_plus_and_minus_share_horizontal_glyph(self):
+        plus = ET.parse(ROOT / 'source/svgs/tools/frame-plain-plus.svg').getroot()
+        minus = ET.parse(ROOT / 'source/svgs/tools/frame-plain-minus.svg').getroot()
+        self.assertEqual(plus.findall('.//'+NS+'path')[-1].get('d'),
+                         minus.find('.//'+NS+'path').get('d'))
+
+    def test_move_arrows_remain_one_rotated_family(self):
+        from fontTools.pens.transformPen import TransformPen
+        left = ET.parse(ROOT / 'source/svgs/tools/view-arrow-move-left.svg').find('.//'+NS+'path').get('d')
+        rotations = [('right', (-1, 0, 0, -1, 24, 24)),
+                     ('up', (0, 1, -1, 0, 24, 0)), ('down', (0, -1, 1, 0, 0, 24))]
+        for direction, matrix in rotations:
+            expected, actual = RecordingPen(), RecordingPen()
+            parse_path(left, TransformPen(expected, matrix))
+            node = ET.parse(ROOT / 'source/svgs/tools' / ('view-arrow-move-'+direction+'.svg')).find('.//'+NS+'path')
+            parse_path(node.get('d'), actual)
+            self.assertEqual([cmd for cmd, _ in expected.value], [cmd for cmd, _ in actual.value])
+            for (_, ep), (_, ap) in zip(expected.value, actual.value):
+                for e, a in zip(ep, ap):
+                    self.assertAlmostEqual(e[0], a[0])
+                    self.assertAlmostEqual(e[1], a[1])
+
+    def test_square_login_logout_are_mirrored(self):
+        from fontTools.pens.transformPen import TransformPen
+        roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
+                 for stem in ['user-auth-logout-square', 'user-auth-login-square']]
+        for original, mirrored in zip(roots[0].findall('.//'+NS+'path'), roots[1].findall('.//'+NS+'path')):
+            expected, actual = RecordingPen(), RecordingPen()
+            parse_path(original.get('d'), TransformPen(expected, (-1, 0, 0, 1, 24, 0)))
+            parse_path(mirrored.get('d'), actual)
+            self.assertEqual([cmd for cmd, _ in expected.value], [cmd for cmd, _ in actual.value])
+            for (_, ep), (_, ap) in zip(expected.value, actual.value):
+                for e, a in zip(ep, ap):
+                    self.assertAlmostEqual(e[0], a[0])
+                    self.assertAlmostEqual(e[1], a[1])
+
+    def test_monitor_shares_player_screen_and_short_stand(self):
+        player = ET.parse(ROOT / 'source/svgs/tools/media-monitor-play.svg').getroot().find(NS+'g')
+        monitor = ET.parse(ROOT / 'source/svgs/tools/media-monitor.svg').getroot().find(NS+'g')
+        self.assertEqual(len(monitor), 2)
+        for actual, expected in zip(monitor, list(player)[:2]):
+            self.assertEqual(actual.tag, expected.tag)
+            self.assertEqual(actual.attrib, expected.attrib)
+        pen = RecordingPen()
+        parse_path(monitor.find(NS+'path').get('d'), pen)
+        self.assertAlmostEqual(pen.value[1][1][0][1]-pen.value[0][1][0][1], 3.2)
+
+
+    def test_resize_square_pair_shares_frame_and_rendered_bounds(self):
+        stems = ['view-arrow-resize-square', 'view-arrow-resize-square-in']
+        roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot() for stem in stems]
+        self.assertEqual(roots[0].find('.//'+NS+'rect').attrib,
+                         roots[1].find('.//'+NS+'rect').attrib)
+        for size in (384, 24, 30, 36, 48):
+            folder = ROOT / ('source' if size == 384 else str(size)) / 'tools'
+            self.assertEqual(visible_bounds(folder / (stems[0]+'.png')),
+                             visible_bounds(folder / (stems[1]+'.png')))
+
     def test_horizontal_bars_are_rotated_vertical_bars(self):
-        vertical = ET.parse(ROOT / 'source/svgs/tools/view-chart-bar-plain.svg').getroot()
-        horizontal = ET.parse(ROOT / 'source/svgs/tools/view-chart-bar-horizontal.svg').getroot()
+        vertical = ET.parse(ROOT / 'source/svgs/tools/chart-bar-plain.svg').getroot()
+        horizontal = ET.parse(ROOT / 'source/svgs/tools/chart-bar-horizontal.svg').getroot()
         vbars, hbars = vertical.findall('.//'+NS+'rect'), horizontal.findall('.//'+NS+'rect')
         self.assertEqual(len(vbars), 3)
         self.assertEqual(len(hbars), 3)
@@ -56,7 +155,7 @@ class ToolAlignmentTests(unittest.TestCase):
             self.assertEqual(v.get('rx'), h.get('rx'))
 
     def test_bar_and_line_charts_share_frame_and_rendered_bounds(self):
-        stems = ['view-chart-bar', 'view-chart-line']
+        stems = ['chart-bar', 'chart-line']
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot() for stem in stems]
         self.assertEqual(roots[0].find('.//'+NS+'rect').attrib,
                          roots[1].find('.//'+NS+'rect').attrib)
@@ -66,10 +165,11 @@ class ToolAlignmentTests(unittest.TestCase):
                              visible_bounds(folder / (stems[1]+'.png')))
 
     def test_circle_controls_share_one_frame_and_canvas_bounds(self):
-        stems = ['play-wave-circle', 'view-arrow-up-circle', 'view-arrow-down-circle',
-                 'play-stop-circle',
-                 'play-start-circle', 'play-pause-circle', 'task-retry-circle']
-        reference = ET.parse(ROOT / 'source/svgs/tools/edit-plus-circle.svg').getroot()
+        stems = ['frame-circle-wave', 'frame-circle-arrow-up', 'frame-circle-arrow-down',
+                 'frame-circle-arrow-to-top', 'frame-circle-arrow-to-bottom',
+                 'frame-circle-stop',
+                 'frame-circle-start', 'frame-circle-pause', 'frame-circle-retry']
+        reference = ET.parse(ROOT / 'source/svgs/tools/frame-circle-plus.svg').getroot()
         expected_frame = reference.find('.//'+NS+'circle').attrib
         for stem in stems:
             with self.subTest(stem=stem):
@@ -79,20 +179,20 @@ class ToolAlignmentTests(unittest.TestCase):
                 self.assertEqual({k: v for k, v in frame.attrib.items() if k != 'data-role'},
                                  expected_frame)
                 for size in (384, 24, 30, 36, 48):
-                    base = (ROOT / 'source/tools/edit-plus-circle.png' if size == 384 else
-                            ROOT / str(size) / 'tools/edit-plus-circle.png')
+                    base = (ROOT / 'source/tools/frame-circle-plus.png' if size == 384 else
+                            ROOT / str(size) / 'tools/frame-circle-plus.png')
                     actual = (ROOT / 'source/tools' / (stem+'.png') if size == 384 else
                               ROOT / str(size) / 'tools' / (stem+'.png'))
                     self.assertEqual(visible_bounds(actual), visible_bounds(base))
 
     def test_full_circle_family_shares_outer_frame(self):
-        reference = ET.parse(ROOT / 'source/svgs/tools/edit-plus-circle.svg').getroot()
+        reference = ET.parse(ROOT / 'source/svgs/tools/frame-circle-plus.svg').getroot()
         expected = reference.find('.//'+NS+'circle').attrib
-        stems = ['edit-minus-circle', 'info-about', 'info-help', 'info-request-id', 'info-clock',
-                 'net-globe', 'play-voice', 'play-wave-circle', 'play-start-circle',
-                 'play-stop-circle', 'play-pause-circle', 'task-retry-circle',
-                 'user-smile', 'view-arrow-up-circle', 'view-arrow-down-circle',
-                 'view-compass']
+        stems = ['frame-circle-minus', 'frame-circle-about', 'frame-circle-help', 'sys-request-id', 'frame-circle-clock',
+                 'net-globe', 'frame-circle-voice', 'frame-circle-wave', 'frame-circle-start',
+                 'frame-circle-stop', 'frame-circle-pause', 'frame-circle-retry',
+                 'frame-circle-smile', 'frame-circle-arrow-up', 'frame-circle-arrow-down',
+                 'frame-circle-compass']
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -104,11 +204,11 @@ class ToolAlignmentTests(unittest.TestCase):
                 for size in (384, 24, 30, 36, 48):
                     folder = ROOT / ('source' if size == 384 else str(size)) / 'tools'
                     self.assertEqual(visible_bounds(folder / (stem+'.png')),
-                                     visible_bounds(folder / 'edit-plus-circle.png'))
+                                     visible_bounds(folder / 'frame-circle-plus.png'))
 
     def test_history_hands_match_clock_geometry_and_stroke(self):
-        clock = ET.parse(ROOT / 'source/svgs/tools/info-clock.svg').getroot()
-        history = ET.parse(ROOT / 'source/svgs/tools/info-history.svg').getroot()
+        clock = ET.parse(ROOT / 'source/svgs/tools/frame-circle-clock.svg').getroot()
+        history = ET.parse(ROOT / 'source/svgs/tools/view-arrow-ring-history.svg').getroot()
         clock_hand = clock.findall('.//'+NS+'path')[-1]
         history_hand = history.findall('.//'+NS+'path')[-1]
         clock_pen, history_pen = RecordingPen(), RecordingPen()
@@ -122,7 +222,7 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_zoom_pair_shares_lens_and_handle_at_search_scale(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
-                 for stem in ['view-zoom-in', 'view-zoom-out']]
+                 for stem in ['sys-search-plus', 'sys-search-minus']]
         self.assertEqual(roots[0].find('.//'+NS+'circle').attrib,
                          roots[1].find('.//'+NS+'circle').attrib)
         handles = []
@@ -131,10 +231,10 @@ class ToolAlignmentTests(unittest.TestCase):
             parse_path(root.find('.//'+NS+'path').attrib['d'], pen)
             handles.append(pen.value[:2])
         self.assertEqual(handles[0], handles[1])
-        self.assertEqual(visible_bounds(ROOT / 'source/tools/view-zoom-in.png'),
-                         visible_bounds(ROOT / 'source/tools/view-zoom-out.png'))
-        reference = visible_bounds(ROOT / 'source/tools/view-search.png')
-        actual = visible_bounds(ROOT / 'source/tools/view-zoom-in.png')
+        self.assertEqual(visible_bounds(ROOT / 'source/tools/sys-search-plus.png'),
+                         visible_bounds(ROOT / 'source/tools/sys-search-minus.png'))
+        reference = visible_bounds(ROOT / 'source/tools/sys-search.png')
+        actual = visible_bounds(ROOT / 'source/tools/sys-search-plus.png')
         self.assertEqual(actual, reference)
 
     def test_folder_family_keeps_shared_vertical_alignment_and_closed_body(self):
@@ -150,7 +250,7 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_edit_pair_keeps_shared_frame_centered(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
-                 for stem in ['edit-edit', 'edit-edit-square']]
+                 for stem in ['edit-pencil-frame-simple', 'edit-pencil-frame']]
         frames = [root.find('.//'+NS+'path') for root in roots]
         self.assertEqual(frames[0].attrib['d'], frames[1].attrib['d'])
         pen = BoundsPen(None)
@@ -161,7 +261,7 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_volume_pair_shares_speaker_and_mute_cross_vertical_axis(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
-                 for stem in ['play-volume', 'play-volume-off']]
+                 for stem in ['media-volume', 'media-volume-off']]
         paths = [root.findall('.//'+NS+'path') for root in roots]
         self.assertEqual(paths[0][0].attrib['d'], paths[1][0].attrib['d'])
         for path in paths[1]:
@@ -171,7 +271,7 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_boxed_plus_minus_and_change_share_symbol_geometry(self):
         groups = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot().find(NS+'g')
-                  for stem in ['edit-plus-square', 'edit-minus-square', 'edit-change']]
+                  for stem in ['frame-square-plus', 'frame-square-minus', 'frame-square-change']]
         plus, minus, change = [group.findall(NS+'path') for group in groups]
         self.assertEqual(plus[0].attrib['d'], minus[0].attrib['d'])
         lengths = []
@@ -187,7 +287,7 @@ class ToolAlignmentTests(unittest.TestCase):
     def test_list_family_shares_rows_ink_gap_and_right_edge(self):
         counts = {'view-list-circle': 3, 'view-list-circle-two': 2,
                   'view-list-square': 3, 'view-list-square-two': 2,
-                  'task-batch': 3, 'edit-list-ordered': 2}
+                  'view-list-batch': 3, 'view-list-ordered': 2}
         shared_rows = {}
         for stem, count in counts.items():
             with self.subTest(stem=stem):
@@ -222,7 +322,7 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_task_batch_reuses_empty_square_layout_and_keeps_check_inside(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
-                 for stem in ['task-batch', 'view-list-square']]
+                 for stem in ['view-list-batch', 'view-list-square']]
         for role in ['marker', 'row']:
             self.assertEqual([e.attrib for e in roots[0].findall('.//*[@data-role="'+role+'"]')],
                              [e.attrib for e in roots[1].findall('.//*[@data-role="'+role+'"]')])
@@ -270,13 +370,15 @@ class ToolAlignmentTests(unittest.TestCase):
             self.assertAlmostEqual(gap, 0.6, delta=0.000001)
             self.assertLess(min(math.dist((x, y), p) for p in endpoints), 0.000001)
 
-    def test_image_and_qrcode_share_grid_size_without_scaled_strokes(self):
+    def test_image_and_qrcode_keep_approved_sizes_without_scaled_strokes(self):
         for stem in ['file-image', 'file-qrcode']:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
                 pen = BoundsPen(None)
                 SVGPath.fromstring(ET.tostring(root)).draw(pen)
-                for actual, expected in zip(pen.bounds, (3.675, 3.675, 20.325, 20.325)):
+                expected_bounds = ((3.42525, 3.42525, 20.57475, 20.57475) if stem == 'file-image'
+                                   else (3.675, 3.675, 20.325, 20.325))
+                for actual, expected in zip(pen.bounds, expected_bounds):
                     self.assertAlmostEqual(actual, expected, delta=0.001)
                 self.assertEqual(root.find(NS+'g').attrib['stroke-width'], '1.35')
                 self.assertTrue(all('transform' not in node.attrib for node in root.iter()))
@@ -286,16 +388,20 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_framed_symbols_share_bounds_and_have_inner_clearance(self):
         stems = ['edit-align-right-frame', 'edit-text-vertical-frame', 'sys-html-round',
-                 'lock-lock-frame', 'lock-password-frame', 'lock-key-frame',
-                 'edit-plus-square', 'edit-minus-square', 'edit-change']
-        outer = {'x': '3.675', 'y': '3.675', 'width': '16.65', 'height': '16.65', 'rx': '0.6'}
+                 'net-lock-frame', 'net-password-frame', 'net-key-frame',
+                 'frame-square-plus', 'frame-square-minus', 'frame-square-change',
+                 'view-arrow-resize-square', 'view-arrow-resize-square-in', 'chart-bar', 'chart-line',
+                 'file-image', 'sys-calendar-check', 'sys-calendar-smile']
+        outer = {'x': '3.42525', 'y': '3.42525', 'width': '17.1495', 'height': '17.1495', 'rx': '0.6'}
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
                 group = root.find(NS+'g')
-                self.assertEqual(group[0].attrib, outer)
+                self.assertEqual({key: group[0].get(key) for key in outer}, outer)
                 self.assertEqual(group.attrib['stroke-width'], '1.35')
                 self.assertTrue(all('transform' not in node.attrib for node in root.iter()))
+                if stem in ['file-image', 'sys-calendar-check', 'sys-calendar-smile']:
+                    continue
                 for element in list(group)[1:]:
                     pen = BoundsPen(None)
                     wrapper = ET.Element(NS+'svg')
@@ -303,14 +409,14 @@ class ToolAlignmentTests(unittest.TestCase):
                     SVGPath.fromstring(ET.tostring(wrapper)).draw(pen)
                     x0, y0, x1, y1 = pen.bounds
                     half_stroke = 0 if element.attrib.get('stroke') == 'none' else 0.675
-                    # Border's inner edges are 4.35 and 19.65; measure ink edges.
-                    padding = min(x0-half_stroke-4.35, y0-half_stroke-4.35,
-                                  19.65-x1-half_stroke, 19.65-y1-half_stroke)
+                    # Enlarged border's inner edges; measure ink edges.
+                    padding = min(x0-half_stroke-4.10025, y0-half_stroke-4.10025,
+                                  19.89975-x1-half_stroke, 19.89975-y1-half_stroke)
                     self.assertGreaterEqual(padding, 1.2)
 
     def test_text_crop_keeps_fullscreen_corners(self):
         crop = ET.parse(ROOT / 'source/svgs/tools/edit-text-crop.svg').getroot()
-        fullscreen = ET.parse(ROOT / 'source/svgs/tools/view-fullscreen.svg').getroot()
+        fullscreen = ET.parse(ROOT / 'source/svgs/tools/view-arrow-fullscreen.svg').getroot()
         self.assertEqual(crop.find('.//'+NS+'path').attrib['d'],
                          fullscreen.find('.//'+NS+'path').attrib['d'])
 
@@ -325,7 +431,7 @@ class ToolAlignmentTests(unittest.TestCase):
 
     def test_lock_pair_shares_body_keyhole_and_stem(self):
         roots = [ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
-                 for stem in ['lock-lock', 'lock-unlock']]
+                 for stem in ['net-lock', 'net-lock-open']]
         for role in ['lock-body', 'key-hole', 'key-stem']:
             elements = [root.find('.//*[@data-role="'+role+'"]') for root in roots]
             self.assertIsNotNone(elements[0], role)
@@ -339,7 +445,7 @@ class ToolAlignmentTests(unittest.TestCase):
             self.assertEqual(hole.attrib['r'], '1')
         # The open shackle changes its upper bound. Align the shared body,
         # rather than independently moving the unlock icon by its whole bbox.
-        x0, y0, x1, y1 = visible_bounds(ROOT / 'source/tools/lock-unlock.png')
+        x0, y0, x1, y1 = visible_bounds(ROOT / 'source/tools/net-lock-open.png')
         self.assertAlmostEqual((x0+x1)/32, 12, delta=0.04)
         self.assertLessEqual(abs((y0+y1)/32-12), 0.2)
 

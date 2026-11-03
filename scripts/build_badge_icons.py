@@ -18,6 +18,11 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.transform import Transform
 from fontTools.svgLib.path import SVGPath, parse_path
 
+if __package__:
+    from . import control_geometry as controls
+else:
+    import control_geometry as controls
+
 ROOT = Path(__file__).resolve().parents[1]
 STROKE = 1.35
 GAP = 0.6
@@ -226,6 +231,27 @@ def glyph(profile, dx=0, dy=0):
         return Badge(profile, [circle(17.5, 17.5, radius),
                               f'M{17.5-diagonal} {17.5+diagonal}L{17.5+diagonal} {17.5-diagonal}'],
                      circles=[(17.5, 17.5, radius)])
+    if profile == 'pencil':
+        source = full_geometry('edit-pencil')
+        pen = BoundsPen(None)
+        parse_path(source, pen)
+        x0, y0, x1, y1 = pen.bounds
+        scale = (BADGE_SIZE-STROKE)/max(x1-x0, y1-y0)
+        d = resize_path(source, scale, scale, (x0+x1)/2, (y0+y1)/2, 17.5, 17.5)
+        outer = d.split('Z')[0]+'Z'
+        # Compact document edit keeps the pencil silhouette, omitting its two seams.
+        return Badge(profile, [outer], solids=[outer])
+    if profile == 'clock':
+        source = ET.parse(ROOT / 'source/svgs/tools/frame-circle-clock.svg').getroot()
+        source_circle = source.find('.//{http://www.w3.org/2000/svg}circle')
+        source_radius = float(source_circle.get('r'))
+        radius = (BADGE_SIZE-STROKE)/2
+        hand = paths('frame-circle-clock')[0]
+        hand = resize_path(hand, 0.8*radius/source_radius, 0.8*radius/source_radius,
+                           float(source_circle.get('cx')), float(source_circle.get('cy')),
+                           17.5, 17.5)
+        return Badge(profile, [circle(17.5, 17.5, radius), hand],
+                     circles=[(17.5, 17.5, radius)])
     if profile == 'code':
         return Badge(profile, CODE, solids=CODE_SILHOUETTE)
     if profile == 'download':
@@ -319,11 +345,11 @@ def prune_short_islands(d, cuts, minimum):
     return ''.join(output), cuts
 
 
-def omit_bottom_corner_island(d, cuts, complete_outline):
+def omit_bottom_corner_island(d, cuts, complete_outline, corner_band=0.6):
     """Stop selected clipboard or document bottom edges at the badge.
 
-    Applied only to file-review and file-search, not as a global length rule.
-    Only a detached run wholly inside the bottom 0.6px corner band is removed.
+    Applied only to registered clipboard/document exceptions, not a global length rule.
+    Only a detached run wholly inside the selected bottom corner band is removed.
     """
     bounds = BoundsPen(None)
     parse_path(complete_outline, bounds)
@@ -337,7 +363,7 @@ def omit_bottom_corner_island(d, cuts, complete_outline):
     for group in groups:
         detached = all(any(math.dist(end, cut) < 1e-5 for cut in cuts)
                        for end in (group[0][0], group[-1][-1]))
-        if detached and all(p[1] >= bottom-0.6-1e-5 for segment in group for p in segment):
+        if detached and all(p[1] >= bottom-corner_band-1e-5 for segment in group for p in segment):
             continue
         kept.extend(group)
     ends = [p for segment in kept for p in (segment[0], segment[-1])]
@@ -351,10 +377,12 @@ def omit_bottom_corner_island(d, cuts, complete_outline):
 
 
 def specs():
-    monitor = transform(rectangle(3, 3.375, 16.95, 12.25)
-                        + 'M11.5 15.625V20.25M8.5 20.25h6', dy=0.1875)
-    pin_hole = ET.parse(ROOT / 'source/svgs/tools/view-location.svg').find('.//{http://www.w3.org/2000/svg}circle')
-    pin = (transform(paths('view-location')[0], dy=0.25)
+    monitor_pen = SVGPathPen(None)
+    SVGPath.fromstring('<svg xmlns="http://www.w3.org/2000/svg">'
+                       + controls.monitor() + '</svg>').draw(monitor_pen)
+    monitor = monitor_pen.getCommands()
+    pin_hole = ET.parse(ROOT / 'source/svgs/tools/sys-location.svg').find('.//{http://www.w3.org/2000/svg}circle')
+    pin = (transform(paths('sys-location')[0], dy=0.25)
            + circle(float(pin_hole.attrib['cx']), float(pin_hole.attrib['cy'])+0.25,
                     float(pin_hole.attrib['r'])))
     printer = ('M6 17.5H3.6q-.6 0-.6-.6V9.1q0-.6.6-.6h16.8q.6 0 .6.6'
@@ -365,34 +393,43 @@ def specs():
                                'q.6 0 .6-.6V5.1q0-.6-.6-.6H16'
                                + rectangle(8, 2.5, 8, 4), dx=-1)
     clipboard = clipboard_body + transform('M8 10h4M8 14h2', dx=-1)
-    document = (ET.parse(ROOT / 'source/svgs/tools/file-file.svg')
+    document = (ET.parse(ROOT / 'source/svgs/tools/file-doc.svg')
                 .find('.//{http://www.w3.org/2000/svg}path[@id="document"]')
                 .attrib['d'])
+    calendar = ET.parse(ROOT / 'source/svgs/tools/sys-calendar-check.svg').getroot()
+    calendar_frame = calendar.find('.//{http://www.w3.org/2000/svg}rect')
+    calendar_pen = SVGPathPen(None)
+    SVGPath.fromstring('<svg xmlns="http://www.w3.org/2000/svg">'
+                       + ET.tostring(calendar_frame, encoding='unicode') + '</svg>').draw(calendar_pen)
+    # Reuse the header separator only; the completion check is a different variant.
+    calendar_body = calendar_pen.getCommands() + 'M'+paths('sys-calendar-check')[0].split('M')[1]
     globe = full_geometry('net-globe')
     server = rectangle(3.675, 3.675, 16.65, 7) + rectangle(3.675, 13.325, 16.65, 7)
     result = {
+        'sys-calendar-clock': (calendar_body, glyph('clock'), ''),
         'net-cloud-search': (transform('M21 13.5c0 2.5-2 4.5-4.5 4.5h-10'
                                       'a4 4 0 0 1-.6-7.95A6.2 6.2 0 0 1 18 8.5'
                                       'c2.3.5 3.4 2.6 3 5', dy=-0.75), glyph('search'), ''),
         'net-globe-search': (globe, glyph('search'), ''),
         'net-globe-off': (globe, glyph('off'), ''),
-        'lock-shield-search': (transform(paths('lock-shield')[0], -0.9375, -0.25), glyph('search'), ''),
+        'net-shield-search': (transform(paths('net-shield')[0], -0.9375, -0.25), glyph('search'), ''),
         'file-print-preview': (transform(printer, -0.25, -0.5), glyph('search'),
                                f'<path fill="#444444" stroke="none" d="{circle(17.35,10.3,.675)}"/>'),
-        'file-review': (clipboard, glyph('search'), ''),
-        'file-search': (document, glyph('search'), ''),
-        'file-download': (document, glyph('download'), ''),
-        'edit-paste': (clipboard_body, glyph('paper'), ''),
-        'view-location-search': (pin, glyph('search'), ''),
-        'view-location-settings': (pin, glyph('gear'), ''),
-        'play-player-setting': (monitor, glyph('gear'), ''),
+        'file-clipboard-review': (clipboard, glyph('search'), ''),
+        'file-doc-search': (document, glyph('search'), ''),
+        'file-doc-download': (document, glyph('download'), ''),
+        'file-doc-edit': (document, glyph('pencil'), ''),
+        'file-clipboard-paste': (clipboard_body, glyph('paper'), ''),
+        'sys-location-search': (pin, glyph('search'), ''),
+        'sys-location-settings': (pin, glyph('gear'), ''),
+        'media-monitor-settings': (monitor, glyph('gear'), ''),
         'file-folder-settings': (folder_geometry(), glyph('gear'), ''),
-        'sys-component-settings': (transformed_path_geometry('sys-extension'), glyph('gear'), ''),
-        'view-column-settings': (full_geometry('view-menu'), glyph('gear'), ''),
-        'user-add': (full_geometry('user-user'), glyph('plus'), ''),
-        'sys-remote': (monitor, glyph('code'), ''),
-        'view-map-code': (paths('view-map')[0], glyph('code'), ''),
-        'net-server-bolt': (server + 'M11 7.175h6M11 16.825h6', glyph('bolt'),
+        'sys-extension-settings': (transformed_path_geometry('sys-extension'), glyph('gear'), ''),
+        'view-list-column-settings': (full_geometry('view-menu'), glyph('gear'), ''),
+        'user-avatar-add': (full_geometry('user-avatar'), glyph('plus'), ''),
+        'media-monitor-code': (monitor, glyph('code'), ''),
+        'sys-map-code': (paths('sys-map')[0], glyph('code'), ''),
+        'sys-server-bolt': (server + 'M11 7.175h6M11 16.825h6', glyph('bolt'),
                             f'<path fill="#444444" stroke="none" d="{circle(7,7.175,.8)+circle(7,16.825,.8)}"/>'),
     }
     for name, profile in [('code', 'code'), ('download', 'download'), ('percent', 'percent')]:
@@ -451,9 +488,11 @@ def build(names=None):
             cuts = left_points + right_points
         else:
             background, cuts = clip(background, badge)
-            if stem == 'net-server-bolt':
+            if stem == 'sys-server-bolt':
                 background, cuts = prune_short_islands(background, cuts, minimum=1.6)
-            elif stem in ('file-review', 'file-search'):
+            elif stem == 'file-doc-edit':
+                background, cuts = omit_bottom_corner_island(background, cuts, complete_background, corner_band=1.0)
+            elif stem in ('file-clipboard-review', 'file-doc-search'):
                 background, cuts = omit_bottom_corner_island(background, cuts, complete_background)
         for p in cuts:
             clearance = badge.distance(p)-STROKE/2-badge.half_width

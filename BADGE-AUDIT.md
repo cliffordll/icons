@@ -8,14 +8,14 @@
 
 | 标记 | 图标 | 可见宽 × 高 |
 | --- | --- | --- |
-| 查询 | net-cloud-search、net-globe-search、lock-shield-search、file-print-preview、file-review、view-location-search | 10.5 × 10.5 |
-| 设置 | play-player-setting、view-location-settings | 10.5 × 约 10.494 |
-| 代码 | user-send-code、view-map-code | 10.5 × 约 9.424 |
-| 下载 | user-send-download、file-download | 约 8.982 × 9.585 |
+| 查询 | net-cloud-search、net-globe-search、net-shield-search、file-print-preview、file-clipboard-review、sys-location-search | 10.5 × 10.5 |
+| 设置 | media-monitor-settings、sys-location-settings | 10.5 × 约 10.494 |
+| 代码 | user-send-code、sys-map-code | 10.5 × 约 9.424 |
+| 下载 | user-send-download、file-doc-download | 约 8.982 × 9.585 |
 | 百分号 | user-send-percent | 10.5 × 约 9.585 |
-| 闪电 | net-server-bolt | 10.5 × 10.5 |
-| 远程连接（无框代码） | sys-remote | 10.5 × 约 9.424 |
-| 粘贴纸张 | edit-paste | 约 9.424 × 10.5 |
+| 闪电 | sys-server-bolt | 10.5 × 10.5 |
+| 远程连接（无框代码） | media-monitor-code | 10.5 × 约 9.424 |
+| 粘贴纸张 | file-clipboard-paste | 约 9.424 × 10.5 |
 
 所有标记最大尺寸不超过 10.5px；代码、百分号、纸张和下载为平衡视觉重量，另一方向约为 9.4～9.6px，其余约为 10.5×10.5。下载角标箭杆整体缩小 10%，箭头头部宽度对齐任务上传、下载箭头，为 7.632px；两处下载角标共用相同路径，包围盒约 8.982×9.585px。测试分别核对下载的宽高及其他角标的 10.5px 尺寸。
 
@@ -54,7 +54,7 @@ git diff --check
 仅重建部分组合时，使用完整文件名前缀：
 
 ```powershell
-python scripts/build_badge_icons.py --names user-send-code view-map-code
+python scripts/build_badge_icons.py --names user-send-code sys-map-code
 python scripts/render_tool_icons.py --names send-code map-code
 ```
 
@@ -68,9 +68,9 @@ python scripts/render_tool_icons.py --names send-code map-code
 
 15 个右下角标组合以完整背景主体（遮挡截断前，包含描边和填充细节）的包围盒独立居中到 `(12,12)`。角标固定在画布右下的统一锚点，可见包围盒中心 `(17.5,16.75)`，最大尺寸 10.5px，不随主体平移。此规则取代“主体与角标共同平移”。先居中完整主体，再按固定角标重算 0.6px 可见间距与断口，不能单独把成品角标搬回而保留旧断口。
 
-分批执行状态：生成器已改为“先移动完整主体，再按固定角标重新计算断口”，测试已检查独立主体中心和角标画布锚点。第一批8个图标已完成，等待用户查看：`play-player`、`play-player-setting`、`sys-remote`、`file-print-preview`、`file-review`、`edit-paste`、`net-cloud-search`、`lock-shield-search`。其中7个角标组合已按固定锚点重新生成断口，普通播放器同步居中。其余8个角标组合主体原本已居中，画布锚点实际不变。
+分批执行状态：生成器已改为“先移动完整主体，再按固定角标重新计算断口”，测试已检查独立主体中心和角标画布锚点。第一批8个图标已完成，等待用户查看：`media-monitor-play`、`media-monitor-settings`、`media-monitor-code`、`file-print-preview`、`file-clipboard-review`、`file-clipboard-paste`、`net-cloud-search`、`net-shield-search`。其中7个角标组合已按固定锚点重新生成断口，普通播放器同步居中。其余8个角标组合主体原本已居中，画布锚点实际不变。
 
-第一批合计同步8个SVG、40张PNG。`file-review` 经用户查看后采用与 `edit-paste` 一致的底边处理：省略遮挡断口后重新露出的右下短横线与圆角残片，不补线连到角标。保留的2个断口继续满足0.6px间距；全组测量点共46个。此为用户确认的单图标底角清理例外，不使用额外的残片长度阈值，角标大小与样式不变。
+第一批合计同步8个SVG、40张PNG。`file-clipboard-review` 经用户查看后采用与 `file-clipboard-paste` 一致的底边处理：省略遮挡断口后重新露出的右下短横线与圆角残片，不补线连到角标。保留的2个断口继续满足0.6px间距；全组测量点共46个。此为用户确认的单图标底角清理例外，不使用额外的残片长度阈值，角标大小与样式不变。
 
 已完成的临时调整计划已清理；角标的长期参数、断口与主体定位规则保留在本文及 DESIGN.md，后续变更继续采用分批展示审核。
 
@@ -88,8 +88,22 @@ python scripts/render_tool_icons.py --names send-code map-code
 
 ## 组件管理（2026-11-02）
 
-`sys-component-settings` 纳入共享生成器及角标回归覆盖，按用户最新要求，后景改为复用应用原嵌套平移后的 `sys-extension`，前景复用 gear；沿用 10.5px 尺寸、(17.5,16.75) 锚点和 0.6px 净距，不创建独立齿轮模板。
+`sys-extension-settings` 纳入共享生成器及角标回归覆盖，按用户最新要求，后景改为复用应用原嵌套平移后的 `sys-extension`，前景复用 gear；沿用 10.5px 尺寸、(17.5,16.75) 锚点和 0.6px 净距，不创建独立齿轮模板。
 
 ## 列管理（2026-11-02）
 
-`view-column-settings` 复用 `view-menu` 的完整横线主体和共享 gear 模板，使用统一角标锚点、尺寸及 0.6px 避让算法，纳入角标居中、尺寸和断口回归覆盖。
+`view-list-column-settings` 复用 `view-menu` 的完整横线主体和共享 gear 模板，使用统一角标锚点、尺寸及 0.6px 避让算法，纳入角标居中、尺寸和断口回归覆盖。
+
+## 计划任务（2026-11-03）
+
+新增sys-calendar-clock及共享clock角标。主体复用sys-calendar-check方框和顶部隔线；时钟继承frame-circle-clock外圆和指针比例，有效描边1.35px、可见尺寸10.5px、固定锚点(17.5,16.75)，共享裁切净距0.6px。纳入主体居中、角标锚点/尺寸及断口净距检查，SVG和五档PNG逐档视觉审核。
+
+clock角标指针额外缩短20%，以补偿固定1.35px笔触，避免针端与外圆粘连；两针长度比例和方向继承独立时钟。
+
+## 文档编辑（2026-11-03）
+
+file-doc-edit复用file-doc主体和edit-pencil轮廓，新增共享pencil角标类型。最大可见尺寸10.5px、固定中心(17.5,16.75)、有效描边1.35px；按闭合笔身遮挡区域裁切文档并保留0.6px净距，纳入主体复用及角标锚点/尺寸/断口测试。
+
+file-doc-edit与file-doc-search同样省略遮挡后孤立的文档右下残角，使用现有omit_bottom_corner_island分支，不更改其他组合。
+
+按用户后续意见，文档编辑pencil角标省略内部两条接缝，只保留闭合外轮廓；原独立铅笔不变。

@@ -9,8 +9,8 @@ ET.register_namespace('', NS[1:-1])
 
 
 def build():
-    for stem, symbol in [('view-search', ''), ('view-zoom-in', 'M7.75 10.3h5M10.25 7.8v5'),
-                         ('view-zoom-out', 'M7.75 10.3h5')]:
+    for stem, symbol in [('sys-search', ''), ('sys-search-plus', 'M7.75 10.3h5M10.25 7.8v5'),
+                         ('sys-search-minus', 'M7.75 10.3h5')]:
         svg = ET.parse(ROOT / 'scripts/icon_templates/magnifier.svg').getroot()
         group = svg.find(NS+'g')
         if symbol:

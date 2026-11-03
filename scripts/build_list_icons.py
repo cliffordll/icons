@@ -56,7 +56,7 @@ def build(stem, kind, count, checked=False):
             'data-role': 'row', 'd': f'M{start:.9f} {y}H{RIGHT}',
         })
     if checked:
-        # Keep the original task-batch meaning; the tick fits inside its box.
+        # Keep the original view-list-batch meaning; the tick fits inside its box.
         ET.SubElement(group, NS+'path', {
             'data-role': 'check', 'stroke-width': str(CHECK_STROKE),
             'd': f'M{LEFT+1.525} 12 {LEFT+2.175} 12.65 {LEFT+3.375} 11.4',
@@ -70,10 +70,10 @@ def main():
     variants = [
         ('view-list-square-two', 'square', 2, False),
         ('view-list-square', 'square', 3, False),
-        ('task-batch', 'square', 3, True),
+        ('view-list-batch', 'square', 3, True),
         ('view-list-circle-two', 'circle', 2, False),
         ('view-list-circle', 'circle', 3, False),
-        ('edit-list-ordered', 'number', 2, False),
+        ('view-list-ordered', 'number', 2, False),
     ]
     for args in variants:
         build(*args)

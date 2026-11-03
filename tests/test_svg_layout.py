@@ -24,9 +24,9 @@ class SvgLayoutTests(unittest.TestCase):
             commands = [
                 ['build_file_icons.py'], ['build_magnifier_icons.py'],
                 ['build_list_icons.py'], ['build_control_icons.py'],
-                ['build_circle_control_icons.py', '--names', 'task-retry-circle'],
-                ['build_badge_icons.py', '--names', 'file-search'],
-                ['render_tool_icons.py', '--names', 'view-search', 'task-retry-circle'],
+                ['build_circle_control_icons.py', '--names', 'frame-circle-retry'],
+                ['build_badge_icons.py', '--names', 'file-doc-search'],
+                ['render_tool_icons.py', '--names', 'sys-search', 'frame-circle-retry'],
                 ['render_file_icons.py', '--render-only', '--names', 'pdf', 'new'],
             ]
             for command in commands:
@@ -42,7 +42,7 @@ class SvgLayoutTests(unittest.TestCase):
                                  Path('source/svgs') / entry['category'])
                 self.assertTrue((root / entry['vector_source']).is_file())
             for size in (24, 30, 36, 48):
-                for category, stem in [('tools', 'view-search'), ('files', 'doc-pdf'),
+                for category, stem in [('tools', 'sys-search'), ('files', 'doc-pdf'),
                                        ('files', 'other-new')]:
                     self.assertTrue((root / str(size) / category / (stem+'.png')).is_file())
 

@@ -20,6 +20,23 @@ def fmt(value):
     return f'{value:.9f}'.rstrip('0').rstrip('.')
 
 
+MONITOR_WIDTH = 18.25
+MONITOR_HEIGHT = 12.25 * MONITOR_WIDTH / 16.95
+MONITOR_STAND = 3.2
+MONITOR_TOP = 12 - (MONITOR_HEIGHT + MONITOR_STAND)/2
+MONITOR_PLAY_Y = MONITOR_TOP + MONITOR_HEIGHT/2
+
+
+def monitor():
+    """Shared centered screen, short stand and 6px foot for all monitor variants."""
+    bottom = MONITOR_TOP + MONITOR_HEIGHT
+    foot = bottom + MONITOR_STAND
+    return (f'<rect x="{fmt(12-MONITOR_WIDTH/2)}" y="{fmt(MONITOR_TOP)}" width="{fmt(MONITOR_WIDTH)}" '
+            f'height="{fmt(MONITOR_HEIGHT)}" rx="0.6"/>'
+            f'<path d="M12.025 {fmt(bottom)}v{fmt(MONITOR_STAND)}'
+            f'M9.025 {fmt(foot)}h6"/>')
+
+
 def play(cx=12, cy=12, height=COMPACT_HEIGHT, optical=True):
     width = height*PLAY_WIDTH/PLAY_HEIGHT
     left = cx-width/(3 if optical else 2)
@@ -45,6 +62,19 @@ def arrow(direction, cx=12, cy=12, length=ARROW_LENGTH, head=ARROW_HEAD, identit
             f'M{fmt(cx-head)} {fmt(wing)}L{fmt(cx)} {fmt(tip)}L{fmt(cx+head)} {fmt(wing)}"/>')
 
 
+def arrow_to_edge(direction, compact=False):
+    """Arrow pointing at a detached boundary line, mirrored vertically."""
+    bar_y, tip_y, tail_y, bar_width = ((6.75, 9.45, 18.75, 9.5) if compact
+                                     else (3.5, 6.5, 20.5, 14))
+    cy = (tip_y+tail_y)/2
+    length = tail_y-tip_y
+    if direction == 'down':
+        bar_y, cy = 24-bar_y, 24-cy
+    bar = (f'<path data-role="boundary" d="M{fmt(12-bar_width/2)} '
+           f'{fmt(bar_y)}h{fmt(bar_width)}"/>')
+    return bar+arrow(direction, cy=cy, length=length, head=length*3/7)
+
+
 def ring(kind='retry', cx=12, cy=12, compact=False):
     # Keep the same head construction, with extra small-size compensation.
     # Compact resume has a larger semantic opening than standalone retry.
@@ -66,9 +96,11 @@ def ring(kind='retry', cx=12, cy=12, compact=False):
 
 def circle_glyphs():
     return {
-        'play-start-circle': play(), 'play-pause-circle': pause(),
-        'play-stop-circle': stop(), 'task-retry-circle': ring(cy=12, compact=True),
-        'view-arrow-up-circle': arrow('up'), 'view-arrow-down-circle': arrow('down'),
+        'frame-circle-start': play(), 'frame-circle-pause': pause(),
+        'frame-circle-stop': stop(), 'frame-circle-retry': ring(cy=12, compact=True),
+        'frame-circle-arrow-up': arrow('up'), 'frame-circle-arrow-down': arrow('down'),
+        'frame-circle-arrow-to-top': arrow_to_edge('up', compact=True),
+        'frame-circle-arrow-to-bottom': arrow_to_edge('down', compact=True),
     }
 
 

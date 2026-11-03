@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 24 24">
+  <g fill="none" stroke="#444444" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+    <path data-role="frame" d="M18.75 9.0V4.275Q18.75 3.675 18.15 3.675H4.350000000000001Q3.75 3.675 3.75 4.275V19.725Q3.75 20.325 4.350000000000001 20.325H18.15Q18.75 20.325 18.75 19.725V15.0" />
+    <path data-role="arrow" d="M20.25 12.0H8.75M12.25 8.5 8.75 12.0 12.25 15.5" />
+  </g>
+</svg>

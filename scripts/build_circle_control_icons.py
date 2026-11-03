@@ -11,7 +11,7 @@ else:
 
 ROOT = Path(__file__).resolve().parents[1]
 GLYPHS = {
-    'play-wave-circle': '<path d="M7 10.5v3M9.5 9v6M12 7.5v9M14.5 9.5v5M17 10.5v3"/>',
+    'frame-circle-wave': '<path d="M7 10.5v3M9.5 9v6M12 7.5v9M14.5 9.5v5M17 10.5v3"/>',
 }
 GLYPHS.update(circle_glyphs())
 

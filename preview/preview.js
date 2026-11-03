@@ -4,8 +4,9 @@
   const $ = id => document.getElementById(id);
   const key = icon => icon.category + '/' + icon.source.split('/').pop();
   const stem = icon => icon.source.split('/').pop().replace(/\.png$/, '');
-  const groups = {file:'文件与文件夹',task:'任务与传输',play:'播放与音频',view:'导航与布局',edit:'编辑与操作',user:'用户与通信',info:'状态与提示',sys:'系统与服务',net:'网络',lock:'安全与可见性',date:'日期',doc:'文档',sheet:'表格',slide:'演示',image:'图片',audio:'音频',video:'视频',live:'流媒体与链接',pack:'压缩与镜像',code:'代码与配置',data:'数据库',app:'程序与系统',other:'通用文件'};
-  const defaults = {category:'tools',group:'',search:'',size:24,compareSize:48,mode:'png',background:'white',guides:false,collapsed:false,selected:['tools/user-user.png','tools/user-contact.png','tools/user-users.png']};
+  const groups = {view:'界面与操作',frame:'圆框与方框',chart:'图表与指标',file:'文件与书本',media:'播放与媒体',edit:'文字与编辑',user:'人物与联系',sys:'系统与模块',net:'网络与安全',doc:'文档',sheet:'表格',slide:'演示',image:'图片',audio:'音频',video:'视频',live:'流媒体与链接',pack:'压缩与镜像',code:'代码与配置',data:'数据库',app:'程序与系统',other:'通用文件'};
+  const toolGroupOrder = new Map(['view','edit','frame','file','media','chart','user','net','sys'].map((group, index) => [group, index]));
+  const defaults = {category:'tools',group:'',search:'',size:24,compareSize:48,mode:'png',background:'white',guides:false,collapsed:false,selected:['tools/user-avatar.png','tools/user-avatar-contact.png','tools/user-avatar-group.png']};
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('icon-preview-v1') || '{}'); } catch (_) { /* Private browsing may disable storage. */ }
   const state = {...defaults,...saved};
@@ -13,12 +14,18 @@
   if (typeof state.search !== 'string') state.search = '';
   if (!['','tools','files'].includes(state.category)) state.category = 'tools';
   if (typeof state.group !== 'string') state.group = '';
+  if (['list', 'layout', 'arrow'].includes(state.group)) state.group = 'view';
+  if (state.group === 'security') state.group = 'net';
   if (!['white','gray','dark','checker'].includes(state.background)) state.background = 'white';
   if (![24,30,36,48,384].includes(Number(state.size))) state.size = 24;
   if (![24,30,36,48,384].includes(Number(state.compareSize))) state.compareSize = 48;
   if (!['png','svg'].includes(state.mode)) state.mode = 'png';
   let registry = [...icons], revision = '', uiRevision = '', etag = '', polling = false;
-  state.selected = [...new Set(state.selected)].filter(id => registry.some(icon => key(icon) === id));
+  const oldKeys = new Map(registry.flatMap(icon =>
+    [...new Set([icon.legacy_stem, ...(icon.legacy_stems || [])].filter(Boolean))]
+      .map(alias => ['tools/'+alias+'.png', key(icon)])));
+  state.selected = [...new Set(state.selected.map(id => oldKeys.get(id) || id))]
+    .filter(id => registry.some(icon => key(icon) === id));
   let draggedIcon = null;
   const node = (tag, className, text) => { const el = document.createElement(tag); if (className) el.className = className; if (text !== undefined) el.textContent = text; return el; };
   function persist() { try { localStorage.setItem('icon-preview-v1',JSON.stringify(state)); } catch (_) {} }
@@ -60,7 +67,8 @@
       b.onclick = () => {state.category = value; state.group = ''; persist(); render();}; $('categories').append(b);
     }
     const entries = registry.filter(i => !state.category || i.category === state.category);
-    const prefixes = [...new Set(entries.map(i => i.group))].sort();
+    const prefixes = [...new Set(entries.map(i => i.group))].sort((a, b) =>
+      (toolGroupOrder.get(a) ?? 99) - (toolGroupOrder.get(b) ?? 99) || a.localeCompare(b));
     if (state.group && !prefixes.includes(state.group)) state.group = '';
     $('groups').replaceChildren();
     for (const value of ['',...prefixes]) {
@@ -135,7 +143,7 @@
     $('title').textContent = state.group ? groups[state.group] || state.group : state.category === 'tools' ? '工具图标' : state.category === 'files' ? '文件类型' : '全部图标';
     const tokens = state.search.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const visible = registry.filter(i => (!state.category || i.category === state.category) && (!state.group || i.group === state.group)
-      && tokens.every(token => `${stem(i)} ${i.name} ${i.label} ${groups[i.group] || ''}`.toLowerCase().includes(token)));
+      && tokens.every(token => `${stem(i)} ${i.name} ${i.label} ${(i.keywords || []).join(' ')} ${i.legacy_stem || ''} ${(i.legacy_stems || []).join(' ')} ${i.legacy_name || ''} ${groups[i.group] || ''}`.toLowerCase().includes(token)));
     $('count').textContent = visible.length + ' / ' + registry.length;
     $('mode-hint').textContent = state.mode === 'png'
       ? '列表与对比均可选择 24/30/36/48px 对应 PNG，或 384px 原图。'

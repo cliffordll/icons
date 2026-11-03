@@ -25,18 +25,18 @@ class FileIconTests(unittest.TestCase):
                                          for node in svg.iter()))
                     self.assertFalse(any('href' in key for node in svg.iter() for key in node.attrib))
 
-    def test_document_tool_variants_share_the_file_file_svg_base(self):
+    def test_document_tool_variants_share_the_file_doc_svg_base(self):
         root = Path(__file__).resolve().parents[1]
         ns = '{http://www.w3.org/2000/svg}'
-        base = ET.parse(root / 'source/svgs/tools/file-file.svg').getroot()
-        new = ET.parse(root / 'source/svgs/tools/file-new.svg').getroot()
+        base = ET.parse(root / 'source/svgs/tools/file-doc.svg').getroot()
+        new = ET.parse(root / 'source/svgs/tools/file-doc-new.svg').getroot()
         self.assertEqual(base.find('.//'+ns+'path[@id="document"]').attrib['d'],
                          new.find('.//'+ns+'path[@id="document"]').attrib['d'])
         manifest = json.loads((root / 'manifest.json').read_text(encoding='utf-8'))
         vector_sources = {entry['name']: entry.get('vector_source')
                           for entry in manifest['icons'] if entry['category'] == 'tools'}
-        self.assertEqual(vector_sources['file'], 'source/svgs/tools/file-file.svg')
-        self.assertEqual(vector_sources['new'], 'source/svgs/tools/file-new.svg')
+        self.assertEqual(vector_sources['doc'], 'source/svgs/tools/file-doc.svg')
+        self.assertEqual(vector_sources['doc-new'], 'source/svgs/tools/file-doc-new.svg')
 
     def test_file_icons_inherit_shared_style_defaults(self):
         manifest_path = Path(__file__).resolve().parents[1] / 'manifest.json'
@@ -131,7 +131,12 @@ class FileIconTests(unittest.TestCase):
                 actual = {p.name for p in (root / directory / category).glob('*.png')}
                 self.assertEqual(actual, expected)
             for entry in entries:
-                self.assertRegex(entry['group'], r'^[a-z]{3,5}$')
+                if category == 'files':
+                    self.assertRegex(entry['group'], r'^[a-z]{3,5}$')
+                else:
+                    self.assertIn(entry['group'], {
+                        'view', 'frame', 'chart', 'file', 'media',
+                        'user', 'net', 'edit', 'sys'})
                 self.assertEqual(Path(entry['source']).stem, f"{entry['group']}-{entry['name']}")
                 if entry.get('vector_source'):
                     self.assertEqual(Path(entry['vector_source']).stem, Path(entry['source']).stem)

@@ -25,28 +25,39 @@ def save(stem, root):
         ET.tostring(root, encoding='unicode')+'\n', encoding='utf-8')
 
 
+def build_monitors():
+    save('media-monitor', svg(geometry.monitor()))
+    save('media-monitor-play', svg(geometry.monitor()+geometry.play(
+        cx=12, cy=geometry.MONITOR_PLAY_Y, height=6)))
+
+
+def build_edge_arrows():
+    for suffix, direction in [('top', 'up'), ('bottom', 'down')]:
+        save('view-arrow-to-'+suffix, svg(geometry.arrow_to_edge(direction)))
+
+
 def build():
     result = {
-        'play-start': geometry.play(height=16, optical=False),
-        'play-pause': geometry.pause(height=16, gap=11), 'play-stop': geometry.stop(size=16),
-        'task-task-start': geometry.play(cy=8.5, optical=False), 'task-task-pause': geometry.pause(cy=8.5),
-        'task-task-stop': geometry.stop(cy=8.5), 'task-task-resume': geometry.ring(cy=8.5, compact=True),
-        'task-task-download': geometry.arrow('down', cy=8.5),
-        'task-task-upload': geometry.arrow('up', cy=8.5),
-        'task-download-all': geometry.arrow('down', cx=7, cy=8.5)+geometry.arrow('down', cx=17, cy=8.5),
-        'task-upload-all': geometry.arrow('up', cx=7, cy=8.5)+geometry.arrow('up', cx=17, cy=8.5),
-        'task-retry': geometry.ring(), 'sys-refresh': geometry.ring('refresh'),
-        'info-history': geometry.ring('history'),
+        'media-play-start': geometry.play(height=16, optical=False),
+        'media-play-pause': geometry.pause(height=16, gap=11), 'media-play-stop': geometry.stop(size=16),
+        'media-task-start': geometry.play(cy=8.5, optical=False), 'media-task-pause': geometry.pause(cy=8.5),
+        'media-task-stop': geometry.stop(cy=8.5), 'media-task-resume': geometry.ring(cy=8.5, compact=True),
+        'media-task-download': geometry.arrow('down', cy=8.5),
+        'media-task-upload': geometry.arrow('up', cy=8.5),
+        'media-task-download-all': geometry.arrow('down', cx=7, cy=8.5)+geometry.arrow('down', cx=17, cy=8.5),
+        'media-task-upload-all': geometry.arrow('up', cx=7, cy=8.5)+geometry.arrow('up', cx=17, cy=8.5),
+        'view-arrow-ring-retry': geometry.ring(), 'view-arrow-ring-refresh': geometry.ring('refresh'),
+        'view-arrow-ring-history': geometry.ring('history'),
     }
     for stem, glyph in result.items():
-        if stem.startswith('task-task-') or stem in ('task-download-all', 'task-upload-all'):
+        if stem.startswith('media-task-'):
             glyph += f'<path data-role="tray" d="{geometry.TRAY}"/>'
         save(stem, svg(glyph))
     for stem, glyph in geometry.circle_glyphs().items():
         save(stem, svg(geometry.FRAME+glyph))
     # Preserve the approved cloud silhouette, with narrower 45-degree arrowheads
     # to fit its opening. Only the arrow primitive changes.
-    for stem, direction, cy in [('task-download', 'down', 17.1625), ('task-upload', 'up', 15.9625)]:
+    for stem, direction, cy in [('media-download', 'down', 17.1625), ('media-upload', 'up', 15.9625)]:
         root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
         old = root.find('.//*[@id="action-arrow"]')
         replacement = geometry.elements(geometry.arrow(direction, cy=cy, length=7.975, head=2.05, identity='action-arrow'))[0]
@@ -58,13 +69,10 @@ def build():
                 parent.insert(index, replacement)
                 break
         save(stem, root)
-    player = ET.parse(ROOT / 'source/svgs/tools/play-player.svg').getroot()
-    group = player.find(NS+'g')
-    group.remove(list(group)[-1])
-    group.extend(geometry.elements(geometry.play(cx=12, cy=9.6875, height=6)))
-    save('play-player', player)
+    build_monitors()
+    build_edge_arrows()
     # The insect occludes the lower-left part of the same play triangle.
-    debug = ET.parse(ROOT / 'source/svgs/tools/sys-run-debug.svg').getroot()
+    debug = ET.parse(ROOT / 'source/svgs/tools/sys-debug-start.svg').getroot()
     height = 14*geometry.PLAY_HEIGHT/geometry.PLAY_WIDTH
     top = 11.5-height/2
     lower_end = 11.5+height/4
@@ -75,7 +83,7 @@ def build():
     shift_y = 12-(top-.675+20.375)/2+.00625
     subject.set('transform', f'translate(0.34375 {geometry.fmt(shift_y)})')
     subject.set('data-center-shift', f'0.34375,{geometry.fmt(shift_y)}')
-    save('sys-run-debug', debug)
+    save('sys-debug-start', debug)
 
 
 if __name__ == '__main__':

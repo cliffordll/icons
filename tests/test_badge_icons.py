@@ -60,7 +60,7 @@ class BadgeIconTests(unittest.TestCase):
         from fontTools.svgLib.path import SVGPath
         template = ET.parse(ROOT / 'scripts/icon_templates/magnifier.svg').getroot()
         body = template.find(NS+'g')
-        for stem in ['view-search', 'view-zoom-in', 'view-zoom-out']:
+        for stem in ['sys-search', 'sys-search-plus', 'sys-search-minus']:
             group = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot().find(NS+'g')
             self.assertEqual([e.attrib for e in list(group)[:2]], [e.attrib for e in body])
             self.assertEqual(group.attrib['stroke-width'], '1.35')
@@ -94,10 +94,10 @@ class BadgeIconTests(unittest.TestCase):
         for a, b in zip(actual, expected):
             self.assertAlmostEqual(a, b, delta=.04)
         self.assertEqual([p.attrib['d'] for p in badge],
-                         [p.attrib['d'] for p in read('play-player-setting')[1]])
+                         [p.attrib['d'] for p in read('media-monitor-settings')[1]])
 
     def test_review_bottom_stops_at_badge_without_a_detached_corner(self):
-        back, _ = read('file-review')
+        back, _ = read('file-clipboard-review')
         lines = [line for path in back for line in flatten(path.attrib['d'])]
         bottom = [line for line in lines if min(line[0][1], line[1][1]) >= 20.65-1e-5]
         self.assertTrue(bottom)
@@ -108,7 +108,7 @@ class BadgeIconTests(unittest.TestCase):
         self.assertLess(min(distance((10, 21.25), line) for line in lines), 0.00001)
 
     def test_document_search_bottom_stops_without_a_detached_corner(self):
-        back, _ = read('file-search')
+        back, _ = read('file-doc-search')
         lines = [line for path in back for line in flatten(path.attrib['d'])]
         cuts = [tuple(map(float, p.split(','))) for p in back.attrib['data-cutpoints'].split()]
         self.assertEqual(len(cuts), 2)
@@ -118,12 +118,12 @@ class BadgeIconTests(unittest.TestCase):
         self.assertTrue(all(max(a[0], b[0]) <= bottom_cut[0]+1e-5 for a, b in bottom))
 
     def test_subject_centering_keeps_badges_at_canvas_anchor(self):
-        stems = ['net-cloud-search', 'net-globe-search', 'lock-shield-search',
-                 'file-print-preview', 'file-review', 'view-location-search',
-                 'view-location-settings', 'play-player-setting', 'sys-remote',
-                 'view-map-code', 'net-server-bolt', 'user-send-code',
-                 'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
+        stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
+                 'file-print-preview', 'file-clipboard-review', 'sys-location-search',
+                 'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
+                 'sys-map-code', 'sys-server-bolt', 'user-send-code',
+                 'user-send-download', 'user-send-percent', 'file-clipboard-paste',
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
         for stem in stems:
             with self.subTest(stem=stem):
                 root = ET.parse(ROOT / 'source/svgs/tools' / (stem+'.svg')).getroot()
@@ -153,13 +153,13 @@ class BadgeIconTests(unittest.TestCase):
                 self.assertAlmostEqual((x0+x1)/2+dx, 17.5, delta=0.001)
                 self.assertAlmostEqual((y0+y1)/2+dy, 16.75, delta=0.001)
 
-    def test_component_settings_preserves_extension_geometry_and_gear(self):
+    def test_extension_settings_preserves_extension_geometry_and_gear(self):
         from fontTools.pens.transformPen import TransformPen
         extension = ET.parse(ROOT / 'source/svgs/tools/sys-extension.svg').getroot()
         source_path = extension.find('.//'+NS+'path').attrib['d']
         expected = RecordingPen()
         parse_path(source_path, TransformPen(expected, (1, 0, 0, 1, -0.1175, 0.09)))
-        background, badge = read('sys-component-settings')
+        background, badge = read('sys-extension-settings')
         actual = RecordingPen()
         parse_path(background.attrib['data-complete-outline'], actual)
         self.assertEqual([cmd for cmd, _ in actual.value], [cmd for cmd, _ in expected.value])
@@ -180,12 +180,12 @@ class BadgeIconTests(unittest.TestCase):
     def test_plain_player_shares_centered_monitor_bounds(self):
         from fontTools.svgLib.path import SVGPath
         pen = BoundsPen(None)
-        SVGPath(str(ROOT / 'source/svgs/tools/play-player.svg')).draw(pen)
+        SVGPath(str(ROOT / 'source/svgs/tools/media-monitor-play.svg')).draw(pen)
         x0, y0, x1, y1 = pen.bounds
         # fontTools' SVG primitive adapter rounds rect coordinates to 0.001px.
         self.assertAlmostEqual((x0+x1)/2, 12, delta=0.001)
         self.assertAlmostEqual((y0+y1)/2, 12, delta=0.001)
-        for stem in ['play-player-setting', 'sys-remote']:
+        for stem in ['media-monitor-settings', 'media-monitor-code']:
             back, _ = read(stem)
             pen = BoundsPen(None)
             parse_path(back.attrib['data-complete-outline'], pen)
@@ -193,9 +193,9 @@ class BadgeIconTests(unittest.TestCase):
                 self.assertAlmostEqual(actual, expected, delta=0.001)
 
     def test_location_holes_share_enlarged_radius_and_allow_badge_cutouts(self):
-        root = ET.parse(ROOT / 'source/svgs/tools/view-location.svg').getroot()
+        root = ET.parse(ROOT / 'source/svgs/tools/sys-location.svg').getroot()
         self.assertEqual(float(root.find('.//'+NS+'circle').attrib['r']), 2.75)
-        for stem in ['view-location-search', 'view-location-settings']:
+        for stem in ['sys-location-search', 'sys-location-settings']:
             with self.subTest(stem=stem):
                 back, _ = read(stem)
                 outline = [line for path in back for line in flatten(path.attrib['d'])]
@@ -223,12 +223,12 @@ class BadgeIconTests(unittest.TestCase):
             self.assertLess(min(distance(p, line) for line in lines), 0.002)
 
     def test_all_corner_badges_use_the_raised_position(self):
-        stems = ['net-cloud-search', 'net-globe-search', 'lock-shield-search',
-                 'file-print-preview', 'file-review', 'view-location-search',
-                 'view-location-settings', 'play-player-setting', 'sys-remote',
-                 'view-map-code', 'net-server-bolt', 'user-send-code',
-                 'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
+        stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
+                 'file-print-preview', 'file-clipboard-review', 'sys-location-search',
+                 'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
+                 'sys-map-code', 'sys-server-bolt', 'user-send-code',
+                 'user-send-download', 'user-send-percent', 'file-clipboard-paste',
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -239,12 +239,12 @@ class BadgeIconTests(unittest.TestCase):
                 self.assertAlmostEqual((y0+y1)/2, 16.75, delta=0.001)
 
     def test_all_corner_badges_share_ten_point_five_pixel_visual_envelope(self):
-        stems = ['net-cloud-search', 'net-globe-search', 'lock-shield-search',
-                 'file-print-preview', 'file-review', 'view-location-search',
-                 'view-location-settings', 'play-player-setting', 'sys-remote',
-                 'view-map-code', 'net-server-bolt', 'user-send-code',
-                 'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
+        stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
+                 'file-print-preview', 'file-clipboard-review', 'sys-location-search',
+                 'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
+                 'sys-map-code', 'sys-server-bolt', 'user-send-code',
+                 'user-send-download', 'user-send-percent', 'file-clipboard-paste',
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
         for stem in stems:
             with self.subTest(stem=stem):
                 _, badge = read(stem)
@@ -254,7 +254,7 @@ class BadgeIconTests(unittest.TestCase):
                 x0, y0, x1, y1 = pen.bounds
                 stroke = float(badge.attrib.get('stroke-width', '1.35'))
                 width, height = x1-x0+stroke, y1-y0+stroke
-                is_download = stem in ('user-send-download', 'file-download')
+                is_download = stem in ('user-send-download', 'file-doc-download')
                 expected = 9.585 if is_download else 10.5
                 self.assertAlmostEqual(max(width, height), expected, delta=0.007)
                 min_expected = 8.982 if is_download else 9.42
@@ -263,12 +263,12 @@ class BadgeIconTests(unittest.TestCase):
                     self.assertAlmostEqual(min(width, height), min_expected, delta=0.007)
 
     def test_all_floating_badge_cutpoints_have_uniform_visible_gaps(self):
-        stems = ['net-cloud-search', 'net-globe-search', 'lock-shield-search',
-                 'file-print-preview', 'file-review', 'view-location-search',
-                 'view-location-settings', 'play-player-setting', 'sys-remote',
-                 'view-map-code', 'net-server-bolt', 'user-send-code',
-                 'user-send-download', 'user-send-percent', 'edit-paste',
-                 'file-search', 'file-download', 'file-folder-settings', 'user-add', 'net-globe-off', 'sys-component-settings', 'view-column-settings']
+        stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
+                 'file-print-preview', 'file-clipboard-review', 'sys-location-search',
+                 'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
+                 'sys-map-code', 'sys-server-bolt', 'user-send-code',
+                 'user-send-download', 'user-send-percent', 'file-clipboard-paste',
+                 'file-doc-search', 'file-doc-download', 'file-folder-settings', 'user-avatar-add', 'net-globe-off', 'sys-extension-settings', 'view-list-column-settings', 'sys-calendar-clock', 'file-doc-edit']
         for stem in stems:
             with self.subTest(stem=stem):
                 back, badge = read(stem)
@@ -282,9 +282,9 @@ class BadgeIconTests(unittest.TestCase):
                     self.assertAlmostEqual(measured, 0.6, delta=0.004)
 
     def test_all_search_badges_use_identical_geometry(self):
-        stems = ['net-cloud-search', 'net-globe-search', 'lock-shield-search',
-                 'file-print-preview', 'file-review', 'view-location-search',
-                 'file-search']
+        stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
+                 'file-print-preview', 'file-clipboard-review', 'sys-location-search',
+                 'file-doc-search']
         expected = None
         for stem in stems:
             _, badge = read(stem)
@@ -295,16 +295,18 @@ class BadgeIconTests(unittest.TestCase):
             self.assertEqual(geometry, expected, stem)
 
     def test_monitor_map_and_paper_plane_share_code_badge(self):
-        self.assertEqual([p.attrib['d'] for p in read('view-map-code')[1]],
+        self.assertEqual([p.attrib['d'] for p in read('sys-map-code')[1]],
                          [p.attrib['d'] for p in read('user-send-code')[1]])
-        self.assertEqual([p.attrib['d'] for p in read('sys-remote')[1]],
+        self.assertEqual([p.attrib['d'] for p in read('media-monitor-code')[1]],
                          [p.attrib['d'] for p in read('user-send-code')[1]])
 
     def test_document_pair_shares_body_and_existing_download_badge(self):
-        search, _ = read('file-search')
-        download, badge = read('file-download')
-        file_base = ET.parse(ROOT / 'source/svgs/tools/file-file.svg').getroot()
+        search, _ = read('file-doc-search')
+        download, badge = read('file-doc-download')
+        file_base = ET.parse(ROOT / 'source/svgs/tools/file-doc.svg').getroot()
         document_path = file_base.find('.//'+NS+'path[@id="document"]').attrib['d']
+        edit, _ = read('file-doc-edit')
+        self.assertEqual(edit.get('data-complete-outline'), document_path)
         self.assertEqual(search.attrib['data-complete-outline'],
                          download.attrib['data-complete-outline'])
         self.assertEqual(search.attrib['data-complete-outline'], document_path)
@@ -312,7 +314,7 @@ class BadgeIconTests(unittest.TestCase):
                          [p.attrib['d'] for p in read('user-send-download')[1]])
 
     def test_code_badge_interior_does_not_reveal_background_fragments(self):
-        for stem in ['sys-remote', 'view-map-code', 'user-send-code']:
+        for stem in ['media-monitor-code', 'sys-map-code', 'user-send-code']:
             with self.subTest(stem=stem):
                 back, _ = read(stem)
                 lines = [line for path in back for line in flatten(path.attrib['d'])]

@@ -39,6 +39,11 @@ def main():
     by_name = {}
     for entry in entries:
         by_name.setdefault(entry['name'], []).append(entry)
+        if entry.get('legacy_name') and entry['legacy_name'] != entry['name']:
+            by_name.setdefault(entry['legacy_name'], []).append(entry)
+        for alias in [entry.get('legacy_stem'), *entry.get('legacy_stems', [])]:
+            if alias:
+                by_stem.setdefault(alias, entry)
     if args.names:
         selected = {}
         for name in args.names:

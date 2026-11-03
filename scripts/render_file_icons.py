@@ -157,9 +157,9 @@ def vector_frame(frame_template, band=None):
     from fontTools.pens.svgPathPen import SVGPathPen
     from fontTools.svgLib.path import parse_path
 
-    template = Path(frame_template) if frame_template else ROOT / 'source/svgs/tools/file-file.svg'
+    template = Path(frame_template) if frame_template else ROOT / 'source/svgs/tools/file-doc.svg'
     if template.resolve() == (TEMPLATES / 'file-square.png').resolve():
-        template = ROOT / 'source/svgs/tools/file-file.svg'
+        template = ROOT / 'source/svgs/tools/file-doc.svg'
     if template.suffix.lower() != '.svg':
         raise ValueError('File icon frames must be SVG; embedded raster templates are not supported')
     base = ElementTree.parse(template).getroot()
@@ -377,7 +377,7 @@ def main():
             parser.error(f'Unknown file icons: {sorted(unknown)}')
         entries = [i for i in entries if i['name'] in args.names]
     if args.all and not args.render_only and args.frame_template is None:
-        defaults['frame_template'] = 'source/svgs/tools/file-file.svg'
+        defaults['frame_template'] = 'source/svgs/tools/file-doc.svg'
     for entry in entries:
         name = entry['name']
         vector_path = ROOT / 'source/svgs/files' / (Path(entry['source']).stem+'.svg')
@@ -418,7 +418,7 @@ def main():
                          circle['x'] + circle['diameter'],
                          circle['y'] + circle_offset_y + circle['diameter'])
         if name == 'new':
-            vector = ElementTree.parse(ROOT / 'source/svgs/tools/file-new.svg').getroot()
+            vector = ElementTree.parse(ROOT / 'source/svgs/tools/file-doc-new.svg').getroot()
         else:
             vector, metrics = build_file_svg(entry['display_label'], entry['circle_color'], args.font,
                                             entry.get('text_colour', defaults['text_colour']), frame_template,
@@ -436,9 +436,9 @@ def main():
             save_png(result, path)
             if name == 'new':
                 tool_entry = next((i for i in manifest['icons']
-                                   if i['category'] == 'tools' and i['name'] == 'new'), None)
+                                   if i['category'] == 'tools' and i.get('group') == 'file' and i['name'] == 'doc-new'), None)
                 tool_path = ROOT / directory / 'tools' / (
-                    Path(tool_entry['source']).name if tool_entry else 'file-new.png')
+                    Path(tool_entry['source']).name if tool_entry else 'file-doc-new.png')
                 tool_path.parent.mkdir(parents=True, exist_ok=True)
                 save_png(result, tool_path)
         if name != 'new':
@@ -446,10 +446,11 @@ def main():
             manifest['file_frame']['text_metrics'].setdefault(name, {}).update(base_metrics)
             print(name, base_metrics)
     if any(entry['name'] == 'new' for entry in entries) and not any(
-            entry['category'] == 'tools' and entry['name'] == 'new' for entry in manifest['icons']):
-        manifest['icons'].append(dict(category='tools', name='new', label='新建文件',
+            entry['category'] == 'tools' and entry.get('group') == 'file' and entry['name'] == 'doc-new' for entry in manifest['icons']):
+        manifest['icons'].append(dict(category='tools', name='doc-new', label='新建文件',
                                      origin='synced:files/other-new.png', added=True, group='file',
-                                     source='source/tools/file-new.png'))
+                                     source='source/tools/file-doc-new.png',
+                                     vector_source='source/svgs/tools/file-doc-new.svg'))
     if args.render_only:
         return
     if not args.names:
@@ -458,7 +459,7 @@ def main():
             '8.5px font, default 1px character gaps at 24px, reduce gaps only to fit. '
             'Labels and circles share center x=12; baseline y=17.5. '
             'Long file types use short display labels. Fixed square canvas; '
-            'no individual letter is compressed. Special new reuses file-new.svg. '
+            'no individual letter is compressed. Special new reuses file-doc-new.svg. '
             'Frame gaps add 2px padding. Complete pure vector SVGs drive all PNG sizes.'
         )
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

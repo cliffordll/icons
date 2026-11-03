@@ -42,7 +42,7 @@ class FileVectorTests(unittest.TestCase):
 
     def test_gapped_frames_leave_both_sides_open_and_keep_the_fold(self):
         metrics = self.manifest['file_frame']['text_metrics']
-        base = ET.parse(ROOT / 'source/svgs/tools/file-file.svg').find('.//*[@id="document"]').get('d')
+        base = ET.parse(ROOT / 'source/svgs/tools/file-doc.svg').find('.//*[@id="document"]').get('d')
         for entry in self.entries:
             if entry['name'] == 'new':
                 continue
@@ -105,7 +105,7 @@ class FileVectorTests(unittest.TestCase):
         def geometry(path):
             return [(node.tag, node.attrib) for node in ET.parse(path).getroot().iter()]
         self.assertEqual(geometry(ROOT / 'source/svgs/files/other-new.svg'),
-                         geometry(ROOT / 'source/svgs/tools/file-new.svg'))
+                         geometry(ROOT / 'source/svgs/tools/file-doc-new.svg'))
 
     def test_render_only_works_without_font_access(self):
         entry = next(e for e in self.entries if e['name'] == 'txt')

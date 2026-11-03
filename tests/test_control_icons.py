@@ -22,21 +22,35 @@ def points(node):
 
 
 class ControlIconsTests(unittest.TestCase):
+    def test_boundary_arrows_are_mirrored_and_keep_visible_gap(self):
+        for prefix, expected_gap in [('view-arrow-', 1.65), ('frame-circle-arrow-', 1.35)]:
+            up = root(prefix+'to-top')
+            down = root(prefix+'to-bottom')
+            a, b = up.findall('.//'+NS+'path'), down.findall('.//'+NS+'path')
+            for first, second in zip(a, b):
+                for (x, y), (xx, yy) in zip(points(first), points(second)):
+                    self.assertAlmostEqual(x, xx)
+                    self.assertAlmostEqual(y+yy, 24)
+            bar_y = points(a[0])[0][1]
+            tip_y = points(a[1])[1][1]
+            self.assertAlmostEqual(tip_y-bar_y-1.35, expected_gap)
+            self.assertEqual(up.find(NS+'g').get('stroke-width'), '1.35')
+
     def test_play_triangles_keep_the_same_aspect_ratio(self):
-        for stem in ('play-start', 'task-task-start', 'play-start-circle', 'play-player'):
+        for stem in ('media-play-start', 'media-task-start', 'frame-circle-start', 'media-monitor-play'):
             with self.subTest(stem=stem):
-                node = root(stem).findall('.//'+NS+'path')[-1 if stem == 'play-player' else 0]
+                node = root(stem).findall('.//'+NS+'path')[-1 if stem == 'media-monitor-play' else 0]
                 ps = points(node)
                 width = max(p[0] for p in ps)-min(p[0] for p in ps)
                 height = max(p[1] for p in ps)-min(p[1] for p in ps)
                 self.assertAlmostEqual(width/height, 8.904/8.916, places=7)
-        ps = points(root('sys-run-debug').find('.//'+NS+'path'))
+        ps = points(root('sys-debug-start').find('.//'+NS+'path'))
         self.assertAlmostEqual((ps[2][0]-ps[1][0])/(ps[2][1]-ps[1][1]),
                                2*8.904/8.916, places=7)
 
     def test_pause_uses_context_spacing_and_fixed_stroke(self):
-        for stem, height, gap in [('play-pause', 16, 11), ('task-task-pause', 9, 6.1875),
-                                  ('play-pause-circle', 9, 6.1875)]:
+        for stem, height, gap in [('media-play-pause', 16, 11), ('media-task-pause', 9, 6.1875),
+                                  ('frame-circle-pause', 9, 6.1875)]:
             with self.subTest(stem=stem):
                 svg = root(stem)
                 ps = points(svg.find('.//'+NS+'path'))
@@ -46,8 +60,8 @@ class ControlIconsTests(unittest.TestCase):
 
     def test_compact_states_share_height_and_only_change_context_position(self):
         for suffix in ('start', 'pause', 'stop'):
-            tray = root('task-task-'+suffix)
-            circle = root('play-'+suffix+'-circle')
+            tray = root('media-task-'+suffix)
+            circle = root('frame-circle-'+suffix)
             if suffix == 'stop':
                 nodes = [s.find('.//'+NS+'rect') for s in (tray, circle)]
                 for node, cy in zip(nodes, (8.5, 12)):
@@ -62,19 +76,19 @@ class ControlIconsTests(unittest.TestCase):
                     self.assertEqual((max(ys)+min(ys))/2, cy)
 
     def test_all_eight_trays_remain_identical(self):
-        stems = ['task-task-'+suffix for suffix in ('start', 'pause', 'stop', 'resume', 'download', 'upload')]
-        stems += ['task-download-all', 'task-upload-all']
+        stems = ['media-task-'+suffix for suffix in ('start', 'pause', 'stop', 'resume', 'download', 'upload')]
+        stems += ['media-task-download-all', 'media-task-upload-all']
         trays = [root(stem).find('.//*[@data-role="tray"]').attrib['d'] for stem in stems]
         self.assertEqual(len(set(trays)), 1)
         self.assertEqual(trays[0], 'M2.9 15.3v3.85q0 .6.6.6h17q.6 0 .6-.6V15.3')
 
     def test_transfer_arrowheads_have_45_degree_wings(self):
-        for stem in ('task-task-download', 'task-task-upload', 'task-download-all',
-                     'task-upload-all', 'view-arrow-up-circle', 'view-arrow-down-circle',
-                     'task-download', 'task-upload'):
+        for stem in ('media-task-download', 'media-task-upload', 'media-task-download-all',
+                     'media-task-upload-all', 'frame-circle-arrow-up', 'frame-circle-arrow-down',
+                     'media-download', 'media-upload'):
             with self.subTest(stem=stem):
                 svg = root(stem)
-                nodes = ([svg.find('.//*[@id="action-arrow"]')] if stem in ('task-download', 'task-upload')
+                nodes = ([svg.find('.//*[@id="action-arrow"]')] if stem in ('media-download', 'media-upload')
                          else [n for n in svg.findall('.//'+NS+'path') if n.attrib.get('data-role') != 'tray'])
                 for node in nodes:
                     wing, tip, other = points(node)[-3:]
@@ -83,16 +97,16 @@ class ControlIconsTests(unittest.TestCase):
 
     def test_retry_variants_share_arrowhead_and_compact_arc(self):
         heads = []
-        for stem in ('task-retry', 'sys-refresh', 'info-history'):
+        for stem in ('view-arrow-ring-retry', 'view-arrow-ring-refresh', 'view-arrow-ring-history'):
             paths = root(stem).findall('.//'+NS+'path')
             heads.append(next(n.attrib['d'] for n in paths if n.attrib.get('stroke-linejoin') == 'miter'))
         self.assertEqual(len(set(heads)), 1)
         compact = [root(s).findall('.//'+NS+'path')[0].attrib['d']
-                   for s in ('task-task-resume', 'task-retry-circle')]
+                   for s in ('media-task-resume', 'frame-circle-retry')]
         self.assertEqual(compact[0], compact[1])
         compact_heads = [next(n for n in root(s).findall('.//'+NS+'path')
                               if n.attrib.get('stroke-linejoin') == 'miter')
-                         for s in ('task-task-resume', 'task-retry-circle')]
+                         for s in ('media-task-resume', 'frame-circle-retry')]
         self.assertEqual(compact_heads[0].attrib['d'], compact_heads[1].attrib['d'])
         # Small contexts need longer head legs while retaining their angle/proportion.
         full_points, small_points = points(ET.fromstring(f'<path d="{heads[0]}"/>')), points(compact_heads[0])
