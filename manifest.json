@@ -20,7 +20,11 @@
       "circle_color": "#F0C1B2",
       "display_label": "3GP",
       "group": "video",
-      "vector_source": "source/svgs/files/video-3gp.svg"
+      "vector_source": "source/svgs/files/video-3gp.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -32,7 +36,11 @@
       "circle_color": "#B2B5F0",
       "display_label": "7Z",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-7z.svg"
+      "vector_source": "source/svgs/files/pack-7z.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -44,7 +52,11 @@
       "circle_color": "#C7F0B2",
       "display_label": "AAC",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-aac.svg"
+      "vector_source": "source/svgs/files/audio-aac.svg",
+      "graphic_size": [
+        17.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -56,7 +68,11 @@
       "circle_color": "#F0B2DA",
       "display_label": "AI",
       "group": "image",
-      "vector_source": "source/svgs/files/image-ai.svg"
+      "vector_source": "source/svgs/files/image-ai.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -68,7 +84,11 @@
       "circle_color": "#B2ECF0",
       "display_label": "APK",
       "group": "app",
-      "vector_source": "source/svgs/files/app-apk.svg"
+      "vector_source": "source/svgs/files/app-apk.svg",
+      "graphic_size": [
+        16.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -80,7 +100,11 @@
       "circle_color": "#F0E3B2",
       "display_label": "AVC",
       "group": "video",
-      "vector_source": "source/svgs/files/video-avc.svg"
+      "vector_source": "source/svgs/files/video-avc.svg",
+      "graphic_size": [
+        16.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -92,7 +116,11 @@
       "circle_color": "#D0B2F0",
       "display_label": "AVI",
       "group": "video",
-      "vector_source": "source/svgs/files/video-avi.svg"
+      "vector_source": "source/svgs/files/video-avi.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -104,7 +132,11 @@
       "circle_color": "#B2F0BE",
       "display_label": "AVIF",
       "group": "image",
-      "vector_source": "source/svgs/files/image-avif.svg"
+      "vector_source": "source/svgs/files/image-avif.svg",
+      "graphic_size": [
+        17.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -116,7 +148,11 @@
       "circle_color": "#F0B2B8",
       "display_label": "AVS",
       "group": "video",
-      "vector_source": "source/svgs/files/video-avs.svg"
+      "vector_source": "source/svgs/files/video-avs.svg",
+      "graphic_size": [
+        16.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -128,7 +164,11 @@
       "circle_color": "#B2CAF0",
       "display_label": "BAK",
       "group": "other",
-      "vector_source": "source/svgs/files/other-bak.svg"
+      "vector_source": "source/svgs/files/other-bak.svg",
+      "graphic_size": [
+        16.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -140,7 +180,11 @@
       "circle_color": "#DCF0B2",
       "display_label": "BAT",
       "group": "code",
-      "vector_source": "source/svgs/files/code-bat.svg"
+      "vector_source": "source/svgs/files/code-bat.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -152,7 +196,11 @@
       "circle_color": "#F0B2EE",
       "display_label": "BMP",
       "group": "image",
-      "vector_source": "source/svgs/files/image-bmp.svg"
+      "vector_source": "source/svgs/files/image-bmp.svg",
+      "graphic_size": [
+        16.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -164,7 +212,11 @@
       "circle_color": "#B2F0E0",
       "display_label": "BZ2",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-bz2.svg"
+      "vector_source": "source/svgs/files/pack-bz2.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -176,7 +228,11 @@
       "circle_color": "#F0CEB2",
       "display_label": "C",
       "group": "code",
-      "vector_source": "source/svgs/files/code-c.svg"
+      "vector_source": "source/svgs/files/code-c.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -188,7 +244,11 @@
       "circle_color": "#BCB2F0",
       "display_label": "CMD",
       "group": "code",
-      "vector_source": "source/svgs/files/code-cmd.svg"
+      "vector_source": "source/svgs/files/code-cmd.svg",
+      "graphic_size": [
+        18.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -200,7 +260,11 @@
       "circle_color": "#BAF0B2",
       "display_label": "CPP",
       "group": "code",
-      "vector_source": "source/svgs/files/code-cpp.svg"
+      "vector_source": "source/svgs/files/code-cpp.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -212,7 +276,11 @@
       "circle_color": "#F0B2CD",
       "display_label": "CSS",
       "group": "code",
-      "vector_source": "source/svgs/files/code-css.svg"
+      "vector_source": "source/svgs/files/code-css.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -224,7 +292,11 @@
       "circle_color": "#B2DFF0",
       "display_label": "CSV",
       "group": "sheet",
-      "vector_source": "source/svgs/files/sheet-csv.svg"
+      "vector_source": "source/svgs/files/sheet-csv.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -236,7 +308,11 @@
       "circle_color": "#F0F0B2",
       "display_label": "DB",
       "group": "data",
-      "vector_source": "source/svgs/files/data-db.svg"
+      "vector_source": "source/svgs/files/data-db.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -248,7 +324,11 @@
       "circle_color": "#DDB2F0",
       "display_label": "DLL",
       "group": "app",
-      "vector_source": "source/svgs/files/app-dll.svg"
+      "vector_source": "source/svgs/files/app-dll.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -260,7 +340,11 @@
       "circle_color": "#B2F0CB",
       "display_label": "DOC",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-doc.svg"
+      "vector_source": "source/svgs/files/doc-doc.svg",
+      "graphic_size": [
+        17.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -272,7 +356,11 @@
       "circle_color": "#F0B9B2",
       "display_label": "DOCX",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-docx.svg"
+      "vector_source": "source/svgs/files/doc-docx.svg",
+      "graphic_size": [
+        21.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -284,7 +372,11 @@
       "circle_color": "#B2BDF0",
       "display_label": "DVD",
       "group": "video",
-      "vector_source": "source/svgs/files/video-dvd.svg"
+      "vector_source": "source/svgs/files/video-dvd.svg",
+      "graphic_size": [
+        17.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -296,7 +388,11 @@
       "circle_color": "#CFF0B2",
       "display_label": "ENV",
       "group": "code",
-      "vector_source": "source/svgs/files/code-env.svg"
+      "vector_source": "source/svgs/files/code-env.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -308,7 +404,11 @@
       "circle_color": "#F0B2E2",
       "display_label": "EPUB",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-epub.svg"
+      "vector_source": "source/svgs/files/doc-epub.svg",
+      "graphic_size": [
+        18.5,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -320,7 +420,11 @@
       "circle_color": "#B2F0ED",
       "display_label": "EXE",
       "group": "app",
-      "vector_source": "source/svgs/files/app-exe.svg"
+      "vector_source": "source/svgs/files/app-exe.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -332,7 +436,11 @@
       "circle_color": "#F0DBB2",
       "display_label": "F4V",
       "group": "video",
-      "vector_source": "source/svgs/files/video-f4v.svg"
+      "vector_source": "source/svgs/files/video-f4v.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -344,7 +452,11 @@
       "circle_color": "#C8B2F0",
       "display_label": "FLAC",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-flac.svg"
+      "vector_source": "source/svgs/files/audio-flac.svg",
+      "graphic_size": [
+        19.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -356,7 +468,11 @@
       "circle_color": "#B2F0B6",
       "display_label": "FLC",
       "group": "video",
-      "vector_source": "source/svgs/files/video-flc.svg"
+      "vector_source": "source/svgs/files/video-flc.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -368,7 +484,11 @@
       "circle_color": "#F0B2C0",
       "display_label": "FLV",
       "group": "video",
-      "vector_source": "source/svgs/files/video-flv.svg"
+      "vector_source": "source/svgs/files/video-flv.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -380,7 +500,11 @@
       "circle_color": "#B2D2F0",
       "display_label": "GIF",
       "group": "image",
-      "vector_source": "source/svgs/files/image-gif.svg"
+      "vector_source": "source/svgs/files/image-gif.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -392,7 +516,11 @@
       "circle_color": "#E4F0B2",
       "display_label": "GZ",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-gz.svg"
+      "vector_source": "source/svgs/files/pack-gz.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -404,7 +532,11 @@
       "circle_color": "#EAB2F0",
       "display_label": "HEIC",
       "group": "image",
-      "vector_source": "source/svgs/files/image-heic.svg"
+      "vector_source": "source/svgs/files/image-heic.svg",
+      "graphic_size": [
+        16.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -416,7 +548,11 @@
       "circle_color": "#B2F0D8",
       "display_label": "HLP",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-hlp.svg"
+      "vector_source": "source/svgs/files/doc-hlp.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -428,7 +564,11 @@
       "circle_color": "#F0C6B2",
       "display_label": "HTM",
       "group": "code",
-      "vector_source": "source/svgs/files/code-htm.svg"
+      "vector_source": "source/svgs/files/code-htm.svg",
+      "graphic_size": [
+        17.8,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -440,7 +580,11 @@
       "circle_color": "#AAD4FF",
       "display_label": "HLS",
       "group": "live",
-      "vector_source": "source/svgs/files/live-hls.svg"
+      "vector_source": "source/svgs/files/live-hls.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -452,7 +596,11 @@
       "circle_color": "#B4B2F0",
       "display_label": "HTML",
       "group": "code",
-      "vector_source": "source/svgs/files/code-html.svg"
+      "vector_source": "source/svgs/files/code-html.svg",
+      "graphic_size": [
+        21.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -464,7 +612,11 @@
       "circle_color": "#C2F0B2",
       "display_label": "INI",
       "group": "code",
-      "vector_source": "source/svgs/files/code-ini.svg"
+      "vector_source": "source/svgs/files/code-ini.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -476,7 +628,11 @@
       "circle_color": "#F0B2D5",
       "display_label": "ISO",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-iso.svg"
+      "vector_source": "source/svgs/files/pack-iso.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -488,7 +644,11 @@
       "circle_color": "#B2E7F0",
       "display_label": "JPEG",
       "group": "image",
-      "vector_source": "source/svgs/files/image-jpeg.svg"
+      "vector_source": "source/svgs/files/image-jpeg.svg",
+      "graphic_size": [
+        17.5,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -500,7 +660,11 @@
       "circle_color": "#F0E8B2",
       "display_label": "JPG",
       "group": "image",
-      "vector_source": "source/svgs/files/image-jpg.svg"
+      "vector_source": "source/svgs/files/image-jpg.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -512,7 +676,11 @@
       "circle_color": "#D5B2F0",
       "display_label": "JS",
       "group": "code",
-      "vector_source": "source/svgs/files/code-js.svg"
+      "vector_source": "source/svgs/files/code-js.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -524,7 +692,11 @@
       "circle_color": "#B2F0C3",
       "display_label": "JSON",
       "group": "code",
-      "vector_source": "source/svgs/files/code-json.svg"
+      "vector_source": "source/svgs/files/code-json.svg",
+      "graphic_size": [
+        19.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -536,7 +708,11 @@
       "circle_color": "#F0B2B3",
       "display_label": "LIB",
       "group": "app",
-      "vector_source": "source/svgs/files/app-lib.svg"
+      "vector_source": "source/svgs/files/app-lib.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -548,7 +724,11 @@
       "circle_color": "#B2C5F0",
       "display_label": "LOG",
       "group": "other",
-      "vector_source": "source/svgs/files/other-log.svg"
+      "vector_source": "source/svgs/files/other-log.svg",
+      "graphic_size": [
+        16.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -560,7 +740,11 @@
       "circle_color": "#D7F0B2",
       "display_label": "LUA",
       "group": "code",
-      "vector_source": "source/svgs/files/code-lua.svg"
+      "vector_source": "source/svgs/files/code-lua.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -572,7 +756,11 @@
       "circle_color": "#F0B2E9",
       "display_label": "M3U",
       "group": "live",
-      "vector_source": "source/svgs/files/live-m3u.svg"
+      "vector_source": "source/svgs/files/live-m3u.svg",
+      "graphic_size": [
+        16.8,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -584,7 +772,11 @@
       "circle_color": "#AAD4FF",
       "display_label": "M3U8",
       "group": "live",
-      "vector_source": "source/svgs/files/live-m3u8.svg"
+      "vector_source": "source/svgs/files/live-m3u8.svg",
+      "graphic_size": [
+        21.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -596,7 +788,11 @@
       "circle_color": "#F0D3B2",
       "display_label": "M4A",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-m4a.svg"
+      "vector_source": "source/svgs/files/audio-m4a.svg",
+      "graphic_size": [
+        18.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -608,7 +804,11 @@
       "circle_color": "#C0B2F0",
       "display_label": "M4V",
       "group": "video",
-      "vector_source": "source/svgs/files/video-m4v.svg"
+      "vector_source": "source/svgs/files/video-m4v.svg",
+      "graphic_size": [
+        18.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -620,7 +820,11 @@
       "circle_color": "#B6F0B2",
       "display_label": "MAC",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-mac.svg"
+      "vector_source": "source/svgs/files/audio-mac.svg",
+      "graphic_size": [
+        18.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -632,7 +836,11 @@
       "circle_color": "#F0B2C8",
       "display_label": "MD",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-md.svg"
+      "vector_source": "source/svgs/files/doc-md.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -644,7 +852,11 @@
       "circle_color": "#B2DAF0",
       "display_label": "MKV",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mkv.svg"
+      "vector_source": "source/svgs/files/video-mkv.svg",
+      "graphic_size": [
+        18.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -656,7 +868,11 @@
       "circle_color": "#ECF0B2",
       "display_label": "MOD",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mod.svg"
+      "vector_source": "source/svgs/files/video-mod.svg",
+      "graphic_size": [
+        19.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -668,7 +884,11 @@
       "circle_color": "#E2B2F0",
       "display_label": "MOV",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mov.svg"
+      "vector_source": "source/svgs/files/video-mov.svg",
+      "graphic_size": [
+        19.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -680,7 +900,11 @@
       "circle_color": "#B2F0D0",
       "display_label": "MP3",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-mp3.svg"
+      "vector_source": "source/svgs/files/audio-mp3.svg",
+      "graphic_size": [
+        16.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -692,7 +916,11 @@
       "circle_color": "#F0BEB2",
       "display_label": "MP4",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mp4.svg"
+      "vector_source": "source/svgs/files/video-mp4.svg",
+      "graphic_size": [
+        17.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -704,7 +932,11 @@
       "circle_color": "#B2B8F0",
       "display_label": "MPD",
       "group": "live",
-      "vector_source": "source/svgs/files/live-mpd.svg"
+      "vector_source": "source/svgs/files/live-mpd.svg",
+      "graphic_size": [
+        17.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -716,7 +948,11 @@
       "circle_color": "#CAF0B2",
       "display_label": "MPEG",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg.svg"
+      "vector_source": "source/svgs/files/video-mpeg.svg",
+      "graphic_size": [
+        21.3,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -728,7 +964,11 @@
       "circle_color": "#F0B2DD",
       "display_label": "MPG1",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg-1.svg"
+      "vector_source": "source/svgs/files/video-mpeg-1.svg",
+      "graphic_size": [
+        20.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -740,7 +980,11 @@
       "circle_color": "#B2EFF0",
       "display_label": "MPG2",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg-2.svg"
+      "vector_source": "source/svgs/files/video-mpeg-2.svg",
+      "graphic_size": [
+        21.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -752,7 +996,11 @@
       "circle_color": "#F0E0B2",
       "display_label": "MPG4",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg-4.svg"
+      "vector_source": "source/svgs/files/video-mpeg-4.svg",
+      "graphic_size": [
+        21.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -764,7 +1012,11 @@
       "circle_color": "#CDB2F0",
       "display_label": "MPG1",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg1.svg"
+      "vector_source": "source/svgs/files/video-mpeg1.svg",
+      "graphic_size": [
+        20.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -776,7 +1028,11 @@
       "circle_color": "#B2F0BB",
       "display_label": "MPG2",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg2.svg"
+      "vector_source": "source/svgs/files/video-mpeg2.svg",
+      "graphic_size": [
+        21.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -788,7 +1044,11 @@
       "circle_color": "#F0B2BB",
       "display_label": "MPG4",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpeg4.svg"
+      "vector_source": "source/svgs/files/video-mpeg4.svg",
+      "graphic_size": [
+        21.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -800,7 +1060,11 @@
       "circle_color": "#B2CDF0",
       "display_label": "MPG",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mpg.svg"
+      "vector_source": "source/svgs/files/video-mpg.svg",
+      "graphic_size": [
+        17.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -812,7 +1076,11 @@
       "circle_color": "#DFF0B2",
       "display_label": "MTS",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mts.svg"
+      "vector_source": "source/svgs/files/video-mts.svg",
+      "graphic_size": [
+        16.8,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -824,7 +1092,11 @@
       "circle_color": "#EFB2F0",
       "display_label": "MUX",
       "group": "video",
-      "vector_source": "source/svgs/files/video-mux.svg"
+      "vector_source": "source/svgs/files/video-mux.svg",
+      "graphic_size": [
+        18.3,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -836,7 +1108,11 @@
       "circle_color": "#B2F0DD",
       "display_label": "NONE",
       "group": "other",
-      "vector_source": "source/svgs/files/other-none.svg"
+      "vector_source": "source/svgs/files/other-none.svg",
+      "graphic_size": [
+        21.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -848,7 +1124,11 @@
       "circle_color": "#F0CBB2",
       "display_label": "OGG",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-ogg.svg"
+      "vector_source": "source/svgs/files/audio-ogg.svg",
+      "graphic_size": [
+        18.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -860,7 +1140,11 @@
       "circle_color": "#B9B2F0",
       "display_label": "OPUS",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-opus.svg"
+      "vector_source": "source/svgs/files/audio-opus.svg",
+      "graphic_size": [
+        20.7,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -872,7 +1156,11 @@
       "circle_color": "#BDF0B2",
       "display_label": "PDF",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-pdf.svg"
+      "vector_source": "source/svgs/files/doc-pdf.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -884,7 +1172,11 @@
       "circle_color": "#F0B2D0",
       "display_label": "PIC",
       "group": "image",
-      "vector_source": "source/svgs/files/image-pic.svg"
+      "vector_source": "source/svgs/files/image-pic.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -896,7 +1188,11 @@
       "circle_color": "#B2E2F0",
       "display_label": "PNG",
       "group": "image",
-      "vector_source": "source/svgs/files/image-png.svg"
+      "vector_source": "source/svgs/files/image-png.svg",
+      "graphic_size": [
+        16.2,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -908,7 +1204,11 @@
       "circle_color": "#F0ECB2",
       "display_label": "PPT",
       "group": "slide",
-      "vector_source": "source/svgs/files/slide-ppt.svg"
+      "vector_source": "source/svgs/files/slide-ppt.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -920,7 +1220,11 @@
       "circle_color": "#DAB2F0",
       "display_label": "PPTX",
       "group": "slide",
-      "vector_source": "source/svgs/files/slide-pptx.svg"
+      "vector_source": "source/svgs/files/slide-pptx.svg",
+      "graphic_size": [
+        19.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -932,7 +1236,11 @@
       "circle_color": "#B2F0C8",
       "display_label": "PSD",
       "group": "image",
-      "vector_source": "source/svgs/files/image-psd.svg"
+      "vector_source": "source/svgs/files/image-psd.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -944,7 +1252,11 @@
       "circle_color": "#F0B6B2",
       "display_label": "PY",
       "group": "code",
-      "vector_source": "source/svgs/files/code-py.svg"
+      "vector_source": "source/svgs/files/code-py.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -956,7 +1268,11 @@
       "circle_color": "#B2C0F0",
       "display_label": "RAR",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-rar.svg"
+      "vector_source": "source/svgs/files/pack-rar.svg",
+      "graphic_size": [
+        16.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -968,7 +1284,11 @@
       "circle_color": "#D2F0B2",
       "display_label": "RAW",
       "group": "image",
-      "vector_source": "source/svgs/files/image-raw.svg"
+      "vector_source": "source/svgs/files/image-raw.svg",
+      "graphic_size": [
+        19.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -980,7 +1300,11 @@
       "circle_color": "#F0B2E5",
       "display_label": "RM",
       "group": "video",
-      "vector_source": "source/svgs/files/video-rm.svg"
+      "vector_source": "source/svgs/files/video-rm.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -992,7 +1316,11 @@
       "circle_color": "#B2F0EA",
       "display_label": "RMVB",
       "group": "video",
-      "vector_source": "source/svgs/files/video-rmvb.svg"
+      "vector_source": "source/svgs/files/video-rmvb.svg",
+      "graphic_size": [
+        21.8,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1004,7 +1332,11 @@
       "circle_color": "#F0D8B2",
       "display_label": "RTF",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-rtf.svg"
+      "vector_source": "source/svgs/files/doc-rtf.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1016,7 +1348,11 @@
       "circle_color": "#F0B2AB",
       "display_label": "RTMP",
       "group": "live",
-      "vector_source": "source/svgs/files/live-rtmp.svg"
+      "vector_source": "source/svgs/files/live-rtmp.svg",
+      "graphic_size": [
+        21.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1028,7 +1364,11 @@
       "circle_color": "#C5B2F0",
       "display_label": "SEED",
       "group": "live",
-      "vector_source": "source/svgs/files/live-seed.svg"
+      "vector_source": "source/svgs/files/live-seed.svg",
+      "graphic_size": [
+        18.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1040,7 +1380,11 @@
       "circle_color": "#B2F0B3",
       "display_label": "SH",
       "group": "code",
-      "vector_source": "source/svgs/files/code-sh.svg"
+      "vector_source": "source/svgs/files/code-sh.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1052,7 +1396,11 @@
       "circle_color": "#F0B2C3",
       "display_label": "SQL",
       "group": "data",
-      "vector_source": "source/svgs/files/data-sql.svg"
+      "vector_source": "source/svgs/files/data-sql.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1064,7 +1412,11 @@
       "circle_color": "#B2D5F0",
       "display_label": "SQL",
       "group": "data",
-      "vector_source": "source/svgs/files/data-sqlite.svg"
+      "vector_source": "source/svgs/files/data-sqlite.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1076,7 +1428,11 @@
       "circle_color": "#E7F0B2",
       "display_label": "SVG",
       "group": "image",
-      "vector_source": "source/svgs/files/image-svg.svg"
+      "vector_source": "source/svgs/files/image-svg.svg",
+      "graphic_size": [
+        16.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1088,7 +1444,11 @@
       "circle_color": "#E7B2F0",
       "display_label": "TAR",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-tar.svg"
+      "vector_source": "source/svgs/files/pack-tar.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1100,7 +1460,11 @@
       "circle_color": "#B2F0D5",
       "display_label": "TGZ",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-tgz.svg"
+      "vector_source": "source/svgs/files/pack-tgz.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1112,7 +1476,11 @@
       "circle_color": "#F0C3B2",
       "display_label": "TIFF",
       "group": "image",
-      "vector_source": "source/svgs/files/image-tiff.svg"
+      "vector_source": "source/svgs/files/image-tiff.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1124,7 +1492,11 @@
       "circle_color": "#B2B3F0",
       "display_label": "TMP",
       "group": "other",
-      "vector_source": "source/svgs/files/other-tmp.svg"
+      "vector_source": "source/svgs/files/other-tmp.svg",
+      "graphic_size": [
+        16.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1136,7 +1508,11 @@
       "circle_color": "#C5F0B2",
       "display_label": "TOML",
       "group": "code",
-      "vector_source": "source/svgs/files/code-toml.svg"
+      "vector_source": "source/svgs/files/code-toml.svg",
+      "graphic_size": [
+        21.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1148,7 +1524,11 @@
       "circle_color": "#D4AAFF",
       "display_label": "TS",
       "group": "video",
-      "vector_source": "source/svgs/files/video-ts.svg"
+      "vector_source": "source/svgs/files/video-ts.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1160,7 +1540,11 @@
       "circle_color": "#B2EAF0",
       "display_label": "TTC",
       "group": "app",
-      "vector_source": "source/svgs/files/app-ttc.svg"
+      "vector_source": "source/svgs/files/app-ttc.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1172,7 +1556,11 @@
       "circle_color": "#F0E5B2",
       "display_label": "TTF",
       "group": "app",
-      "vector_source": "source/svgs/files/app-ttf.svg"
+      "vector_source": "source/svgs/files/app-ttf.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1184,7 +1572,11 @@
       "circle_color": "#D2B2F0",
       "display_label": "TXT",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-txt.svg"
+      "vector_source": "source/svgs/files/doc-txt.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1196,7 +1588,11 @@
       "circle_color": "#B8E0D7",
       "display_label": "URL",
       "group": "live",
-      "vector_source": "source/svgs/files/live-url.svg"
+      "vector_source": "source/svgs/files/live-url.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1208,7 +1604,11 @@
       "circle_color": "#B2F0C0",
       "display_label": "VCD",
       "group": "video",
-      "vector_source": "source/svgs/files/video-vcd.svg"
+      "vector_source": "source/svgs/files/video-vcd.svg",
+      "graphic_size": [
+        16.4,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1220,7 +1620,11 @@
       "circle_color": "#F0B2B6",
       "display_label": "VOC",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-voc.svg"
+      "vector_source": "source/svgs/files/audio-voc.svg",
+      "graphic_size": [
+        17.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1232,7 +1636,11 @@
       "circle_color": "#B2C8F0",
       "display_label": "WAV",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-wav.svg"
+      "vector_source": "source/svgs/files/audio-wav.svg",
+      "graphic_size": [
+        19.5,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1244,7 +1652,11 @@
       "circle_color": "#DAF0B2",
       "display_label": "WEBM",
       "group": "video",
-      "vector_source": "source/svgs/files/video-webm.svg"
+      "vector_source": "source/svgs/files/video-webm.svg",
+      "graphic_size": [
+        22.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1256,7 +1668,11 @@
       "circle_color": "#F0B2ED",
       "display_label": "WEBP",
       "group": "image",
-      "vector_source": "source/svgs/files/image-webp.svg"
+      "vector_source": "source/svgs/files/image-webp.svg",
+      "graphic_size": [
+        21.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1268,7 +1684,11 @@
       "circle_color": "#B2F0E2",
       "display_label": "WMA",
       "group": "audio",
-      "vector_source": "source/svgs/files/audio-wma.svg"
+      "vector_source": "source/svgs/files/audio-wma.svg",
+      "graphic_size": [
+        22.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1280,7 +1700,11 @@
       "circle_color": "#F0D0B2",
       "display_label": "WMF",
       "group": "image",
-      "vector_source": "source/svgs/files/image-wmf.svg"
+      "vector_source": "source/svgs/files/image-wmf.svg",
+      "graphic_size": [
+        19.8,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1292,7 +1716,11 @@
       "circle_color": "#BDB2F0",
       "display_label": "WMV",
       "group": "video",
-      "vector_source": "source/svgs/files/video-wmv.svg"
+      "vector_source": "source/svgs/files/video-wmv.svg",
+      "graphic_size": [
+        21.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1304,7 +1732,11 @@
       "circle_color": "#B9F0B2",
       "display_label": "WPS",
       "group": "doc",
-      "vector_source": "source/svgs/files/doc-wps.svg"
+      "vector_source": "source/svgs/files/doc-wps.svg",
+      "graphic_size": [
+        18.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1316,7 +1748,11 @@
       "circle_color": "#F0B2CB",
       "display_label": "XLS",
       "group": "sheet",
-      "vector_source": "source/svgs/files/sheet-xls.svg"
+      "vector_source": "source/svgs/files/sheet-xls.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1328,7 +1764,11 @@
       "circle_color": "#B2DDF0",
       "display_label": "XLSM",
       "group": "sheet",
-      "vector_source": "source/svgs/files/sheet-xlsm.svg"
+      "vector_source": "source/svgs/files/sheet-xlsm.svg",
+      "graphic_size": [
+        21.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1340,7 +1780,11 @@
       "circle_color": "#EFF0B2",
       "display_label": "XLSX",
       "group": "sheet",
-      "vector_source": "source/svgs/files/sheet-xlsx.svg"
+      "vector_source": "source/svgs/files/sheet-xlsx.svg",
+      "graphic_size": [
+        19.8,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1352,7 +1796,11 @@
       "circle_color": "#DFB2F0",
       "display_label": "XLTM",
       "group": "sheet",
-      "vector_source": "source/svgs/files/sheet-xltm.svg"
+      "vector_source": "source/svgs/files/sheet-xltm.svg",
+      "graphic_size": [
+        21.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1364,7 +1812,11 @@
       "circle_color": "#B2F0CD",
       "display_label": "XLTX",
       "group": "sheet",
-      "vector_source": "source/svgs/files/sheet-xltx.svg"
+      "vector_source": "source/svgs/files/sheet-xltx.svg",
+      "graphic_size": [
+        20.3,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1376,7 +1828,11 @@
       "circle_color": "#F0BBB2",
       "display_label": "XML",
       "group": "code",
-      "vector_source": "source/svgs/files/code-xml.svg"
+      "vector_source": "source/svgs/files/code-xml.svg",
+      "graphic_size": [
+        16.9,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1388,7 +1844,11 @@
       "circle_color": "#B2BBF0",
       "display_label": "XZ",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-xz.svg"
+      "vector_source": "source/svgs/files/pack-xz.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1400,7 +1860,11 @@
       "circle_color": "#CDF0B2",
       "display_label": "YAML",
       "group": "code",
-      "vector_source": "source/svgs/files/code-yaml.svg"
+      "vector_source": "source/svgs/files/code-yaml.svg",
+      "graphic_size": [
+        21.6,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1412,7 +1876,11 @@
       "circle_color": "#F0B2E0",
       "display_label": "YML",
       "group": "code",
-      "vector_source": "source/svgs/files/code-yml.svg"
+      "vector_source": "source/svgs/files/code-yml.svg",
+      "graphic_size": [
+        16.1,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1424,7 +1892,11 @@
       "circle_color": "#B2F0EF",
       "display_label": "Z",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-z.svg"
+      "vector_source": "source/svgs/files/pack-z.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "files",
@@ -1436,7 +1908,11 @@
       "circle_color": "#F0DDB2",
       "display_label": "ZIP",
       "group": "pack",
-      "vector_source": "source/svgs/files/pack-zip.svg"
+      "vector_source": "source/svgs/files/pack-zip.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -1448,7 +1924,11 @@
       "vector_source": "source/svgs/tools/frame-circle-about.svg",
       "group": "frame",
       "legacy_stem": "info-about",
-      "legacy_name": "about"
+      "legacy_name": "about",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -1462,7 +1942,11 @@
       "legacy_stems": [
         "edit-delete"
       ],
-      "legacy_stem": "edit-delete"
+      "legacy_stem": "edit-delete",
+      "graphic_size": [
+        17.8,
+        19.0
+      ]
     },
     {
       "category": "tools",
@@ -1472,7 +1956,11 @@
       "added": true,
       "source": "source/tools/sys-debug.png",
       "vector_source": "source/svgs/tools/sys-debug.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        17.5,
+        18.5
+      ]
     },
     {
       "category": "tools",
@@ -1486,7 +1974,11 @@
       "legacy_stems": [
         "edit-edit"
       ],
-      "legacy_stem": "edit-edit"
+      "legacy_stem": "edit-edit",
+      "graphic_size": [
+        18.4,
+        18.2
+      ]
     },
     {
       "category": "tools",
@@ -1500,7 +1992,11 @@
       "legacy_stems": [
         "edit-edit-square"
       ],
-      "legacy_stem": "edit-edit-square"
+      "legacy_stem": "edit-edit-square",
+      "graphic_size": [
+        18.9,
+        17.9
+      ]
     },
     {
       "category": "tools",
@@ -1515,6 +2011,10 @@
       "legacy_stems": [
         "view-expand",
         "arrow-expand"
+      ],
+      "graphic_size": [
+        18.2,
+        13.6
       ]
     },
     {
@@ -1529,7 +2029,11 @@
       "legacy_stems": [
         "file-file"
       ],
-      "legacy_stem": "file-file"
+      "legacy_stem": "file-file",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -1541,7 +2045,11 @@
       "vector_source": "source/svgs/tools/frame-circle-help.svg",
       "group": "frame",
       "legacy_stem": "info-help",
-      "legacy_name": "help"
+      "legacy_name": "help",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -1552,7 +2060,11 @@
       "source": "source/tools/sys-load.png",
       "vector_source": "source/svgs/tools/sys-load.svg",
       "group": "sys",
-      "legacy_stem": "info-load"
+      "legacy_stem": "info-load",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -1567,6 +2079,10 @@
       "legacy_stems": [
         "view-more",
         "sys-more"
+      ],
+      "graphic_size": [
+        17.9,
+        1.9
       ]
     },
     {
@@ -1582,7 +2098,11 @@
         "file-new"
       ],
       "legacy_stem": "file-new",
-      "legacy_name": "new"
+      "legacy_name": "new",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -1598,6 +2118,10 @@
         "lock-key",
         "sys-key",
         "security-key"
+      ],
+      "graphic_size": [
+        17.9,
+        17.4
       ]
     },
     {
@@ -1614,6 +2138,10 @@
       "legacy_stems": [
         "sys-refresh",
         "arrow-ring-refresh"
+      ],
+      "graphic_size": [
+        19.8,
+        18.2
       ]
     },
     {
@@ -1629,6 +2157,10 @@
       "legacy_stems": [
         "view-collapse",
         "arrow-collapse"
+      ],
+      "graphic_size": [
+        18.2,
+        13.6
       ]
     },
     {
@@ -1647,6 +2179,10 @@
       ],
       "keywords": [
         "start"
+      ],
+      "graphic_size": [
+        17.4,
+        17.4
       ]
     },
     {
@@ -1665,6 +2201,10 @@
       ],
       "keywords": [
         "pause"
+      ],
+      "graphic_size": [
+        13.0,
+        18.1
       ]
     },
     {
@@ -1683,6 +2223,10 @@
       ],
       "keywords": [
         "stop"
+      ],
+      "graphic_size": [
+        17.4,
+        17.4
       ]
     },
     {
@@ -1699,6 +2243,10 @@
       "legacy_stems": [
         "task-retry",
         "arrow-ring-retry"
+      ],
+      "graphic_size": [
+        19.0,
+        18.3
       ]
     },
     {
@@ -1710,7 +2258,11 @@
       "source": "source/tools/sys-search.png",
       "group": "sys",
       "vector_source": "source/svgs/tools/sys-search.svg",
-      "legacy_stem": "view-search"
+      "legacy_stem": "view-search",
+      "graphic_size": [
+        19.4,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -1720,7 +2272,11 @@
       "added": true,
       "source": "source/tools/file-save.png",
       "vector_source": "source/svgs/tools/file-save.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        18.0,
+        18.5
+      ]
     },
     {
       "category": "tools",
@@ -1731,7 +2287,11 @@
       "source": "source/tools/file-copy.png",
       "group": "file",
       "vector_source": "source/svgs/tools/file-copy.svg",
-      "legacy_stem": "edit-copy"
+      "legacy_stem": "edit-copy",
+      "graphic_size": [
+        18.2,
+        19.7
+      ]
     },
     {
       "category": "tools",
@@ -1741,7 +2301,11 @@
       "added": true,
       "source": "source/tools/sys-extension.png",
       "vector_source": "source/svgs/tools/sys-extension.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        19.8,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -1751,7 +2315,11 @@
       "added": true,
       "source": "source/tools/net-link.png",
       "group": "net",
-      "vector_source": "source/svgs/tools/net-link.svg"
+      "vector_source": "source/svgs/tools/net-link.svg",
+      "graphic_size": [
+        19.4,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -1767,6 +2335,10 @@
         "info-check",
         "sys-check",
         "arrow-check"
+      ],
+      "graphic_size": [
+        17.8,
+        13.2
       ]
     },
     {
@@ -1783,6 +2355,10 @@
         "info-close",
         "sys-close",
         "arrow-close"
+      ],
+      "graphic_size": [
+        14.9,
+        14.9
       ]
     },
     {
@@ -1794,7 +2370,11 @@
       "source": "source/tools/sys-warning.png",
       "vector_source": "source/svgs/tools/sys-warning.svg",
       "group": "sys",
-      "legacy_stem": "info-warning"
+      "legacy_stem": "info-warning",
+      "graphic_size": [
+        20.2,
+        18.1
+      ]
     },
     {
       "category": "tools",
@@ -1809,6 +2389,10 @@
       "legacy_stems": [
         "view-external",
         "sys-external"
+      ],
+      "graphic_size": [
+        18.9,
+        19.0
       ]
     },
     {
@@ -1827,6 +2411,10 @@
       ],
       "keywords": [
         "player-setting"
+      ],
+      "graphic_size": [
+        20.6,
+        19.4
       ]
     },
     {
@@ -1842,6 +2430,10 @@
       "legacy_stems": [
         "view-sort",
         "arrow-sort"
+      ],
+      "graphic_size": [
+        19.4,
+        17.2
       ]
     },
     {
@@ -1857,6 +2449,10 @@
       "legacy_stems": [
         "view-filter",
         "sys-filter"
+      ],
+      "graphic_size": [
+        19.4,
+        18.6
       ]
     },
     {
@@ -1872,6 +2468,10 @@
       "legacy_stems": [
         "task-download-all",
         "media-download-all"
+      ],
+      "graphic_size": [
+        19.8,
+        18.5
       ]
     },
     {
@@ -1887,6 +2487,10 @@
       "legacy_stems": [
         "task-upload-all",
         "media-upload-all"
+      ],
+      "graphic_size": [
+        19.8,
+        18.6
       ]
     },
     {
@@ -1902,6 +2506,10 @@
       "legacy_stems": [
         "edit-merge",
         "arrow-merge"
+      ],
+      "graphic_size": [
+        19.6,
+        15.2
       ]
     },
     {
@@ -1917,6 +2525,10 @@
       "legacy_stems": [
         "lock-eye",
         "sys-eye"
+      ],
+      "graphic_size": [
+        20.4,
+        13.4
       ]
     },
     {
@@ -1932,6 +2544,10 @@
       "legacy_stems": [
         "lock-eye-off",
         "sys-eye-off"
+      ],
+      "graphic_size": [
+        20.4,
+        17.4
       ]
     },
     {
@@ -1943,7 +2559,11 @@
       "source": "source/tools/media-download.png",
       "vector_source": "source/svgs/tools/media-download.svg",
       "group": "media",
-      "legacy_stem": "task-download"
+      "legacy_stem": "task-download",
+      "graphic_size": [
+        19.9,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -1954,7 +2574,11 @@
       "source": "source/tools/sys-home.png",
       "group": "sys",
       "vector_source": "source/svgs/tools/sys-home.svg",
-      "legacy_stem": "view-home"
+      "legacy_stem": "view-home",
+      "graphic_size": [
+        19.8,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -1970,6 +2594,10 @@
         "view-list",
         "list-list",
         "layout-list"
+      ],
+      "graphic_size": [
+        17.0,
+        16.0
       ]
     },
     {
@@ -1980,7 +2608,11 @@
       "added": true,
       "source": "source/tools/sys-settings.png",
       "group": "sys",
-      "vector_source": "source/svgs/tools/sys-settings.svg"
+      "vector_source": "source/svgs/tools/sys-settings.svg",
+      "graphic_size": [
+        19.9,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -1991,7 +2623,11 @@
       "source": "source/tools/media-upload.png",
       "vector_source": "source/svgs/tools/media-upload.svg",
       "group": "media",
-      "legacy_stem": "task-upload"
+      "legacy_stem": "task-upload",
+      "graphic_size": [
+        19.9,
+        17.2
+      ]
     },
     {
       "category": "files",
@@ -2004,7 +2640,11 @@
       "display_label": "+",
       "text_colour": "#444444",
       "group": "other",
-      "vector_source": "source/svgs/files/other-new.svg"
+      "vector_source": "source/svgs/files/other-new.svg",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -2015,7 +2655,11 @@
       "source": "source/tools/media-task-start.png",
       "vector_source": "source/svgs/tools/media-task-start.svg",
       "group": "media",
-      "legacy_stem": "task-task-start"
+      "legacy_stem": "task-task-start",
+      "graphic_size": [
+        19.6,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -2026,7 +2670,11 @@
       "source": "source/tools/media-task-download.png",
       "vector_source": "source/svgs/tools/media-task-download.svg",
       "group": "media",
-      "legacy_stem": "task-task-download"
+      "legacy_stem": "task-task-download",
+      "graphic_size": [
+        19.6,
+        18.5
+      ]
     },
     {
       "category": "tools",
@@ -2037,7 +2685,11 @@
       "source": "source/tools/media-task-upload.png",
       "vector_source": "source/svgs/tools/media-task-upload.svg",
       "group": "media",
-      "legacy_stem": "task-task-upload"
+      "legacy_stem": "task-task-upload",
+      "graphic_size": [
+        19.6,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -2048,7 +2700,11 @@
       "source": "source/tools/media-task-pause.png",
       "vector_source": "source/svgs/tools/media-task-pause.svg",
       "group": "media",
-      "legacy_stem": "task-task-pause"
+      "legacy_stem": "task-task-pause",
+      "graphic_size": [
+        19.6,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -2059,7 +2715,11 @@
       "source": "source/tools/media-task-stop.png",
       "vector_source": "source/svgs/tools/media-task-stop.svg",
       "group": "media",
-      "legacy_stem": "task-task-stop"
+      "legacy_stem": "task-task-stop",
+      "graphic_size": [
+        19.6,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -2070,7 +2730,11 @@
       "source": "source/tools/media-task-resume.png",
       "vector_source": "source/svgs/tools/media-task-resume.svg",
       "group": "media",
-      "legacy_stem": "task-task-resume"
+      "legacy_stem": "task-task-resume",
+      "graphic_size": [
+        19.6,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -2086,6 +2750,10 @@
         "task-batch",
         "list-batch",
         "layout-list-batch"
+      ],
+      "graphic_size": [
+        18.5,
+        17.9
       ]
     },
     {
@@ -2096,7 +2764,11 @@
       "added": true,
       "source": "source/tools/file-folder-plus.png",
       "vector_source": "source/svgs/tools/file-folder-plus.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        19.6,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -2108,7 +2780,11 @@
       "vector_source": "source/svgs/tools/frame-plain-plus.svg",
       "group": "frame",
       "legacy_stem": "edit-plus",
-      "legacy_name": "plus"
+      "legacy_name": "plus",
+      "graphic_size": [
+        15.4,
+        15.4
+      ]
     },
     {
       "category": "tools",
@@ -2120,7 +2796,11 @@
       "vector_source": "source/svgs/tools/frame-plain-minus.svg",
       "group": "frame",
       "legacy_stem": "edit-minus",
-      "legacy_name": "minus"
+      "legacy_name": "minus",
+      "graphic_size": [
+        15.4,
+        1.4
+      ]
     },
     {
       "category": "tools",
@@ -2131,7 +2811,11 @@
       "source": "source/tools/sys-bell.png",
       "vector_source": "source/svgs/tools/sys-bell.svg",
       "group": "sys",
-      "legacy_stem": "info-bell"
+      "legacy_stem": "info-bell",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2142,7 +2826,11 @@
       "source": "source/tools/sys-bell-knob.png",
       "vector_source": "source/svgs/tools/sys-bell-knob.svg",
       "group": "sys",
-      "legacy_stem": "info-bell-knob"
+      "legacy_stem": "info-bell-knob",
+      "graphic_size": [
+        19.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -2153,7 +2841,11 @@
       "source": "source/tools/sys-lightbulb.png",
       "vector_source": "source/svgs/tools/sys-lightbulb.svg",
       "group": "sys",
-      "legacy_stem": "info-lightbulb"
+      "legacy_stem": "info-lightbulb",
+      "graphic_size": [
+        13.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2165,7 +2857,11 @@
       "vector_source": "source/svgs/tools/frame-circle-clock.svg",
       "group": "frame",
       "legacy_stem": "info-clock",
-      "legacy_name": "clock"
+      "legacy_name": "clock",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2175,7 +2871,11 @@
       "added": true,
       "source": "source/tools/sys-tools.png",
       "vector_source": "source/svgs/tools/sys-tools.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        19.1,
+        19.1
+      ]
     },
     {
       "category": "tools",
@@ -2187,7 +2887,11 @@
       "vector_source": "source/svgs/tools/file-book-knowledge.svg",
       "group": "file",
       "legacy_stem": "sys-knowledge",
-      "legacy_name": "knowledge"
+      "legacy_name": "knowledge",
+      "graphic_size": [
+        17.5,
+        19.0
+      ]
     },
     {
       "category": "tools",
@@ -2199,7 +2903,11 @@
       "vector_source": "source/svgs/tools/file-book-library.svg",
       "group": "file",
       "legacy_stem": "sys-library",
-      "legacy_name": "library"
+      "legacy_name": "library",
+      "graphic_size": [
+        17.5,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -2209,7 +2917,25 @@
       "added": true,
       "source": "source/tools/sys-database.png",
       "vector_source": "source/svgs/tools/sys-database.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        17.4,
+        20.0
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "org-chart",
+      "label": "组织结构",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-org-chart.png",
+      "vector_source": "source/svgs/tools/sys-org-chart.svg",
+      "group": "sys",
+      "graphic_size": [
+        17.4,
+        17.9
+      ]
     },
     {
       "category": "tools",
@@ -2219,7 +2945,11 @@
       "added": true,
       "source": "source/tools/sys-market.png",
       "vector_source": "source/svgs/tools/sys-market.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        20.0,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -2235,6 +2965,10 @@
         "趋势与波形",
         "应用观测",
         "趋势图"
+      ],
+      "graphic_size": [
+        18.8,
+        18.8
       ]
     },
     {
@@ -2245,7 +2979,11 @@
       "added": true,
       "source": "source/tools/sys-dataflow.png",
       "vector_source": "source/svgs/tools/sys-dataflow.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        18.1,
+        17.8
+      ]
     },
     {
       "category": "tools",
@@ -2255,7 +2993,11 @@
       "added": true,
       "source": "source/tools/sys-mcp.png",
       "vector_source": "source/svgs/tools/sys-mcp.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        17.4,
+        20.4
+      ]
     },
     {
       "category": "tools",
@@ -2267,7 +3009,11 @@
       "vector_source": "source/svgs/tools/file-book-glossary.svg",
       "group": "file",
       "legacy_stem": "sys-glossary",
-      "legacy_name": "glossary"
+      "legacy_name": "glossary",
+      "graphic_size": [
+        17.6,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2277,7 +3023,11 @@
       "added": true,
       "source": "source/tools/file-folder-move.png",
       "vector_source": "source/svgs/tools/file-folder-move.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        19.6,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -2287,7 +3037,11 @@
       "added": true,
       "source": "source/tools/file-folder-favorite.png",
       "vector_source": "source/svgs/tools/file-folder-favorite.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        19.6,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -2297,7 +3051,11 @@
       "added": false,
       "source": "source/tools/file-folder-open.png",
       "vector_source": "source/svgs/tools/file-folder-open.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        20.1,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -2312,6 +3070,10 @@
       "legacy_stems": [
         "view-move-left",
         "arrow-move-left"
+      ],
+      "graphic_size": [
+        17.4,
+        12.9
       ]
     },
     {
@@ -2327,6 +3089,10 @@
       "legacy_stems": [
         "view-move-right",
         "arrow-move-right"
+      ],
+      "graphic_size": [
+        17.4,
+        12.9
       ]
     },
     {
@@ -2342,6 +3108,10 @@
       "legacy_stems": [
         "view-move-up",
         "arrow-move-up"
+      ],
+      "graphic_size": [
+        12.9,
+        17.4
       ]
     },
     {
@@ -2357,6 +3127,10 @@
       "legacy_stems": [
         "view-move-down",
         "arrow-move-down"
+      ],
+      "graphic_size": [
+        12.9,
+        17.4
       ]
     },
     {
@@ -2367,7 +3141,11 @@
       "added": true,
       "source": "source/tools/sys-robot.png",
       "vector_source": "source/svgs/tools/sys-robot.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        18.4,
+        15.9
+      ]
     },
     {
       "category": "tools",
@@ -2381,7 +3159,11 @@
       "legacy_stems": [
         "edit-favorite"
       ],
-      "legacy_stem": "edit-favorite"
+      "legacy_stem": "edit-favorite",
+      "graphic_size": [
+        18.5,
+        17.7
+      ]
     },
     {
       "category": "tools",
@@ -2391,7 +3173,11 @@
       "added": true,
       "source": "source/tools/file-folder.png",
       "vector_source": "source/svgs/tools/file-folder.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        19.6,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -2407,6 +3193,10 @@
         "lock-lock",
         "sys-lock",
         "security-lock"
+      ],
+      "graphic_size": [
+        17.9,
+        19.2
       ]
     },
     {
@@ -2427,6 +3217,10 @@
       ],
       "keywords": [
         "unlock"
+      ],
+      "graphic_size": [
+        17.9,
+        19.5
       ]
     },
     {
@@ -2437,7 +3231,11 @@
       "added": true,
       "source": "source/tools/net-browser.png",
       "vector_source": "source/svgs/tools/net-browser.svg",
-      "group": "net"
+      "group": "net",
+      "graphic_size": [
+        20.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -2455,6 +3253,10 @@
       ],
       "keywords": [
         "player"
+      ],
+      "graphic_size": [
+        19.6,
+        18.8
       ]
     },
     {
@@ -2469,7 +3271,11 @@
       "legacy_stems": [
         "user-contact"
       ],
-      "legacy_stem": "user-contact"
+      "legacy_stem": "user-contact",
+      "graphic_size": [
+        21.1,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -2479,7 +3285,11 @@
       "added": true,
       "source": "source/tools/sys-cube.png",
       "vector_source": "source/svgs/tools/sys-cube.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        17.4,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2491,7 +3301,11 @@
       "vector_source": "source/svgs/tools/frame-circle-compass.svg",
       "group": "frame",
       "legacy_stem": "view-compass",
-      "legacy_name": "compass"
+      "legacy_name": "compass",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2501,7 +3315,11 @@
       "added": true,
       "source": "source/tools/edit-scissors.png",
       "vector_source": "source/svgs/tools/edit-scissors.svg",
-      "group": "edit"
+      "group": "edit",
+      "graphic_size": [
+        17.8,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -2512,7 +3330,11 @@
       "source": "source/tools/media-microphone.png",
       "vector_source": "source/svgs/tools/media-microphone.svg",
       "group": "media",
-      "legacy_stem": "play-microphone"
+      "legacy_stem": "play-microphone",
+      "graphic_size": [
+        12.9,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2524,7 +3346,11 @@
       "vector_source": "source/svgs/tools/frame-circle-smile.svg",
       "group": "frame",
       "legacy_stem": "user-smile",
-      "legacy_name": "smile"
+      "legacy_name": "smile",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2536,7 +3362,11 @@
       "vector_source": "source/svgs/tools/frame-circle-voice.svg",
       "group": "frame",
       "legacy_stem": "play-voice",
-      "legacy_name": "voice"
+      "legacy_name": "voice",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2546,7 +3376,11 @@
       "added": true,
       "source": "source/tools/edit-hand.png",
       "vector_source": "source/svgs/tools/edit-hand.svg",
-      "group": "edit"
+      "group": "edit",
+      "graphic_size": [
+        16.0,
+        20.1
+      ]
     },
     {
       "category": "tools",
@@ -2556,7 +3390,11 @@
       "added": true,
       "source": "source/tools/sys-skill.png",
       "vector_source": "source/svgs/tools/sys-skill.svg",
-      "group": "sys"
+      "group": "sys",
+      "graphic_size": [
+        16.8,
+        19.1
+      ]
     },
     {
       "category": "tools",
@@ -2566,7 +3404,11 @@
       "added": true,
       "source": "source/tools/edit-pin.png",
       "vector_source": "source/svgs/tools/edit-pin.svg",
-      "group": "edit"
+      "group": "edit",
+      "graphic_size": [
+        17.0,
+        17.0
+      ]
     },
     {
       "category": "tools",
@@ -2582,6 +3424,10 @@
         "view-grid",
         "sys-grid",
         "layout-grid"
+      ],
+      "graphic_size": [
+        18.0,
+        18.0
       ]
     },
     {
@@ -2597,6 +3443,10 @@
       "legacy_stems": [
         "view-layers",
         "file-layers"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -2612,6 +3462,10 @@
       "legacy_stems": [
         "view-layers-single",
         "file-layers-single"
+      ],
+      "graphic_size": [
+        19.4,
+        14.9
       ]
     },
     {
@@ -2622,7 +3476,11 @@
       "added": true,
       "source": "source/tools/user-mail.png",
       "vector_source": "source/svgs/tools/user-mail.svg",
-      "group": "user"
+      "group": "user",
+      "graphic_size": [
+        20.0,
+        15.0
+      ]
     },
     {
       "category": "tools",
@@ -2633,7 +3491,11 @@
       "source": "source/tools/sys-calendar-check.png",
       "vector_source": "source/svgs/tools/sys-calendar-check.svg",
       "group": "sys",
-      "legacy_stem": "date-calendar-check"
+      "legacy_stem": "date-calendar-check",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2643,7 +3505,11 @@
       "added": true,
       "source": "source/tools/net-wifi.png",
       "vector_source": "source/svgs/tools/net-wifi.svg",
-      "group": "net"
+      "group": "net",
+      "graphic_size": [
+        20.0,
+        15.9
+      ]
     },
     {
       "category": "tools",
@@ -2654,7 +3520,11 @@
       "source": "source/tools/media-volume.png",
       "vector_source": "source/svgs/tools/media-volume.svg",
       "group": "media",
-      "legacy_stem": "play-volume"
+      "legacy_stem": "play-volume",
+      "graphic_size": [
+        20.1,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -2664,7 +3534,11 @@
       "added": true,
       "source": "source/tools/user-phone.png",
       "vector_source": "source/svgs/tools/user-phone.svg",
-      "group": "user"
+      "group": "user",
+      "graphic_size": [
+        13.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2678,7 +3552,11 @@
       "legacy_stems": [
         "net-server"
       ],
-      "legacy_stem": "net-server"
+      "legacy_stem": "net-server",
+      "graphic_size": [
+        18.0,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -2692,7 +3570,11 @@
       "legacy_stems": [
         "user-user"
       ],
-      "legacy_stem": "user-user"
+      "legacy_stem": "user-user",
+      "graphic_size": [
+        15.8,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -2706,7 +3588,11 @@
       "legacy_stems": [
         "user-users"
       ],
-      "legacy_stem": "user-users"
+      "legacy_stem": "user-users",
+      "graphic_size": [
+        20.5,
+        20.2
+      ]
     },
     {
       "category": "tools",
@@ -2716,7 +3602,11 @@
       "added": true,
       "source": "source/tools/net-globe.png",
       "vector_source": "source/svgs/tools/net-globe.svg",
-      "group": "net"
+      "group": "net",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -2731,6 +3621,10 @@
       "legacy_stems": [
         "edit-undo",
         "arrow-undo"
+      ],
+      "graphic_size": [
+        17.9,
+        18.4
       ]
     },
     {
@@ -2746,6 +3640,10 @@
       "legacy_stems": [
         "edit-redo",
         "arrow-redo"
+      ],
+      "graphic_size": [
+        17.9,
+        18.4
       ]
     },
     {
@@ -2761,6 +3659,10 @@
       "legacy_stems": [
         "view-back",
         "arrow-back"
+      ],
+      "graphic_size": [
+        16.4,
+        18.4
       ]
     },
     {
@@ -2776,6 +3678,10 @@
       "legacy_stems": [
         "view-next",
         "arrow-next"
+      ],
+      "graphic_size": [
+        16.4,
+        18.4
       ]
     },
     {
@@ -2791,6 +3697,10 @@
       "legacy_stems": [
         "view-chevron-down",
         "arrow-chevron-down"
+      ],
+      "graphic_size": [
+        18.2,
+        9.8
       ]
     },
     {
@@ -2806,6 +3716,10 @@
       "legacy_stems": [
         "view-chevron-up",
         "arrow-chevron-up"
+      ],
+      "graphic_size": [
+        18.2,
+        9.8
       ]
     },
     {
@@ -2822,6 +3736,10 @@
         "view-menu",
         "sys-menu",
         "layout-menu"
+      ],
+      "graphic_size": [
+        17.0,
+        16.0
       ]
     },
     {
@@ -2838,6 +3756,10 @@
       "legacy_stems": [
         "info-history",
         "arrow-ring-history"
+      ],
+      "graphic_size": [
+        19.0,
+        18.3
       ]
     },
     {
@@ -2852,7 +3774,11 @@
       "legacy_stems": [
         "user-login"
       ],
-      "legacy_stem": "user-login"
+      "legacy_stem": "user-login",
+      "graphic_size": [
+        18.4,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -2866,7 +3792,11 @@
       "legacy_stems": [
         "user-logout"
       ],
-      "legacy_stem": "user-logout"
+      "legacy_stem": "user-logout",
+      "graphic_size": [
+        18.4,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -2876,7 +3806,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-image.png",
-      "vector_source": "source/svgs/tools/file-image.svg"
+      "vector_source": "source/svgs/tools/file-image.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2886,7 +3820,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-attach.png",
-      "vector_source": "source/svgs/tools/file-attach.svg"
+      "vector_source": "source/svgs/tools/file-attach.svg",
+      "graphic_size": [
+        19.9,
+        19.1
+      ]
     },
     {
       "category": "tools",
@@ -2896,7 +3834,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-clear.png",
-      "vector_source": "source/svgs/tools/edit-clear.svg"
+      "vector_source": "source/svgs/tools/edit-clear.svg",
+      "graphic_size": [
+        19.5,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2907,7 +3849,11 @@
       "added": true,
       "source": "source/tools/file-copy-check.png",
       "vector_source": "source/svgs/tools/file-copy-check.svg",
-      "legacy_stem": "info-copy-check"
+      "legacy_stem": "info-copy-check",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2922,6 +3868,10 @@
       "legacy_stems": [
         "view-chevron-left",
         "arrow-chevron-left"
+      ],
+      "graphic_size": [
+        9.8,
+        18.2
       ]
     },
     {
@@ -2937,6 +3887,10 @@
       "legacy_stems": [
         "view-chevron-right",
         "arrow-chevron-right"
+      ],
+      "graphic_size": [
+        9.8,
+        18.2
       ]
     },
     {
@@ -2947,7 +3901,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-qrcode.png",
-      "vector_source": "source/svgs/tools/file-qrcode.svg"
+      "vector_source": "source/svgs/tools/file-qrcode.svg",
+      "graphic_size": [
+        18.0,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -2957,7 +3915,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-share.png",
-      "vector_source": "source/svgs/tools/user-share.svg"
+      "vector_source": "source/svgs/tools/user-share.svg",
+      "graphic_size": [
+        18.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2967,7 +3929,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-terminal.png",
-      "vector_source": "source/svgs/tools/sys-terminal.svg"
+      "vector_source": "source/svgs/tools/sys-terminal.svg",
+      "graphic_size": [
+        20.4,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -2977,7 +3943,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-code.png",
-      "vector_source": "source/svgs/tools/sys-code.svg"
+      "vector_source": "source/svgs/tools/sys-code.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -2992,6 +3962,10 @@
       "legacy_stems": [
         "view-fullscreen",
         "arrow-fullscreen"
+      ],
+      "graphic_size": [
+        19.1,
+        19.1
       ]
     },
     {
@@ -3011,6 +3985,10 @@
       ],
       "keywords": [
         "arrow-exit-fullscreen"
+      ],
+      "graphic_size": [
+        19.1,
+        19.1
       ]
     },
     {
@@ -3022,7 +4000,11 @@
       "added": true,
       "source": "source/tools/sys-location.png",
       "vector_source": "source/svgs/tools/sys-location.svg",
-      "legacy_stem": "view-location"
+      "legacy_stem": "view-location",
+      "graphic_size": [
+        15.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -3032,7 +4014,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-call.png",
-      "vector_source": "source/svgs/tools/user-call.svg"
+      "vector_source": "source/svgs/tools/user-call.svg",
+      "graphic_size": [
+        18.8,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -3049,6 +4035,10 @@
       "legacy_stem": "user-video-call",
       "keywords": [
         "video-call"
+      ],
+      "graphic_size": [
+        20.0,
+        19.2
       ]
     },
     {
@@ -3063,7 +4053,11 @@
       "legacy_stems": [
         "user-message"
       ],
-      "legacy_stem": "user-message"
+      "legacy_stem": "user-message",
+      "graphic_size": [
+        19.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -3080,6 +4074,10 @@
       "legacy_stem": "user-group-chat",
       "keywords": [
         "group-chat"
+      ],
+      "graphic_size": [
+        19.4,
+        18.9
       ]
     },
     {
@@ -3090,7 +4088,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-print.png",
-      "vector_source": "source/svgs/tools/file-print.svg"
+      "vector_source": "source/svgs/tools/file-print.svg",
+      "graphic_size": [
+        19.4,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -3100,7 +4102,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-print-preview.png",
-      "vector_source": "source/svgs/tools/file-print-preview.svg"
+      "vector_source": "source/svgs/tools/file-print-preview.svg",
+      "graphic_size": [
+        20.4,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -3110,7 +4116,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-format-painter.png",
-      "vector_source": "source/svgs/tools/edit-format-painter.svg"
+      "vector_source": "source/svgs/tools/edit-format-painter.svg",
+      "graphic_size": [
+        19.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -3125,6 +4135,10 @@
       "legacy_stems": [
         "edit-paste",
         "file-paste"
+      ],
+      "graphic_size": [
+        18.4,
+        19.9
       ]
     },
     {
@@ -3135,7 +4149,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-chat.png",
-      "vector_source": "source/svgs/tools/user-chat.svg"
+      "vector_source": "source/svgs/tools/user-chat.svg",
+      "graphic_size": [
+        19.4,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -3146,7 +4164,11 @@
       "added": true,
       "source": "source/tools/media-camera.png",
       "vector_source": "source/svgs/tools/media-camera.svg",
-      "legacy_stem": "play-camera"
+      "legacy_stem": "play-camera",
+      "graphic_size": [
+        20.9,
+        14.4
+      ]
     },
     {
       "category": "tools",
@@ -3160,7 +4182,11 @@
       "legacy_stems": [
         "user-message-plain"
       ],
-      "legacy_stem": "user-message-plain"
+      "legacy_stem": "user-message-plain",
+      "graphic_size": [
+        19.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -3170,7 +4196,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-thumbs-up.png",
-      "vector_source": "source/svgs/tools/user-thumbs-up.svg"
+      "vector_source": "source/svgs/tools/user-thumbs-up.svg",
+      "graphic_size": [
+        19.4,
+        18.2
+      ]
     },
     {
       "category": "tools",
@@ -3180,7 +4210,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-thumbs-down.png",
-      "vector_source": "source/svgs/tools/user-thumbs-down.svg"
+      "vector_source": "source/svgs/tools/user-thumbs-down.svg",
+      "graphic_size": [
+        19.4,
+        18.2
+      ]
     },
     {
       "category": "tools",
@@ -3194,7 +4228,11 @@
       "legacy_stems": [
         "user-feedback"
       ],
-      "legacy_stem": "user-feedback"
+      "legacy_stem": "user-feedback",
+      "graphic_size": [
+        19.9,
+        20.1
+      ]
     },
     {
       "category": "tools",
@@ -3205,7 +4243,11 @@
       "added": true,
       "source": "source/tools/media-headphones.png",
       "vector_source": "source/svgs/tools/media-headphones.svg",
-      "legacy_stem": "play-headphones"
+      "legacy_stem": "play-headphones",
+      "graphic_size": [
+        18.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -3223,6 +4265,10 @@
       ],
       "keywords": [
         "light-mode"
+      ],
+      "graphic_size": [
+        20.0,
+        20.0
       ]
     },
     {
@@ -3241,6 +4287,10 @@
       ],
       "keywords": [
         "dark-mode"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -3255,7 +4305,11 @@
       "legacy_stems": [
         "file-compress"
       ],
-      "legacy_stem": "file-compress"
+      "legacy_stem": "file-compress",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3270,6 +4324,10 @@
       "legacy_stems": [
         "view-fold",
         "arrow-fold"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -3280,7 +4338,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-send.png",
-      "vector_source": "source/svgs/tools/user-send.svg"
+      "vector_source": "source/svgs/tools/user-send.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3290,7 +4352,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-rocket.png",
-      "vector_source": "source/svgs/tools/sys-rocket.svg"
+      "vector_source": "source/svgs/tools/sys-rocket.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3305,6 +4371,10 @@
       "legacy_stems": [
         "view-click",
         "sys-click"
+      ],
+      "graphic_size": [
+        18.9,
+        18.9
       ]
     },
     {
@@ -3319,7 +4389,11 @@
       "legacy_stems": [
         "file-review"
       ],
-      "legacy_stem": "file-review"
+      "legacy_stem": "file-review",
+      "graphic_size": [
+        18.9,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -3329,7 +4403,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-brain.png",
-      "vector_source": "source/svgs/tools/sys-brain.svg"
+      "vector_source": "source/svgs/tools/sys-brain.svg",
+      "graphic_size": [
+        19.4,
+        18.5
+      ]
     },
     {
       "category": "tools",
@@ -3345,6 +4423,10 @@
         "view-grid-plus",
         "sys-grid-plus",
         "layout-grid-plus"
+      ],
+      "graphic_size": [
+        18.0,
+        18.0
       ]
     },
     {
@@ -3361,6 +4443,10 @@
         "lock-shield",
         "sys-shield",
         "security-shield"
+      ],
+      "graphic_size": [
+        16.8,
+        19.4
       ]
     },
     {
@@ -3372,7 +4458,11 @@
       "added": true,
       "source": "source/tools/sys-map.png",
       "vector_source": "source/svgs/tools/sys-map.svg",
-      "legacy_stem": "view-map"
+      "legacy_stem": "view-map",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3382,7 +4472,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-route.png",
-      "vector_source": "source/svgs/tools/net-route.svg"
+      "vector_source": "source/svgs/tools/net-route.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3392,7 +4486,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-network.png",
-      "vector_source": "source/svgs/tools/net-network.svg"
+      "vector_source": "source/svgs/tools/net-network.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3402,7 +4500,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-tag.png",
-      "vector_source": "source/svgs/tools/file-tag.svg"
+      "vector_source": "source/svgs/tools/file-tag.svg",
+      "graphic_size": [
+        19.8,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -3413,7 +4515,11 @@
       "added": true,
       "source": "source/tools/media-music.png",
       "vector_source": "source/svgs/tools/media-music.svg",
-      "legacy_stem": "play-music"
+      "legacy_stem": "play-music",
+      "graphic_size": [
+        17.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -3431,6 +4537,10 @@
       ],
       "keywords": [
         "video"
+      ],
+      "graphic_size": [
+        20.9,
+        14.4
       ]
     },
     {
@@ -3446,6 +4556,10 @@
       "legacy_stems": [
         "edit-shuffle",
         "arrow-shuffle"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -3456,7 +4570,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-hash.png",
-      "vector_source": "source/svgs/tools/sys-hash.svg"
+      "vector_source": "source/svgs/tools/sys-hash.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3466,7 +4584,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-case.png",
-      "vector_source": "source/svgs/tools/edit-case.svg"
+      "vector_source": "source/svgs/tools/edit-case.svg",
+      "graphic_size": [
+        19.4,
+        15.4
+      ]
     },
     {
       "category": "tools",
@@ -3476,7 +4598,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-translate.png",
-      "vector_source": "source/svgs/tools/edit-translate.svg"
+      "vector_source": "source/svgs/tools/edit-translate.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3486,7 +4612,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-quote.png",
-      "vector_source": "source/svgs/tools/edit-quote.svg"
+      "vector_source": "source/svgs/tools/edit-quote.svg",
+      "graphic_size": [
+        17.9,
+        14.4
+      ]
     },
     {
       "category": "tools",
@@ -3496,7 +4626,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-align-left.png",
-      "vector_source": "source/svgs/tools/edit-align-left.svg"
+      "vector_source": "source/svgs/tools/edit-align-left.svg",
+      "graphic_size": [
+        17.0,
+        16.0
+      ]
     },
     {
       "category": "tools",
@@ -3513,6 +4647,10 @@
         "edit-list-ordered",
         "list-ordered",
         "layout-list-ordered"
+      ],
+      "graphic_size": [
+        18.5,
+        16.4
       ]
     },
     {
@@ -3523,7 +4661,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-id-card.png",
-      "vector_source": "source/svgs/tools/user-id-card.svg"
+      "vector_source": "source/svgs/tools/user-id-card.svg",
+      "graphic_size": [
+        20.4,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -3533,7 +4675,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-align-right.png",
-      "vector_source": "source/svgs/tools/edit-align-right.svg"
+      "vector_source": "source/svgs/tools/edit-align-right.svg",
+      "graphic_size": [
+        17.0,
+        16.0
+      ]
     },
     {
       "category": "tools",
@@ -3543,7 +4689,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-align-center.png",
-      "vector_source": "source/svgs/tools/edit-align-center.svg"
+      "vector_source": "source/svgs/tools/edit-align-center.svg",
+      "graphic_size": [
+        17.0,
+        16.0
+      ]
     },
     {
       "category": "tools",
@@ -3559,6 +4709,10 @@
         "lock-shield-a",
         "sys-shield-a",
         "security-shield-a"
+      ],
+      "graphic_size": [
+        16.8,
+        19.4
       ]
     },
     {
@@ -3569,7 +4723,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-cloud-search.png",
-      "vector_source": "source/svgs/tools/net-cloud-search.svg"
+      "vector_source": "source/svgs/tools/net-cloud-search.svg",
+      "graphic_size": [
+        20.8,
+        17.6
+      ]
     },
     {
       "category": "tools",
@@ -3579,7 +4737,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-globe-search.png",
-      "vector_source": "source/svgs/tools/net-globe-search.svg"
+      "vector_source": "source/svgs/tools/net-globe-search.svg",
+      "graphic_size": [
+        20.8,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -3595,6 +4757,10 @@
         "lock-shield-search",
         "sys-shield-search",
         "security-shield-search"
+      ],
+      "graphic_size": [
+        19.1,
+        19.7
       ]
     },
     {
@@ -3611,6 +4777,10 @@
         "lock-password",
         "sys-password",
         "security-password"
+      ],
+      "graphic_size": [
+        19.4,
+        4.9
       ]
     },
     {
@@ -3621,7 +4791,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-format-clear.png",
-      "vector_source": "source/svgs/tools/edit-format-clear.svg"
+      "vector_source": "source/svgs/tools/edit-format-clear.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3636,6 +4810,10 @@
       "legacy_stems": [
         "edit-line-wrap",
         "arrow-line-wrap"
+      ],
+      "graphic_size": [
+        19.4,
+        17.4
       ]
     },
     {
@@ -3646,7 +4824,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-crop.png",
-      "vector_source": "source/svgs/tools/edit-crop.svg"
+      "vector_source": "source/svgs/tools/edit-crop.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3660,7 +4842,11 @@
       "legacy_stems": [
         "sys-calculate"
       ],
-      "legacy_stem": "sys-calculate"
+      "legacy_stem": "sys-calculate",
+      "graphic_size": [
+        19.4,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -3671,7 +4857,11 @@
       "added": true,
       "source": "source/tools/sys-birthday.png",
       "vector_source": "source/svgs/tools/sys-birthday.svg",
-      "legacy_stem": "date-birthday"
+      "legacy_stem": "date-birthday",
+      "graphic_size": [
+        19.4,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -3681,7 +4871,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-vertical.png",
-      "vector_source": "source/svgs/tools/edit-text-vertical.svg"
+      "vector_source": "source/svgs/tools/edit-text-vertical.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3691,7 +4885,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-scan.png",
-      "vector_source": "source/svgs/tools/file-scan.svg"
+      "vector_source": "source/svgs/tools/file-scan.svg",
+      "graphic_size": [
+        19.1,
+        19.1
+      ]
     },
     {
       "category": "tools",
@@ -3707,6 +4905,10 @@
         "view-sidebar-left",
         "sys-sidebar-left",
         "layout-sidebar-left"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -3723,6 +4925,10 @@
         "view-sidebar-stack",
         "sys-sidebar-stack",
         "layout-sidebar-stack"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -3739,6 +4945,10 @@
         "view-panel-bottom",
         "sys-panel-bottom",
         "layout-panel-bottom"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -3755,6 +4965,10 @@
         "view-split",
         "sys-split",
         "layout-split"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -3765,7 +4979,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-disk.png",
-      "vector_source": "source/svgs/tools/sys-disk.svg"
+      "vector_source": "source/svgs/tools/sys-disk.svg",
+      "graphic_size": [
+        19.4,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -3775,7 +4993,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-keyboard.png",
-      "vector_source": "source/svgs/tools/sys-keyboard.svg"
+      "vector_source": "source/svgs/tools/sys-keyboard.svg",
+      "graphic_size": [
+        20.4,
+        13.4
+      ]
     },
     {
       "category": "tools",
@@ -3785,7 +5007,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-mouse.png",
-      "vector_source": "source/svgs/tools/sys-mouse.svg"
+      "vector_source": "source/svgs/tools/sys-mouse.svg",
+      "graphic_size": [
+        13.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -3795,7 +5021,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-extensions.png",
-      "vector_source": "source/svgs/tools/sys-extensions.svg"
+      "vector_source": "source/svgs/tools/sys-extensions.svg",
+      "graphic_size": [
+        19.7,
+        19.7
+      ]
     },
     {
       "category": "tools",
@@ -3813,6 +5043,10 @@
       ],
       "keywords": [
         "remote"
+      ],
+      "graphic_size": [
+        20.6,
+        18.9
       ]
     },
     {
@@ -3829,6 +5063,10 @@
         "sys-run-debug",
         "media-run-debug",
         "media-play-debug"
+      ],
+      "graphic_size": [
+        20.1,
+        16.6
       ]
     },
     {
@@ -3839,7 +5077,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-barcode.png",
-      "vector_source": "source/svgs/tools/file-barcode.svg"
+      "vector_source": "source/svgs/tools/file-barcode.svg",
+      "graphic_size": [
+        17.0,
+        16.0
+      ]
     },
     {
       "category": "tools",
@@ -3849,7 +5091,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-pencil.png",
-      "vector_source": "source/svgs/tools/edit-pencil.svg"
+      "vector_source": "source/svgs/tools/edit-pencil.svg",
+      "graphic_size": [
+        19.1,
+        19.1
+      ]
     },
     {
       "category": "tools",
@@ -3860,7 +5106,11 @@
       "added": true,
       "source": "source/tools/sys-bell-off.png",
       "vector_source": "source/svgs/tools/sys-bell-off.svg",
-      "legacy_stem": "info-bell-off"
+      "legacy_stem": "info-bell-off",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -3871,7 +5121,11 @@
       "added": true,
       "source": "source/tools/media-volume-off.png",
       "vector_source": "source/svgs/tools/media-volume-off.svg",
-      "legacy_stem": "play-volume-off"
+      "legacy_stem": "play-volume-off",
+      "graphic_size": [
+        20.0,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -3881,7 +5135,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-power.png",
-      "vector_source": "source/svgs/tools/sys-power.svg"
+      "vector_source": "source/svgs/tools/sys-power.svg",
+      "graphic_size": [
+        18.4,
+        19.7
+      ]
     },
     {
       "category": "tools",
@@ -3891,7 +5149,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-join.png",
-      "vector_source": "source/svgs/tools/edit-text-join.svg"
+      "vector_source": "source/svgs/tools/edit-text-join.svg",
+      "graphic_size": [
+        18.4,
+        17.9
+      ]
     },
     {
       "category": "tools",
@@ -3901,7 +5163,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-columns.png",
-      "vector_source": "source/svgs/tools/edit-columns.svg"
+      "vector_source": "source/svgs/tools/edit-columns.svg",
+      "graphic_size": [
+        17.0,
+        16.0
+      ]
     },
     {
       "category": "tools",
@@ -3918,6 +5184,10 @@
       "legacy_stem": "edit-char-count",
       "keywords": [
         "char-count"
+      ],
+      "graphic_size": [
+        19.4,
+        15.4
       ]
     },
     {
@@ -3928,7 +5198,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-add.png",
-      "vector_source": "source/svgs/tools/edit-text-add.svg"
+      "vector_source": "source/svgs/tools/edit-text-add.svg",
+      "graphic_size": [
+        18.8,
+        17.2
+      ]
     },
     {
       "category": "tools",
@@ -3943,6 +5217,10 @@
       "legacy_stems": [
         "edit-line-break-remove",
         "arrow-line-break-remove"
+      ],
+      "graphic_size": [
+        18.8,
+        15.4
       ]
     },
     {
@@ -3960,6 +5238,10 @@
       "legacy_stem": "edit-blank-remove",
       "keywords": [
         "blank-remove"
+      ],
+      "graphic_size": [
+        18.0,
+        18.0
       ]
     },
     {
@@ -3970,7 +5252,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-case-check.png",
-      "vector_source": "source/svgs/tools/edit-case-check.svg"
+      "vector_source": "source/svgs/tools/edit-case-check.svg",
+      "graphic_size": [
+        18.9,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -3980,7 +5266,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-quote-text.png",
-      "vector_source": "source/svgs/tools/edit-quote-text.svg"
+      "vector_source": "source/svgs/tools/edit-quote-text.svg",
+      "graphic_size": [
+        18.0,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -3997,6 +5287,10 @@
       "legacy_stem": "edit-sort-alpha",
       "keywords": [
         "sort-alpha"
+      ],
+      "graphic_size": [
+        18.6,
+        19.4
       ]
     },
     {
@@ -4007,7 +5301,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-off.png",
-      "vector_source": "source/svgs/tools/edit-text-off.svg"
+      "vector_source": "source/svgs/tools/edit-text-off.svg",
+      "graphic_size": [
+        18.0,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -4017,7 +5315,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-align-right-frame.png",
-      "vector_source": "source/svgs/tools/edit-align-right-frame.svg"
+      "vector_source": "source/svgs/tools/edit-align-right-frame.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4027,7 +5329,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-vertical-frame.png",
-      "vector_source": "source/svgs/tools/edit-text-vertical-frame.svg"
+      "vector_source": "source/svgs/tools/edit-text-vertical-frame.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4037,7 +5343,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-api.png",
-      "vector_source": "source/svgs/tools/net-api.svg"
+      "vector_source": "source/svgs/tools/net-api.svg",
+      "graphic_size": [
+        19.9,
+        10.4
+      ]
     },
     {
       "category": "tools",
@@ -4047,7 +5357,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-post.png",
-      "vector_source": "source/svgs/tools/net-post.svg"
+      "vector_source": "source/svgs/tools/net-post.svg",
+      "graphic_size": [
+        20.0,
+        9.4
+      ]
     },
     {
       "category": "tools",
@@ -4057,7 +5371,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-pinyin.png",
-      "vector_source": "source/svgs/tools/edit-pinyin.svg"
+      "vector_source": "source/svgs/tools/edit-pinyin.svg",
+      "graphic_size": [
+        19.4,
+        12.4
+      ]
     },
     {
       "category": "tools",
@@ -4067,7 +5385,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-html-round.png",
-      "vector_source": "source/svgs/tools/sys-html-round.svg"
+      "vector_source": "source/svgs/tools/sys-html-round.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4077,7 +5399,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-html-hex.png",
-      "vector_source": "source/svgs/tools/sys-html-hex.svg"
+      "vector_source": "source/svgs/tools/sys-html-hex.svg",
+      "graphic_size": [
+        17.5,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4087,7 +5413,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-swatches.png",
-      "vector_source": "source/svgs/tools/edit-swatches.svg"
+      "vector_source": "source/svgs/tools/edit-swatches.svg",
+      "graphic_size": [
+        18.4,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -4097,7 +5427,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-stripes.png",
-      "vector_source": "source/svgs/tools/edit-stripes.svg"
+      "vector_source": "source/svgs/tools/edit-stripes.svg",
+      "graphic_size": [
+        17.0,
+        17.0
+      ]
     },
     {
       "category": "tools",
@@ -4107,7 +5441,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-length.png",
-      "vector_source": "source/svgs/tools/edit-text-length.svg"
+      "vector_source": "source/svgs/tools/edit-text-length.svg",
+      "graphic_size": [
+        18.0,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -4124,6 +5462,10 @@
       "legacy_stem": "edit-numbers-clear",
       "keywords": [
         "numbers-clear"
+      ],
+      "graphic_size": [
+        18.9,
+        15.4
       ]
     },
     {
@@ -4134,7 +5476,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-dedup.png",
-      "vector_source": "source/svgs/tools/edit-text-dedup.svg"
+      "vector_source": "source/svgs/tools/edit-text-dedup.svg",
+      "graphic_size": [
+        19.9,
+        10.4
+      ]
     },
     {
       "category": "tools",
@@ -4144,7 +5490,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-bomb.png",
-      "vector_source": "source/svgs/tools/sys-bomb.svg"
+      "vector_source": "source/svgs/tools/sys-bomb.svg",
+      "graphic_size": [
+        19.4,
+        20.4
+      ]
     },
     {
       "category": "tools",
@@ -4155,7 +5505,11 @@
       "added": true,
       "source": "source/tools/sys-calendar-smile.png",
       "vector_source": "source/svgs/tools/sys-calendar-smile.svg",
-      "legacy_stem": "date-calendar-smile"
+      "legacy_stem": "date-calendar-smile",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4169,7 +5523,11 @@
       "legacy_stems": [
         "file-extract"
       ],
-      "legacy_stem": "file-extract"
+      "legacy_stem": "file-extract",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4179,7 +5537,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-websocket.png",
-      "vector_source": "source/svgs/tools/net-websocket.svg"
+      "vector_source": "source/svgs/tools/net-websocket.svg",
+      "graphic_size": [
+        17.8,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -4189,7 +5551,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-strokes.png",
-      "vector_source": "source/svgs/tools/edit-strokes.svg"
+      "vector_source": "source/svgs/tools/edit-strokes.svg",
+      "graphic_size": [
+        17.4,
+        14.4
+      ]
     },
     {
       "category": "tools",
@@ -4199,7 +5565,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-handwriting.png",
-      "vector_source": "source/svgs/tools/edit-handwriting.svg"
+      "vector_source": "source/svgs/tools/edit-handwriting.svg",
+      "graphic_size": [
+        17.4,
+        16.4
+      ]
     },
     {
       "category": "tools",
@@ -4215,6 +5585,10 @@
         "lock-shield-location",
         "sys-shield-location",
         "security-shield-location"
+      ],
+      "graphic_size": [
+        16.8,
+        19.4
       ]
     },
     {
@@ -4231,6 +5605,10 @@
         "lock-shield-code",
         "sys-shield-code",
         "security-shield-code"
+      ],
+      "graphic_size": [
+        16.8,
+        19.4
       ]
     },
     {
@@ -4241,7 +5619,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-node-link.png",
-      "vector_source": "source/svgs/tools/net-node-link.svg"
+      "vector_source": "source/svgs/tools/net-node-link.svg",
+      "graphic_size": [
+        19.0,
+        19.0
+      ]
     },
     {
       "category": "tools",
@@ -4251,7 +5633,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/edit-text-crop.png",
-      "vector_source": "source/svgs/tools/edit-text-crop.svg"
+      "vector_source": "source/svgs/tools/edit-text-crop.svg",
+      "graphic_size": [
+        19.1,
+        19.1
+      ]
     },
     {
       "category": "tools",
@@ -4267,6 +5653,10 @@
         "lock-lock-frame",
         "sys-lock-frame",
         "security-lock-frame"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -4283,6 +5673,10 @@
         "lock-password-frame",
         "sys-password-frame",
         "security-password-frame"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -4299,6 +5693,10 @@
         "lock-key-frame",
         "sys-key-frame",
         "security-key-frame"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -4319,6 +5717,10 @@
       ],
       "keywords": [
         "arrow-expand-four"
+      ],
+      "graphic_size": [
+        19.0,
+        19.0
       ]
     },
     {
@@ -4329,7 +5731,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-chat-switch.png",
-      "vector_source": "source/svgs/tools/user-chat-switch.svg"
+      "vector_source": "source/svgs/tools/user-chat-switch.svg",
+      "graphic_size": [
+        19.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -4340,7 +5746,11 @@
       "added": true,
       "source": "source/tools/sys-lightbulb-on.png",
       "vector_source": "source/svgs/tools/sys-lightbulb-on.svg",
-      "legacy_stem": "info-lightbulb-on"
+      "legacy_stem": "info-lightbulb-on",
+      "graphic_size": [
+        20.2,
+        20.1
+      ]
     },
     {
       "category": "tools",
@@ -4351,7 +5761,11 @@
       "added": true,
       "source": "source/tools/sys-location-search.png",
       "vector_source": "source/svgs/tools/sys-location-search.svg",
-      "legacy_stem": "view-location-search"
+      "legacy_stem": "view-location-search",
+      "graphic_size": [
+        18.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -4362,7 +5776,11 @@
       "added": true,
       "source": "source/tools/sys-location-settings.png",
       "vector_source": "source/svgs/tools/sys-location-settings.svg",
-      "legacy_stem": "view-location-settings"
+      "legacy_stem": "view-location-settings",
+      "graphic_size": [
+        18.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -4372,7 +5790,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-globe-network.png",
-      "vector_source": "source/svgs/tools/net-globe-network.svg"
+      "vector_source": "source/svgs/tools/net-globe-network.svg",
+      "graphic_size": [
+        16.4,
+        20.9
+      ]
     },
     {
       "category": "tools",
@@ -4383,7 +5805,11 @@
       "added": true,
       "source": "source/tools/sys-locations.png",
       "vector_source": "source/svgs/tools/sys-locations.svg",
-      "legacy_stem": "view-locations"
+      "legacy_stem": "view-locations",
+      "graphic_size": [
+        17.4,
+        18.6
+      ]
     },
     {
       "category": "tools",
@@ -4393,7 +5819,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-send-code.png",
-      "vector_source": "source/svgs/tools/user-send-code.svg"
+      "vector_source": "source/svgs/tools/user-send-code.svg",
+      "graphic_size": [
+        20.4,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -4403,7 +5833,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-send-percent.png",
-      "vector_source": "source/svgs/tools/user-send-percent.svg"
+      "vector_source": "source/svgs/tools/user-send-percent.svg",
+      "graphic_size": [
+        20.4,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -4413,7 +5847,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/user-send-download.png",
-      "vector_source": "source/svgs/tools/user-send-download.svg"
+      "vector_source": "source/svgs/tools/user-send-download.svg",
+      "graphic_size": [
+        19.7,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -4424,7 +5862,11 @@
       "added": true,
       "source": "source/tools/sys-map-code.png",
       "vector_source": "source/svgs/tools/sys-map-code.svg",
-      "legacy_stem": "view-map-code"
+      "legacy_stem": "view-map-code",
+      "graphic_size": [
+        20.4,
+        19.2
+      ]
     },
     {
       "category": "tools",
@@ -4434,7 +5876,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-globe-www.png",
-      "vector_source": "source/svgs/tools/net-globe-www.svg"
+      "vector_source": "source/svgs/tools/net-globe-www.svg",
+      "graphic_size": [
+        18.9,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4448,7 +5894,11 @@
       "legacy_stems": [
         "net-server-bolt"
       ],
-      "legacy_stem": "net-server-bolt"
+      "legacy_stem": "net-server-bolt",
+      "graphic_size": [
+        19.8,
+        19.0
+      ]
     },
     {
       "category": "tools",
@@ -4458,7 +5908,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-link-spark.png",
-      "vector_source": "source/svgs/tools/net-link-spark.svg"
+      "vector_source": "source/svgs/tools/net-link-spark.svg",
+      "graphic_size": [
+        19.9,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -4468,7 +5922,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/file-tags.png",
-      "vector_source": "source/svgs/tools/file-tags.svg"
+      "vector_source": "source/svgs/tools/file-tags.svg",
+      "graphic_size": [
+        19.6,
+        19.6
+      ]
     },
     {
       "category": "tools",
@@ -4480,7 +5938,11 @@
       "source": "source/tools/frame-square-plus.png",
       "vector_source": "source/svgs/tools/frame-square-plus.svg",
       "legacy_stem": "edit-plus-square",
-      "legacy_name": "plus-square"
+      "legacy_name": "plus-square",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4492,7 +5954,11 @@
       "source": "source/tools/frame-square-minus.png",
       "vector_source": "source/svgs/tools/frame-square-minus.svg",
       "legacy_stem": "edit-minus-square",
-      "legacy_name": "minus-square"
+      "legacy_name": "minus-square",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4504,7 +5970,11 @@
       "source": "source/tools/frame-circle-plus.png",
       "vector_source": "source/svgs/tools/frame-circle-plus.svg",
       "legacy_stem": "edit-plus-circle",
-      "legacy_name": "plus-circle"
+      "legacy_name": "plus-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4516,7 +5986,11 @@
       "source": "source/tools/frame-circle-minus.png",
       "vector_source": "source/svgs/tools/frame-circle-minus.svg",
       "legacy_stem": "edit-minus-circle",
-      "legacy_name": "minus-circle"
+      "legacy_name": "minus-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4535,6 +6009,10 @@
       ],
       "keywords": [
         "plain-change"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -4552,6 +6030,10 @@
         "view-list-bullet",
         "list-bullet",
         "layout-list-bullet"
+      ],
+      "graphic_size": [
+        17.0,
+        16.0
       ]
     },
     {
@@ -4568,6 +6050,10 @@
       "legacy_stems": [
         "view-list-circle",
         "frame-circle-list"
+      ],
+      "graphic_size": [
+        18.5,
+        17.9
       ]
     },
     {
@@ -4588,6 +6074,10 @@
       ],
       "keywords": [
         "circle-list-circle-two"
+      ],
+      "graphic_size": [
+        18.5,
+        15.6
       ]
     },
     {
@@ -4605,6 +6095,10 @@
         "view-list-square-two",
         "list-square-two",
         "layout-list-square-two"
+      ],
+      "graphic_size": [
+        18.5,
+        15.6
       ]
     },
     {
@@ -4622,6 +6116,10 @@
         "view-list-square",
         "list-square",
         "layout-list-square"
+      ],
+      "graphic_size": [
+        18.5,
+        17.9
       ]
     },
     {
@@ -4640,6 +6138,10 @@
       ],
       "keywords": [
         "zoom-in"
+      ],
+      "graphic_size": [
+        19.4,
+        19.2
       ]
     },
     {
@@ -4658,6 +6160,10 @@
       ],
       "keywords": [
         "zoom-out"
+      ],
+      "graphic_size": [
+        19.4,
+        19.2
       ]
     },
     {
@@ -4672,7 +6178,11 @@
       "legacy_stems": [
         "file-search"
       ],
-      "legacy_stem": "file-search"
+      "legacy_stem": "file-search",
+      "graphic_size": [
+        18.8,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -4686,7 +6196,11 @@
       "legacy_stems": [
         "file-download"
       ],
-      "legacy_stem": "file-download"
+      "legacy_stem": "file-download",
+      "graphic_size": [
+        18.0,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -4698,7 +6212,11 @@
       "source": "source/tools/frame-circle-wave.png",
       "vector_source": "source/svgs/tools/frame-circle-wave.svg",
       "legacy_stem": "play-wave-circle",
-      "legacy_name": "wave-circle"
+      "legacy_name": "wave-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4710,7 +6228,11 @@
       "source": "source/tools/frame-circle-arrow-up.png",
       "vector_source": "source/svgs/tools/frame-circle-arrow-up.svg",
       "legacy_stem": "view-arrow-up-circle",
-      "legacy_name": "arrow-up-circle"
+      "legacy_name": "arrow-up-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4722,7 +6244,11 @@
       "source": "source/tools/frame-circle-arrow-down.png",
       "vector_source": "source/svgs/tools/frame-circle-arrow-down.svg",
       "legacy_stem": "view-arrow-down-circle",
-      "legacy_name": "arrow-down-circle"
+      "legacy_name": "arrow-down-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4734,7 +6260,11 @@
       "source": "source/tools/frame-circle-stop.png",
       "vector_source": "source/svgs/tools/frame-circle-stop.svg",
       "legacy_stem": "play-stop-circle",
-      "legacy_name": "stop-circle"
+      "legacy_name": "stop-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4746,7 +6276,11 @@
       "source": "source/tools/frame-circle-start.png",
       "vector_source": "source/svgs/tools/frame-circle-start.svg",
       "legacy_stem": "play-start-circle",
-      "legacy_name": "start-circle"
+      "legacy_name": "start-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4758,7 +6292,11 @@
       "source": "source/tools/frame-circle-pause.png",
       "vector_source": "source/svgs/tools/frame-circle-pause.svg",
       "legacy_stem": "play-pause-circle",
-      "legacy_name": "pause-circle"
+      "legacy_name": "pause-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4770,7 +6308,11 @@
       "source": "source/tools/frame-circle-retry.png",
       "vector_source": "source/svgs/tools/frame-circle-retry.svg",
       "legacy_stem": "task-retry-circle",
-      "legacy_name": "retry-circle"
+      "legacy_name": "retry-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4780,7 +6322,11 @@
       "added": true,
       "source": "source/tools/file-folder-settings.png",
       "vector_source": "source/svgs/tools/file-folder-settings.svg",
-      "group": "file"
+      "group": "file",
+      "graphic_size": [
+        20.6,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4795,6 +6341,10 @@
       "legacy_stems": [
         "view-resize-square",
         "arrow-resize-square"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -4806,7 +6356,11 @@
       "source": "source/tools/media-camera-photo.png",
       "vector_source": "source/svgs/tools/media-camera-photo.svg",
       "group": "media",
-      "legacy_stem": "play-camera-photo"
+      "legacy_stem": "play-camera-photo",
+      "graphic_size": [
+        20.0,
+        18.0
+      ]
     },
     {
       "category": "tools",
@@ -4816,7 +6370,11 @@
       "added": true,
       "source": "source/tools/user-support.png",
       "vector_source": "source/svgs/tools/user-support.svg",
-      "group": "user"
+      "group": "user",
+      "graphic_size": [
+        15.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -4830,7 +6388,11 @@
       "legacy_stems": [
         "user-add"
       ],
-      "legacy_stem": "user-add"
+      "legacy_stem": "user-add",
+      "graphic_size": [
+        18.6,
+        19.0
+      ]
     },
     {
       "category": "tools",
@@ -4842,7 +6404,11 @@
       "vector_source": "source/svgs/tools/frame-circle-more.svg",
       "group": "frame",
       "legacy_stem": "view-more-circle",
-      "legacy_name": "more-circle"
+      "legacy_name": "more-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4854,7 +6420,11 @@
       "vector_source": "source/svgs/tools/frame-circle-close.svg",
       "group": "frame",
       "legacy_stem": "info-close-circle",
-      "legacy_name": "close-circle"
+      "legacy_name": "close-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4866,7 +6436,11 @@
       "vector_source": "source/svgs/tools/frame-circle-check.svg",
       "group": "frame",
       "legacy_stem": "info-check-circle",
-      "legacy_name": "check-circle"
+      "legacy_name": "check-circle",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4880,7 +6454,11 @@
       "legacy_stems": [
         "user-male"
       ],
-      "legacy_stem": "user-male"
+      "legacy_stem": "user-male",
+      "graphic_size": [
+        18.4,
+        18.4
+      ]
     },
     {
       "category": "tools",
@@ -4894,7 +6472,11 @@
       "legacy_stems": [
         "user-female"
       ],
-      "legacy_stem": "user-female"
+      "legacy_stem": "user-female",
+      "graphic_size": [
+        12.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4904,7 +6486,11 @@
       "added": true,
       "source": "source/tools/user-support-speaking.png",
       "vector_source": "source/svgs/tools/user-support-speaking.svg",
-      "group": "user"
+      "group": "user",
+      "graphic_size": [
+        15.4,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -4919,6 +6505,10 @@
       "legacy_stems": [
         "view-resize",
         "arrow-resize"
+      ],
+      "graphic_size": [
+        17.9,
+        17.9
       ]
     },
     {
@@ -4929,7 +6519,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-airplane-mode.png",
-      "vector_source": "source/svgs/tools/net-airplane-mode.svg"
+      "vector_source": "source/svgs/tools/net-airplane-mode.svg",
+      "graphic_size": [
+        19.8,
+        17.8
+      ]
     },
     {
       "category": "tools",
@@ -4939,7 +6533,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/net-globe-off.png",
-      "vector_source": "source/svgs/tools/net-globe-off.svg"
+      "vector_source": "source/svgs/tools/net-globe-off.svg",
+      "graphic_size": [
+        20.8,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -4953,7 +6551,11 @@
       "legacy_stems": [
         "file-user-guide"
       ],
-      "legacy_stem": "file-user-guide"
+      "legacy_stem": "file-user-guide",
+      "graphic_size": [
+        16.0,
+        19.8
+      ]
     },
     {
       "category": "tools",
@@ -4963,7 +6565,11 @@
       "origin": "reference-tool-icon",
       "added": true,
       "source": "source/tools/sys-memory.png",
-      "vector_source": "source/svgs/tools/sys-memory.svg"
+      "vector_source": "source/svgs/tools/sys-memory.svg",
+      "graphic_size": [
+        17.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4975,7 +6581,11 @@
       "source": "source/tools/file-book-knowledge-book.png",
       "vector_source": "source/svgs/tools/file-book-knowledge-book.svg",
       "legacy_stem": "sys-knowledge-book",
-      "legacy_name": "knowledge-book"
+      "legacy_name": "knowledge-book",
+      "graphic_size": [
+        17.6,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -4985,7 +6595,11 @@
       "origin": "shared-tool-icon",
       "added": true,
       "source": "source/tools/sys-extension-settings.png",
-      "vector_source": "source/svgs/tools/sys-extension-settings.svg"
+      "vector_source": "source/svgs/tools/sys-extension-settings.svg",
+      "graphic_size": [
+        20.6,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -5001,6 +6615,10 @@
         "task-center",
         "file-center",
         "file-task-center"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -5012,7 +6630,11 @@
       "added": true,
       "source": "source/tools/sys-request-id.png",
       "vector_source": "source/svgs/tools/sys-request-id.svg",
-      "legacy_stem": "info-request-id"
+      "legacy_stem": "info-request-id",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -5028,6 +6650,10 @@
         "view-column-settings",
         "list-column-settings",
         "layout-list-column-settings"
+      ],
+      "graphic_size": [
+        19.2,
+        18.0
       ]
     },
     {
@@ -5044,6 +6670,10 @@
       "keywords": [
         "柱形与指标",
         "带框柱状图"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -5054,7 +6684,11 @@
       "origin": "reference-tool-icon",
       "added": true,
       "source": "source/tools/sys-gift.png",
-      "vector_source": "source/svgs/tools/sys-gift.svg"
+      "vector_source": "source/svgs/tools/sys-gift.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5064,7 +6698,11 @@
       "origin": "reference-tool-icon",
       "added": true,
       "source": "source/tools/file-clipboard-check.png",
-      "vector_source": "source/svgs/tools/file-clipboard-check.svg"
+      "vector_source": "source/svgs/tools/file-clipboard-check.svg",
+      "graphic_size": [
+        16.4,
+        19.9
+      ]
     },
     {
       "category": "tools",
@@ -5083,6 +6721,10 @@
       ],
       "keywords": [
         "arrow-contract-four"
+      ],
+      "graphic_size": [
+        19.0,
+        19.0
       ]
     },
     {
@@ -5099,6 +6741,10 @@
       "keywords": [
         "占比",
         "比例"
+      ],
+      "graphic_size": [
+        19.9,
+        19.9
       ]
     },
     {
@@ -5115,6 +6761,10 @@
       "keywords": [
         "趋势与波形",
         "带框折线图"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -5131,6 +6781,10 @@
       "keywords": [
         "柱形与指标",
         "无框柱状图"
+      ],
+      "graphic_size": [
+        19.4,
+        17.4
       ]
     },
     {
@@ -5147,6 +6801,10 @@
       "keywords": [
         "柱形与指标",
         "条形图"
+      ],
+      "graphic_size": [
+        17.4,
+        19.4
       ]
     },
     {
@@ -5163,6 +6821,10 @@
       "keywords": [
         "占比",
         "比例"
+      ],
+      "graphic_size": [
+        19.9,
+        19.9
       ]
     },
     {
@@ -5178,6 +6840,10 @@
       "legacy_name": "chart-area",
       "keywords": [
         "趋势与波形"
+      ],
+      "graphic_size": [
+        18.4,
+        16.6
       ]
     },
     {
@@ -5193,6 +6859,10 @@
       "legacy_stems": [
         "view-resize-in",
         "arrow-resize-in"
+      ],
+      "graphic_size": [
+        17.9,
+        17.9
       ]
     },
     {
@@ -5208,6 +6878,10 @@
       "legacy_stems": [
         "view-resize-square-in",
         "arrow-resize-square-in"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -5218,7 +6892,11 @@
       "origin": "reference-tool-icon",
       "added": true,
       "source": "source/tools/sys-flask.png",
-      "vector_source": "source/svgs/tools/sys-flask.svg"
+      "vector_source": "source/svgs/tools/sys-flask.svg",
+      "graphic_size": [
+        18.9,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5229,7 +6907,11 @@
       "added": true,
       "source": "source/tools/media-monitor.png",
       "vector_source": "source/svgs/tools/media-monitor.svg",
-      "legacy_stem": "sys-monitor"
+      "legacy_stem": "sys-monitor",
+      "graphic_size": [
+        19.6,
+        18.8
+      ]
     },
     {
       "category": "tools",
@@ -5243,7 +6925,11 @@
       "legacy_stems": [
         "user-logout-square"
       ],
-      "legacy_stem": "user-logout-square"
+      "legacy_stem": "user-logout-square",
+      "graphic_size": [
+        18.8,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -5257,7 +6943,11 @@
       "legacy_stems": [
         "user-login-square"
       ],
-      "legacy_stem": "user-login-square"
+      "legacy_stem": "user-login-square",
+      "graphic_size": [
+        18.8,
+        18.9
+      ]
     },
     {
       "category": "tools",
@@ -5272,6 +6962,10 @@
       "legacy_stems": [
         "sys-sidebar-right",
         "layout-sidebar-right"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -5287,6 +6981,10 @@
       "legacy_stems": [
         "sys-panel-top",
         "layout-panel-top"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -5301,7 +6999,11 @@
       "legacy_stems": [
         "arrow-fold-line"
       ],
-      "legacy_stem": "arrow-fold-line"
+      "legacy_stem": "arrow-fold-line",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5315,7 +7017,11 @@
       "legacy_stems": [
         "arrow-unfold"
       ],
-      "legacy_stem": "arrow-unfold"
+      "legacy_stem": "arrow-unfold",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5329,7 +7035,11 @@
       "legacy_stems": [
         "arrow-unfold-line"
       ],
-      "legacy_stem": "arrow-unfold-line"
+      "legacy_stem": "arrow-unfold-line",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5344,6 +7054,10 @@
         "趋势与波形",
         "应用观测",
         "监测"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
       ]
     },
     {
@@ -5359,6 +7073,10 @@
         "柱形与指标",
         "应用评测",
         "评估图"
+      ],
+      "graphic_size": [
+        18.8,
+        18.8
       ]
     },
     {
@@ -5376,6 +7094,10 @@
       "legacy_stem": "sys-sparkles",
       "keywords": [
         "sparkles"
+      ],
+      "graphic_size": [
+        19.1,
+        19.1
       ]
     },
     {
@@ -5386,7 +7108,11 @@
       "origin": "reference-tool-icon",
       "added": true,
       "source": "source/tools/sys-command.png",
-      "vector_source": "source/svgs/tools/sys-command.svg"
+      "vector_source": "source/svgs/tools/sys-command.svg",
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5403,6 +7129,10 @@
       "legacy_stem": "sys-assistant",
       "keywords": [
         "assistant"
+      ],
+      "graphic_size": [
+        20.5,
+        18.0
       ]
     },
     {
@@ -5417,6 +7147,10 @@
       "keywords": [
         "箭头指向横线",
         "上下边界"
+      ],
+      "graphic_size": [
+        15.4,
+        18.4
       ]
     },
     {
@@ -5431,6 +7165,10 @@
       "keywords": [
         "箭头指向横线",
         "上下边界"
+      ],
+      "graphic_size": [
+        15.4,
+        18.4
       ]
     },
     {
@@ -5445,6 +7183,10 @@
       "keywords": [
         "箭头指向横线",
         "上下边界"
+      ],
+      "graphic_size": [
+        20.0,
+        20.0
       ]
     },
     {
@@ -5459,6 +7201,10 @@
       "keywords": [
         "箭头指向横线",
         "上下边界"
+      ],
+      "graphic_size": [
+        20.0,
+        20.0
       ]
     },
     {
@@ -5475,6 +7221,10 @@
         "时钟",
         "执行计划",
         "schedule"
+      ],
+      "graphic_size": [
+        20.4,
+        19.7
       ]
     },
     {
@@ -5489,6 +7239,10 @@
       "keywords": [
         "应用市场",
         "market"
+      ],
+      "graphic_size": [
+        17.6,
+        19.4
       ]
     },
     {
@@ -5503,6 +7257,10 @@
       "keywords": [
         "工作空间",
         "workspace"
+      ],
+      "graphic_size": [
+        20.2,
+        20.2
       ]
     },
     {
@@ -5517,6 +7275,10 @@
       "keywords": [
         "文档编辑",
         "修改文档"
+      ],
+      "graphic_size": [
+        18.8,
+        19.9
       ]
     },
     {
@@ -5532,6 +7294,10 @@
         "语音输入",
         "语音对话",
         "音频波形"
+      ],
+      "graphic_size": [
+        19.4,
+        15.4
       ]
     },
     {
@@ -5546,6 +7312,10 @@
       "keywords": [
         "视频生成",
         "播放视频"
+      ],
+      "graphic_size": [
+        20.4,
+        18.6
       ]
     },
     {
@@ -5560,6 +7330,10 @@
       "keywords": [
         "视觉生成",
         "图像搜索"
+      ],
+      "graphic_size": [
+        20.4,
+        19.7
       ]
     },
     {
@@ -5575,6 +7349,10 @@
         "推理",
         "深度推理",
         "AI思考"
+      ],
+      "graphic_size": [
+        18.5,
+        17.0
       ]
     },
     {
@@ -5589,6 +7367,10 @@
       "keywords": [
         "配置展开",
         "显示配置"
+      ],
+      "graphic_size": [
+        18.5,
+        17.4
       ]
     },
     {
@@ -5603,6 +7385,10 @@
       "keywords": [
         "配置折叠",
         "收起配置"
+      ],
+      "graphic_size": [
+        18.5,
+        17.4
       ]
     },
     {
@@ -5621,7 +7407,11 @@
         "使用统计"
       ],
       "legacy_name": "billing-usage",
-      "legacy_stem": "sys-billing-usage"
+      "legacy_stem": "sys-billing-usage",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -5638,7 +7428,11 @@
         "计费"
       ],
       "legacy_name": "billing-cost",
-      "legacy_stem": "sys-billing-cost"
+      "legacy_stem": "sys-billing-cost",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -5657,7 +7451,11 @@
         "账单明细"
       ],
       "legacy_name": "billing-invoice",
-      "legacy_stem": "sys-billing-invoice"
+      "legacy_stem": "sys-billing-invoice",
+      "graphic_size": [
+        16.0,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5677,7 +7475,11 @@
         "性能"
       ],
       "legacy_name": "billing-quota",
-      "legacy_stem": "sys-billing-quota"
+      "legacy_stem": "sys-billing-quota",
+      "graphic_size": [
+        20.0,
+        20.0
+      ]
     },
     {
       "category": "tools",
@@ -5691,6 +7493,10 @@
       "keywords": [
         "告警",
         "监控报警"
+      ],
+      "graphic_size": [
+        17.1,
+        19.9
       ]
     },
     {
@@ -5710,7 +7516,11 @@
         "deploy"
       ],
       "legacy_stem": "sys-model-deploy",
-      "legacy_name": "model-deploy"
+      "legacy_name": "model-deploy",
+      "graphic_size": [
+        18.5,
+        19.4
+      ]
     },
     {
       "category": "tools",
@@ -5727,7 +7537,11 @@
         "批量推理"
       ],
       "legacy_name": "model-batch",
-      "legacy_stem": "sys-model-batch"
+      "legacy_stem": "sys-model-batch",
+      "graphic_size": [
+        18.4,
+        17.4
+      ]
     },
     {
       "category": "tools",
@@ -5743,6 +7557,10 @@
         "调节",
         "滑杆",
         "模型调优"
+      ],
+      "graphic_size": [
+        17.0,
+        18.4
       ]
     },
     {
@@ -5760,6 +7578,10 @@
         "参数面板",
         "带框调优",
         "模型调优"
+      ],
+      "graphic_size": [
+        20.4,
+        19.4
       ]
     },
     {
@@ -5775,6 +7597,10 @@
         "存档",
         "归档盒",
         "archive"
+      ],
+      "graphic_size": [
+        19.4,
+        18.4
       ]
     },
     {
@@ -5793,6 +7619,10 @@
         "定位底座",
         "region",
         "华北"
+      ],
+      "graphic_size": [
+        17.4,
+        19.9
       ]
     },
     {
@@ -5809,6 +7639,10 @@
         "资产管理",
         "价值",
         "assets"
+      ],
+      "graphic_size": [
+        17.6,
+        20.0
       ]
     }
   ],
