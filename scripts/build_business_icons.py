@@ -1,5 +1,6 @@
 """Build billing indicators and operation icons with shared styles."""
 from pathlib import Path
+import math
 if __package__:
     from .control_geometry import FRAME
     from .panel_geometry import panel_frame
@@ -9,9 +10,15 @@ else:
 ROOT = Path(__file__).resolve().parents[1]
 
 def quota():
+    ticks = []
+    for degrees in (0, 45, 90, 135, 180):
+        angle = math.radians(degrees)
+        outer = (12+9.3125*math.cos(angle), 12-9.3125*math.sin(angle))
+        inner = (12+8*math.cos(angle), 12-8*math.sin(angle))
+        ticks.append(f'M{outer[0]:.9f} {outer[1]:.9f}L{inner[0]:.9f} {inner[1]:.9f}')
     return (FRAME
-            + '<path d="M12 2.6875V4.5M2.6875 12H4.5M21.3125 12H19.5"/>'
-            + '<path d="M11.347296355 11.030384494L17.1 6.9L12.969615506 12.652703645'
+            + '<path data-role="ticks" d="'+''.join(ticks)+'"/>'
+            + '<path d="M11.347296355 11.030384494L16.242640687 7.757359313L12.969615506 12.652703645'
               'A2 2 0 1 1 11.347296355 11.030384494Z"/>')
 
 def tune_panel():
