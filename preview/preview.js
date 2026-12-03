@@ -76,11 +76,13 @@
     const addGlyph = (button,name) => {
       const icon = registry.find(item => item.category === 'tools' && item.name === name);
       if (!icon) return;
-      const image = node('img','nav-glyph'); image.src = `24/tools/${icon.source.split('/').pop()}`; image.alt = ''; image.setAttribute('aria-hidden','true');
+      const image = node('img','nav-glyph');
+      image.src = `24/tools/${icon.source.split('/').pop()}`;
+      image.alt = ''; image.setAttribute('aria-hidden','true');
       button.append(image);
     };
     $('categories').replaceChildren();
-    for (const [value,label,glyph] of [['','全部图标','grid'],['tools','工具图标','tools'],['files','文件类型','attach']]) {
+    for (const [value,label,glyph] of [['','全部图标','grid'],['tools','工具图标','tools-open'],['files','文件类型','attach']]) {
       const b = node('button','nav-button' + (state.category === value ? ' active' : ''));
       addGlyph(b,glyph); b.append(node('span','nav-label',label));
       b.append(node('small','',registry.filter(i => !value || i.category === value).length));

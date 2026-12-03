@@ -268,6 +268,12 @@ def glyph(profile, dx=0, dy=0):
                      circles=[(17.5, 17.5, radius)])
     if profile == 'code':
         return Badge(profile, CODE, solids=CODE_SILHOUETTE)
+    if profile == 'plug':
+        half_height = (BADGE_SIZE-STROKE)/2
+        top, bottom = 17.5-half_height, 17.5+half_height
+        head = rectangle(14.9, top, 5.2, 5.5)
+        details = f'M14.9 {top+2.1}h5.2M17.5 {top+5.5}V{bottom}'
+        return Badge(profile, [head, details], solids=[head])
     if profile == 'download':
         return Badge(profile, DOWNLOAD)
     if profile == 'plus':
@@ -452,6 +458,7 @@ def specs():
         'view-list-column-settings': (full_geometry('view-menu'), glyph('gear'), ''),
         'user-avatar-add': (full_geometry('user-avatar'), glyph('plus'), ''),
         'media-monitor-code': (monitor, glyph('code'), ''),
+        'media-monitor-cable': (monitor, glyph('plug'), ''),
         'sys-map-code': (paths('sys-map')[0], glyph('code'), ''),
         'sys-server-bolt': (server + 'M11 7.175h6M11 16.825h6', glyph('bolt'),
                             f'<path fill="#444444" stroke="none" d="{circle(7,7.175,.8)+circle(7,16.825,.8)}"/>'),

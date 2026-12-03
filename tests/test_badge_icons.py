@@ -248,7 +248,7 @@ class BadgeIconTests(unittest.TestCase):
         # fontTools' SVG primitive adapter rounds rect coordinates to 0.001px.
         self.assertAlmostEqual((x0+x1)/2, 12, delta=0.001)
         self.assertAlmostEqual((y0+y1)/2, 12, delta=0.001)
-        for stem in ['media-monitor-settings', 'media-monitor-code']:
+        for stem in ['media-monitor-settings', 'media-monitor-code', 'media-monitor-cable']:
             back, _ = read(stem)
             pen = BoundsPen(None)
             parse_path(back.attrib['data-complete-outline'], pen)
@@ -326,7 +326,7 @@ class BadgeIconTests(unittest.TestCase):
                     self.assertAlmostEqual(min(width, height), min_expected, delta=0.007)
 
     def test_all_floating_badge_cutpoints_have_uniform_visible_gaps(self):
-        stems = ['net-cloud-search', 'net-globe-search', 'net-shield-search',
+        stems = ['media-monitor-cable', 'net-cloud-search', 'net-globe-search', 'net-shield-search',
                  'file-print-preview', 'file-clipboard-review', 'sys-location-search',
                  'sys-location-settings', 'media-monitor-settings', 'media-monitor-code',
                  'sys-map-code', 'sys-server-bolt', 'user-send-code',

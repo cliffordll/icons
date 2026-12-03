@@ -2865,6 +2865,26 @@
     },
     {
       "category": "tools",
+      "name": "tools-open",
+      "label": "工具（开口手柄）",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-tools-open.png",
+      "vector_source": "source/svgs/tools/sys-tools-open.svg",
+      "group": "sys",
+      "keywords": [
+        "扳手",
+        "工具箱",
+        "实用工具",
+        "wrench"
+      ],
+      "graphic_size": [
+        18.6,
+        18.6
+      ]
+    },
+    {
+      "category": "tools",
       "name": "tools",
       "label": "工具",
       "origin": "new-tool-icon",
@@ -3494,6 +3514,43 @@
       "legacy_stem": "date-calendar-check",
       "graphic_size": [
         19.4,
+        19.4
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "ethernet",
+      "label": "网线／以太网",
+      "group": "net",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/net-ethernet.png",
+      "vector_source": "source/svgs/tools/net-ethernet.svg",
+      "keywords": [
+        "RJ45",
+        "有线网络",
+        "LAN"
+      ],
+      "graphic_size": [
+        13.4,
+        19.2
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "bluetooth",
+      "label": "蓝牙",
+      "group": "net",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/net-bluetooth.png",
+      "vector_source": "source/svgs/tools/net-bluetooth.svg",
+      "keywords": [
+        "Bluetooth",
+        "无线连接"
+      ],
+      "graphic_size": [
+        11.4,
         19.4
       ]
     },
@@ -5613,6 +5670,25 @@
     },
     {
       "category": "tools",
+      "name": "web-run",
+      "label": "网页工具",
+      "group": "net",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/net-web-run.png",
+      "vector_source": "source/svgs/tools/net-web-run.svg",
+      "keywords": [
+        "web_run",
+        "浏览器工具",
+        "网页操作"
+      ],
+      "graphic_size": [
+        18.4,
+        18.4
+      ]
+    },
+    {
+      "category": "tools",
       "name": "node-link",
       "label": "端点连线",
       "group": "net",
@@ -6603,6 +6679,26 @@
     },
     {
       "category": "tools",
+      "name": "task-running",
+      "label": "运行中任务／执行记录",
+      "group": "sys",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/sys-task-running.png",
+      "vector_source": "source/svgs/tools/sys-task-running.svg",
+      "legacy_stem": "media-task-running",
+      "keywords": [
+        "正在运行",
+        "任务列表",
+        "执行日志"
+      ],
+      "graphic_size": [
+        19.4,
+        19.4
+      ]
+    },
+    {
+      "category": "tools",
       "name": "task-center",
       "label": "任务中心",
       "group": "media",
@@ -6911,6 +7007,20 @@
       "graphic_size": [
         19.6,
         18.8
+      ]
+    },
+    {
+      "category": "tools",
+      "name": "monitor-cable",
+      "label": "显示器／有线连接",
+      "group": "media",
+      "origin": "reference-tool-icon",
+      "added": true,
+      "source": "source/tools/media-monitor-cable.png",
+      "vector_source": "source/svgs/tools/media-monitor-cable.svg",
+      "graphic_size": [
+        19.6,
+        19.4
       ]
     },
     {
